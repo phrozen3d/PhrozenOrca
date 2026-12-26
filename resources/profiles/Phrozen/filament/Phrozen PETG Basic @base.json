@@ -127,9 +127,6 @@
 	"filament_retraction_length": [
 		"0.4"
 	],
-	"z_hop_types": [
-		"Spiral Lift"
-	],
 	"filament_start_gcode": [
 		"; filament start gcode\n"
 	],
