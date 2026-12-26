@@ -60,7 +60,9 @@ namespace Slic3r {
 
 static const std::string VERSION_CHECK_URL_STABLE = "https://api.github.com/repos/phrozen3d/PhrozenOrca/releases/latest";
 static const std::string VERSION_CHECK_URL = "https://api.github.com/repos/phrozen3d/PhrozenOrca/releases";
-static const std::string PROFILE_UPDATE_URL = "https://check-version.orcaslicer.com/profile";
+// Phrozen: empty. The OrcaSlicer server also has a Phrozen profile, with different values. An empty URL turns off
+// the vendor, filament library and new vendor checks in PresetUpdater. "orca_updater_url" in the config can set a server.
+static const std::string PROFILE_UPDATE_URL = "";
 
 constexpr const char* CONFIG_ORCA_UPDATER_URL = "orca_updater_url";
 

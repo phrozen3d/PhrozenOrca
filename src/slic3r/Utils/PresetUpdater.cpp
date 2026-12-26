@@ -1744,6 +1744,10 @@ void PresetUpdater::priv::check_new_vendors(const std::set<std::string>& system_
 void PresetUpdater::check_new_vendors(const std::set<std::string>& system_vendors,
                                        std::function<void(std::vector<std::string>, bool)> callback)
 {
+    if (!p->enabled_config_update) {
+        callback({}, false);
+        return;
+    }
     p->check_new_vendors(system_vendors, std::move(callback));
 }
 
