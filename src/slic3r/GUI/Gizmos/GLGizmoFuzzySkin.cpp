@@ -211,7 +211,7 @@ void GLGizmoFuzzySkin::on_render_input_window(float x, float y, float bottom_lim
             ImGui::PushStyleColor(ImGuiCol_Button,          ImVec4(255 / 255.f, 176 / 255.f, 140 / 255.f, 0.25f));  // Phrozen use phrozen color for selected tool / brush
             ImGui::PushStyleColor(ImGuiCol_ButtonHovered,   ImVec4(255 / 255.f, 176 / 255.f, 140 / 255.f, 0.25f));  // Phrozen use phrozen for selected tool / brush
             ImGui::PushStyleColor(ImGuiCol_ButtonActive,    ImVec4(255 / 255.f, 176 / 255.f, 140 / 255.f, 0.30f));  // Phrozen use phrozen for selected tool / brush
-            ImGui::PushStyleColor(ImGuiCol_Border, ImGuiWrapper::COL_PHROZEN); // Phrozen use phrozen color for border on selected tool / brush
+            ImGui::PushStyleColor(ImGuiCol_Border, ImGuiWrapper::COL_ORCA); // Phrozen use phrozen color for border on selected tool / brush
             ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 1.0);
             ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, 1.0);
         }

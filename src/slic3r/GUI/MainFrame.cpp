@@ -1719,7 +1719,7 @@ wxBoxSizer* MainFrame::create_side_tools()
                 p->append_button(export_gcode_btn);
             }
             else {
-                //Phrozen Orca Buttons
+                //Orca Slicer Buttons
                 if ( wxGetApp().preset_bundle->is_phrozen_vendor() &&  wxGetApp().IsPhrozenDeveloperMode() )
                 {
                     // upload and print

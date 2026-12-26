@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.13)
-project(PhrozenOrca-native)
+project(OrcaSlicer-native)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -79,11 +79,11 @@ if (SLIC3R_GUI)
     add_subdirectory(slic3r)
 endif()
 
-if(PHROZEN_ORCA_TOOLS)
-    # PhrozenOrca_profile_validator
+if(ORCA_TOOLS)
+    # OrcaSlicer_profile_validator
     if(APPLE)
-        add_executable(PhrozenOrca_profile_validator MACOSX_BUNDLE dev-utils/PhrozenOrca_profile_validator.cpp)
-        set_target_properties(PhrozenOrca_profile_validator PROPERTIES
+        add_executable(OrcaSlicer_profile_validator MACOSX_BUNDLE dev-utils/OrcaSlicer_profile_validator.cpp)
+        set_target_properties(OrcaSlicer_profile_validator PROPERTIES
             MACOSX_BUNDLE TRUE
             MACOSX_BUNDLE_BUNDLE_NAME "PhrozenOrca Profile Validator"
             MACOSX_BUNDLE_BUNDLE_VERSION "${SLIC3R_VERSION}"
@@ -93,70 +93,75 @@ if(PHROZEN_ORCA_TOOLS)
             MACOSX_BUNDLE_GUI_IDENTIFIER "com.phrozen.phrozenorca.profile-validator"
         )
     else()
-        add_executable(PhrozenOrca_profile_validator dev-utils/PhrozenOrca_profile_validator.cpp)
+        add_executable(OrcaSlicer_profile_validator dev-utils/OrcaSlicer_profile_validator.cpp)
     endif()
-    target_link_libraries(PhrozenOrca_profile_validator libslic3r boost_headeronly libcurl OpenSSL::SSL OpenSSL::Crypto)
-    target_compile_definitions(PhrozenOrca_profile_validator PRIVATE -DBOOST_ALL_NO_LIB -DBOOST_USE_WINAPI_VERSION=0x602 -DBOOST_SYSTEM_USE_UTF8)
+    target_link_libraries(OrcaSlicer_profile_validator libslic3r boost_headeronly libcurl OpenSSL::SSL OpenSSL::Crypto)
+    target_compile_definitions(OrcaSlicer_profile_validator PRIVATE -DBOOST_ALL_NO_LIB -DBOOST_USE_WINAPI_VERSION=0x602 -DBOOST_SYSTEM_USE_UTF8)
     if(WIN32)
-        target_link_libraries(PhrozenOrca_profile_validator bcrypt.lib)
+        target_link_libraries(OrcaSlicer_profile_validator bcrypt.lib)
     endif()
 endif()
 
 # Create a slic3r executable
 # Process mainfests for various platforms.
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/msw/PhrozenOrca.rc.in ${CMAKE_CURRENT_BINARY_DIR}/PhrozenOrca.rc @ONLY)
-configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/msw/PhrozenOrca.manifest.in ${CMAKE_CURRENT_BINARY_DIR}/PhrozenOrca.manifest @ONLY)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/msw/OrcaSlicer.rc.in ${CMAKE_CURRENT_BINARY_DIR}/OrcaSlicer.rc @ONLY)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/msw/OrcaSlicer.manifest.in ${CMAKE_CURRENT_BINARY_DIR}/OrcaSlicer.manifest @ONLY)
 configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/osx/Info.plist.in ${CMAKE_CURRENT_BINARY_DIR}/Info.plist @ONLY)
 if (WIN32)
-    add_library(PhrozenOrca SHARED PhrozenOrca.cpp PhrozenOrca.hpp dev-utils/BaseException.cpp dev-utils/BaseException.h dev-utils/StackWalker.cpp dev-utils/StackWalker.h)
+    add_library(OrcaSlicer SHARED OrcaSlicer.cpp OrcaSlicer.hpp dev-utils/BaseException.cpp dev-utils/BaseException.h dev-utils/StackWalker.cpp dev-utils/StackWalker.h)
 else ()
-    add_executable(PhrozenOrca PhrozenOrca.cpp PhrozenOrca.hpp)
+    add_executable(OrcaSlicer OrcaSlicer.cpp OrcaSlicer.hpp)
 endif ()
 
 if (MINGW)
-    target_link_options(PhrozenOrca PUBLIC "-Wl,-allow-multiple-definition")
-    set_target_properties(PhrozenOrca PROPERTIES PREFIX "")
+    target_link_options(OrcaSlicer PUBLIC "-Wl,-allow-multiple-definition")
+    set_target_properties(OrcaSlicer PROPERTIES PREFIX "")
 endif (MINGW)
+
+if (WIN32 OR APPLE)
+    # Phrozen: internal names follow upstream, shipped file names (PhrozenOrca.dll, PhrozenOrca.app) do not change.
+    set_target_properties(OrcaSlicer PROPERTIES OUTPUT_NAME "PhrozenOrca")
+endif ()
 
 if (NOT WIN32 AND NOT APPLE)
     # Binary name on unix like systems (Linux, Unix)
-    set_target_properties(PhrozenOrca PROPERTIES OUTPUT_NAME "phrozen-orca")
+    set_target_properties(OrcaSlicer PROPERTIES OUTPUT_NAME "phrozen-orca")
     set(SLIC3R_APP_CMD "phrozen-orca")
     configure_file(${CMAKE_CURRENT_SOURCE_DIR}/dev-utils/platform/unix/build_linux_image.sh.in ${CMAKE_CURRENT_BINARY_DIR}/build_linux_image.sh USE_SOURCE_PERMISSIONS @ONLY)
 endif ()
 
-target_link_libraries(PhrozenOrca libslic3r cereal::cereal)
+target_link_libraries(OrcaSlicer libslic3r cereal::cereal)
 if (APPLE)
 #    add_compile_options(-stdlib=libc++)
 #    add_definitions(-DBOOST_THREAD_DONT_USE_CHRONO -DBOOST_NO_CXX11_RVALUE_REFERENCES -DBOOST_THREAD_USES_MOVE)
     # -liconv: boost links to libiconv by default
-    target_link_libraries(PhrozenOrca "-liconv -framework IOKit" "-framework CoreFoundation" "-framework AVFoundation" "-framework AVKit" "-framework CoreMedia" "-framework VideoToolbox" -lc++)
+    target_link_libraries(OrcaSlicer "-liconv -framework IOKit" "-framework CoreFoundation" "-framework AVFoundation" "-framework AVKit" "-framework CoreMedia" "-framework VideoToolbox" -lc++)
 elseif (MSVC)
-    # Manifest is provided through PhrozenOrca.rc, don't generate your own.
+    # Manifest is provided through OrcaSlicer.rc, don't generate your own.
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} /MANIFEST:NO")
 else ()
     # Boost on Raspberry-Pi does not link to pthreads explicitely.
-    target_link_libraries(PhrozenOrca ${CMAKE_DL_LIBS} -lstdc++ Threads::Threads pangoft2-1.0)
+    target_link_libraries(OrcaSlicer ${CMAKE_DL_LIBS} -lstdc++ Threads::Threads pangoft2-1.0)
 endif ()
 
 # Add the Slic3r GUI library, libcurl, OpenGL and GLU libraries.
 if (SLIC3R_GUI)
-#    target_link_libraries(PhrozenOrca ws2_32 uxtheme setupapi libslic3r_gui ${wxWidgets_LIBRARIES})
-target_link_libraries(PhrozenOrca libslic3r_gui)
+#    target_link_libraries(OrcaSlicer ws2_32 uxtheme setupapi libslic3r_gui ${wxWidgets_LIBRARIES})
+target_link_libraries(OrcaSlicer libslic3r_gui)
     if (MSVC)
         # Generate debug symbols even in release mode.
-        target_link_options(PhrozenOrca PUBLIC "$<$<CONFIG:RELEASE>:/DEBUG>")
-        target_link_libraries(PhrozenOrca user32.lib Setupapi.lib)
+        target_link_options(OrcaSlicer PUBLIC "$<$<CONFIG:RELEASE>:/DEBUG>")
+        target_link_libraries(OrcaSlicer user32.lib Setupapi.lib)
     elseif (MINGW)
-        target_link_libraries(PhrozenOrca ws2_32 uxtheme setupapi)
+        target_link_libraries(OrcaSlicer ws2_32 uxtheme setupapi)
     elseif (APPLE)
-        target_link_libraries(PhrozenOrca "-framework OpenGL")
+        target_link_libraries(OrcaSlicer "-framework OpenGL")
     else ()
-        target_link_libraries(PhrozenOrca -ldl)
+        target_link_libraries(OrcaSlicer -ldl)
     endif ()
     #if (WIN32)
     #    find_library(PSAPI_LIB NAMES Psapi)
-    #    target_link_libraries(PhrozenOrca ${PSAPI_LIB})
+    #    target_link_libraries(OrcaSlicer ${PSAPI_LIB})
     #endif ()
 endif ()
 
@@ -167,15 +172,15 @@ if (WIN32)
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -municode")
     endif()
 
-    add_executable(PhrozenOrca_app_gui WIN32 PhrozenOrca_app_msvc.cpp ${CMAKE_CURRENT_BINARY_DIR}/PhrozenOrca.rc)
+    add_executable(OrcaSlicer_app_gui WIN32 OrcaSlicer_app_msvc.cpp ${CMAKE_CURRENT_BINARY_DIR}/OrcaSlicer.rc)
     # Generate debug symbols even in release mode.
     if(MSVC)
-        target_link_options(PhrozenOrca_app_gui PUBLIC "$<$<CONFIG:RELEASE>:/DEBUG>")
+        target_link_options(OrcaSlicer_app_gui PUBLIC "$<$<CONFIG:RELEASE>:/DEBUG>")
     endif()
-    target_compile_definitions(PhrozenOrca_app_gui PRIVATE -DSLIC3R_WRAPPER_NOCONSOLE)
-    add_dependencies(PhrozenOrca_app_gui PhrozenOrca)
-    set_target_properties(PhrozenOrca_app_gui PROPERTIES OUTPUT_NAME "phrozen-orca")
-    target_link_libraries(PhrozenOrca_app_gui PRIVATE boost_headeronly)
+    target_compile_definitions(OrcaSlicer_app_gui PRIVATE -DSLIC3R_WRAPPER_NOCONSOLE)
+    add_dependencies(OrcaSlicer_app_gui OrcaSlicer)
+    set_target_properties(OrcaSlicer_app_gui PROPERTIES OUTPUT_NAME "phrozen-orca")
+    target_link_libraries(OrcaSlicer_app_gui PRIVATE boost_headeronly)
 endif ()
 
 # Link the resources dir to where Slic3r GUI expects it
@@ -184,13 +189,13 @@ set(output_dlls_Debug "")
 set(output_dlls_RelWithDebInfo "")
 if (WIN32)
     # This has to be a separate target due to the windows command line lenght limits
-    add_custom_target(COPY_DLLS ALL DEPENDS PhrozenOrca)
+    add_custom_target(COPY_DLLS ALL DEPENDS OrcaSlicer)
 
     if (CMAKE_CONFIGURATION_TYPES)
         foreach (CONF ${CMAKE_CONFIGURATION_TYPES})
             file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}/${CONF}" WIN_CONF_OUTPUT_DIR)
             file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}/${CONF}/resources" WIN_RESOURCES_SYMLINK)
-            add_custom_command(TARGET PhrozenOrca POST_BUILD
+            add_custom_command(TARGET OrcaSlicer POST_BUILD
                 COMMAND if exist "${WIN_CONF_OUTPUT_DIR}" "("
                         if not exist "${WIN_RESOURCES_SYMLINK}" "("
                             mklink /J "${WIN_RESOURCES_SYMLINK}" "${SLIC3R_RESOURCES_DIR_WIN}"
@@ -202,15 +207,15 @@ if (WIN32)
         endforeach ()
 
         if ("${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-            phrozenorca_copy_dlls(COPY_DLLS "Debug" "d" output_dlls_Debug)
+            orcaslicer_copy_dlls(COPY_DLLS "Debug" "d" output_dlls_Debug)
         elseif("${CMAKE_BUILD_TYPE}" STREQUAL "RelWithDebInfo")
-            phrozenorca_copy_dlls(COPY_DLLS "RelWithDebInfo" "" output_dlls_Release)
+            orcaslicer_copy_dlls(COPY_DLLS "RelWithDebInfo" "" output_dlls_Release)
         else()
-            phrozenorca_copy_dlls(COPY_DLLS "Release" "" output_dlls_Release)
+            orcaslicer_copy_dlls(COPY_DLLS "Release" "" output_dlls_Release)
         endif()
     else ()
         file(TO_NATIVE_PATH "${CMAKE_CURRENT_BINARY_DIR}/resources" WIN_RESOURCES_SYMLINK)
-        add_custom_command(TARGET PhrozenOrca POST_BUILD
+        add_custom_command(TARGET OrcaSlicer POST_BUILD
             COMMAND if not exist "${WIN_RESOURCES_SYMLINK}" "(" mklink /J "${WIN_RESOURCES_SYMLINK}" "${SLIC3R_RESOURCES_DIR_WIN}" ")"
             COMMENT "Symlinking the resources directory into the build tree"
             VERBATIM
@@ -221,13 +226,13 @@ if (WIN32)
 else ()
     if (APPLE AND NOT CMAKE_MACOSX_BUNDLE)
         # On OSX, the name of the binary matches the name of the Application.
-        add_custom_command(TARGET PhrozenOrca POST_BUILD
+        add_custom_command(TARGET OrcaSlicer POST_BUILD
             COMMAND ln -sf PhrozenOrca phrozen-orca
-            WORKING_DIRECTORY "$<TARGET_FILE_DIR:PhrozenOrca>"
+            WORKING_DIRECTORY "$<TARGET_FILE_DIR:OrcaSlicer>"
             VERBATIM)
     else ()
-        add_custom_command(TARGET PhrozenOrca POST_BUILD
-            WORKING_DIRECTORY "$<TARGET_FILE_DIR:PhrozenOrca>"
+        add_custom_command(TARGET OrcaSlicer POST_BUILD
+            WORKING_DIRECTORY "$<TARGET_FILE_DIR:OrcaSlicer>"
             VERBATIM)
     endif ()
     if (XCODE)
@@ -248,7 +253,7 @@ else ()
         set(MACOSX_BUNDLE_SHORT_VERSION_STRING ${Phrozen_VERSION})
         set(MACOSX_BUNDLE_COPYRIGHT "Copyright(C) 2022-2024 Li Jiang All Rights Reserved")
     endif()
-    add_custom_command(TARGET PhrozenOrca POST_BUILD
+    add_custom_command(TARGET OrcaSlicer POST_BUILD
         COMMAND ln -sfn "${SLIC3R_RESOURCES_DIR}" "${BIN_RESOURCES_DIR}"
         COMMENT "Symlinking the resources directory into the build tree"
         VERBATIM)
@@ -268,11 +273,11 @@ endif()
 message(STATUS "libslic3r-CMAKE_BUILD_TYPE: ${build_type}")
 message(STATUS "CMAKE_CURRENT_BINARY_DIR: ${CMAKE_CURRENT_BINARY_DIR}")
 if (WIN32)
-    install(TARGETS PhrozenOrca RUNTIME DESTINATION ".")
+    install(TARGETS OrcaSlicer RUNTIME DESTINATION ".")
     if (MSVC)
-        install(TARGETS PhrozenOrca_app_gui RUNTIME DESTINATION ".")
+        install(TARGETS OrcaSlicer_app_gui RUNTIME DESTINATION ".")
     endif ()
     install(FILES ${output_dlls_${build_type}} DESTINATION ".")
 else ()
-    install(TARGETS PhrozenOrca RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR})
+    install(TARGETS OrcaSlicer RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" BUNDLE DESTINATION ${CMAKE_INSTALL_BINDIR})
 endif ()

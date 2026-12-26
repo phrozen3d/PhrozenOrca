@@ -10,7 +10,11 @@ endif()
 if(NOT DEFINED BBL_INTERNAL_TESTING)
 set(BBL_INTERNAL_TESTING "0")
 endif()
+# Phrozen_VERSION: product version shown to users (About, G-code header, installer, update check).
+# SoftFever_VERSION: OrcaSlicer compatibility version (3MF, presets, migration checks).
+# Both are 1.2.3 until OrcaSlicer v2.5.4 is merged; SoftFever_VERSION then becomes 2.5.4.
 set(Phrozen_VERSION "1.2.3")
+set(SoftFever_VERSION "1.2.3")
 string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)"
        Phrozen_VERSION_MATCH ${Phrozen_VERSION})
 set(PHROZEN_ORCA_VERSION_MAJOR ${CMAKE_MATCH_1})

@@ -22,4 +22,4 @@ PRODUCTVERSION @SLIC3R_VERSION@
  }
 }
 2 ICON "@SLIC3R_RESOURCES_DIR@/images/PhrozenOrca.ico"
-1 24 "PhrozenOrca.manifest" 
+1 24 "OrcaSlicer.manifest" 
