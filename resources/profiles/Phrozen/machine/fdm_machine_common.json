@@ -1,8 +1,8 @@
 {
-    "type": "machine",
-    "name": "fdm_machine_common",
-    "bed_temperature_formula": "by_first_filament",
-    "from": "system",
-    "instantiation": "false",
-    "gcode_flavor": "marlin"
+	"type": "machine",
+	"name": "fdm_machine_common",
+	"from": "system",
+	"instantiation": "false",
+	"bed_temperature_formula": "by_first_filament",
+	"gcode_flavor": "marlin"
 }
