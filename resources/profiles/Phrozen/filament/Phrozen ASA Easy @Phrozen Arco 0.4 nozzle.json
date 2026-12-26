@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen ASA Easy @Phrozen Arco 0.4 nozzle",
+	"inherits": "Phrozen ASA Easy @base",
+	"from": "system",
+	"setting_id": "TfE8QyqCi8O7tuKZ",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.4 nozzle"
+	]
+}

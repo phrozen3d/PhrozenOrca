@@ -1,0 +1,14 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Basic @Phrozen Arco 0.2 nozzle",
+	"inherits": "Phrozen PLA Basic @base",
+	"from": "system",
+	"setting_id": "iagLX3DbDrQ6T3Xl",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"2"
+	]
+}

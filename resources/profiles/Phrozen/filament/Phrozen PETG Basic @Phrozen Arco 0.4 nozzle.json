@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen PETG Basic @Phrozen Arco 0.4 nozzle",
+	"inherits": "Phrozen PETG Basic @base",
+	"from": "system",
+	"setting_id": "CcE2DNEuYB7Qw8d9",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.4 nozzle"
+	]
+}

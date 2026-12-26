@@ -1,12 +1,12 @@
 {
-    "type": "machine_model",
-    "machine_tech": "FFF",
-    "family": "Phrozen",
-    "name": "Phrozen Arco",
-    "model_id": "Phrozen Arco",
-    "nozzle_diameter": "0.2;0.4;0.6",
-    "bed_model": "Phrozen Arco_buildplate_model.stl",
-    "bed_texture": "Phrozen Arco_buildplate_texture.png",
-    "hotend_model": "",
-    "default_materials": "Phrozen PLA HS Brass;Phrozen PLA HS CHT;Phrozen PLA Tough;SpiderMaker PLA Matte;Polymaker ABS;Polymaker PLA-CF;Polymaker PETG;Polymaker PA6-CF20;Phrozen PLA Basic;Phrozen PLA Matte;Phrozen PLA Silk;Phrozen PLA Glow;Phrozen PETG Basic;Phrozen TPU 95A;Phrozen ABS Basic;Phrozen Support For PLA;Phrozen ASA Easy;Phrozen PP Basic"
+	"type": "machine_model",
+	"name": "Phrozen Arco",
+	"machine_tech": "FFF",
+	"family": "Phrozen",
+	"model_id": "Phrozen Arco",
+	"nozzle_diameter": "0.2;0.4;0.6",
+	"bed_model": "Phrozen Arco_buildplate_model.stl",
+	"bed_texture": "Phrozen Arco_buildplate_texture.png",
+	"hotend_model": "",
+	"default_materials": "Phrozen PLA HS Brass @Phrozen Arco 0.4 nozzle;Phrozen PLA HS CHT @Phrozen Arco 0.4 nozzle;Phrozen PLA Tough @Phrozen Arco 0.4 nozzle;SpiderMaker PLA Matte @Phrozen Arco 0.4 nozzle;Polymaker ABS @System;Polymaker PLA-CF @System;Polymaker PETG @System;Polymaker PA6-CF20 @System;Phrozen PLA Basic @Phrozen Arco 0.4 nozzle;Phrozen PLA Matte @Phrozen Arco 0.4 nozzle;Phrozen PLA Silk @Phrozen Arco 0.4 nozzle;Phrozen PLA Glow @Phrozen Arco 0.4 nozzle;Phrozen PETG Basic @Phrozen Arco 0.4 nozzle;Phrozen TPU 95A @Phrozen Arco 0.4 nozzle;Phrozen ABS Basic @Phrozen Arco 0.4 nozzle;Phrozen Support For PLA @Phrozen Arco 0.4 nozzle;Phrozen ASA Easy @Phrozen Arco 0.4 nozzle;Phrozen PP Basic @Phrozen Arco 0.4 nozzle"
 }

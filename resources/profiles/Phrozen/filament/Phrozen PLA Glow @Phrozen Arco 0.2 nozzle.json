@@ -1,0 +1,14 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Glow @Phrozen Arco 0.2 nozzle",
+	"inherits": "Phrozen PLA Glow @base",
+	"from": "system",
+	"setting_id": "mOynrqzfq9pKobl1",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"1"
+	]
+}

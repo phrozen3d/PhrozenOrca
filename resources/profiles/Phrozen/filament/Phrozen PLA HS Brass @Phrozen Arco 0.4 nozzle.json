@@ -1,0 +1,26 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA HS Brass @Phrozen Arco 0.4 nozzle",
+	"inherits": "Phrozen PLA HS Brass @base",
+	"from": "system",
+	"setting_id": "K5kqfMvnOYFsMnRP",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.4 nozzle"
+	],
+	"adaptive_pressure_advance": [
+		"1"
+	],
+	"filament_max_volumetric_speed": [
+		"30"
+	],
+	"filament_retract_when_changing_layer": [
+		"0"
+	],
+	"filament_wipe": [
+		"0"
+	],
+	"pressure_advance": [
+		"0.03"
+	]
+}

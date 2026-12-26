@@ -1,0 +1,35 @@
+{
+	"type": "filament",
+	"name": "Polymaker ABS @base",
+	"inherits": "PolyLite ABS @System",
+	"from": "system",
+	"filament_id": "OFNw7wNZ",
+	"instantiation": "false",
+	"filament_settings_id": [
+		"Polymaker ABS"
+	],
+	"filament_vendor": [
+		"Phrozen"
+	],
+	"additional_cooling_fan_speed": [
+		"30"
+	],
+	"enable_pressure_advance": [
+		"1"
+	],
+	"eng_plate_temp_initial_layer": [
+		"100"
+	],
+	"filament_retract_lift_above": [
+		"0"
+	],
+	"hot_plate_temp_initial_layer": [
+		"100"
+	],
+	"pressure_advance": [
+		"0.002"
+	],
+	"textured_plate_temp_initial_layer": [
+		"100"
+	]
+}

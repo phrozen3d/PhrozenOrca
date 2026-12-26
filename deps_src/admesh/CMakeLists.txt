@@ -11,12 +11,13 @@ add_library(admesh STATIC
     util.cpp
 )
 
-target_include_directories(admesh PUBLIC
-    ${CMAKE_CURRENT_SOURCE_DIR}
-    ${CMAKE_CURRENT_SOURCE_DIR}/..
+target_include_directories(admesh SYSTEM
+    PUBLIC
+        ${CMAKE_CURRENT_SOURCE_DIR}
+        ${CMAKE_CURRENT_SOURCE_DIR}/..
 )
 
 target_link_libraries(admesh 
+    PUBLIC Eigen3::Eigen
     PRIVATE boost_headeronly
-    PUBLIC eigen
 )

@@ -1,0 +1,13 @@
+{
+	"type": "filament",
+	"name": "Polymaker PA6-CF20 @System",
+	"inherits": "Polymaker PA6-CF20 @base",
+	"from": "system",
+	"setting_id": "bSQwQTnXNTCwlwxN",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle",
+		"Phrozen Arco 0.4 nozzle",
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

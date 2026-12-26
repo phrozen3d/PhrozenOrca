@@ -2,13 +2,12 @@
 #define _STEP_MESH_DIALOG_H_
 
 #include <thread>
+#include <wx/event.h>
+#include "GUI_App.hpp"
 #include "GUI_Utils.hpp"
 #include "libslic3r/Format/STEP.hpp"
 #include "Widgets/Button.hpp"
 class Button;
-namespace boost {
-    class thread;
-}
 
 class StepMeshDialog : public Slic3r::GUI::DPIDialog
 {
@@ -16,7 +15,7 @@ public:
     StepMeshDialog(wxWindow* parent, Slic3r::Step& file, double linear_init, double angle_init);
     ~StepMeshDialog() override;
     void on_dpi_changed(const wxRect& suggested_rect) override;
-    inline double get_linear_defletion() {
+    inline double get_linear_deflection() {
         double value;
         if (m_linear_last.ToDouble(&value)) {
             return value;
@@ -24,7 +23,7 @@ public:
             return m_last_linear;
         }
     }
-    inline double get_angle_defletion() {
+    inline double get_angle_deflection() {
         double value;
         if (m_angle_last.ToDouble(&value)) {
             return value;
@@ -39,6 +38,7 @@ private:
     Slic3r::Step& m_file;
     wxCheckBox* m_checkbox = nullptr;
     wxCheckBox* m_split_compound_checkbox = nullptr;
+    wxCheckBox* m_save_default_checkbox = nullptr;
     wxString m_linear_last;
     wxString m_angle_last;
     wxStaticText* mesh_face_number_text;

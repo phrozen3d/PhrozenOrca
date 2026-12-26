@@ -3,15 +3,88 @@
 #include "I18N.hpp"
 
 #include "GUI_App.hpp"
+#include "slic3r/Utils/bambu_networking.hpp"
 #include "MainFrame.hpp"
 #include "Widgets/RadioBox.hpp"
+#include <wx/event.h>
+#include <wx/gdicmn.h>
+#include "slic3r/GUI/MultiMachine.hpp"
+#include <wx/dc.h>
+#include "slic3r/GUI/Widgets/StateColor.hpp"
+#include <wx/dcclient.h>
+#include "slic3r/GUI/GUI_Utils.hpp"
+#include "slic3r/GUI/GUI.hpp"
+#include "slic3r/GUI/AmsMappingPopup.hpp"
+#include "slic3r/GUI/MultiTaskManagerPage.hpp"
+#include <map>
+#include <string>
+#include <vector>
+#include <algorithm>
+#include "slic3r/GUI/Jobs/PrintJob.hpp"
+#include "libslic3r/Utils.hpp"
+#include <boost/log/trivial.hpp>
+#include "slic3r/GUI/DeviceCore/DevDefs.h"
+#include "slic3r/GUI/PartPlate.hpp"
+#include "libslic3r/PrintConfig.hpp"
+#include <nlohmann/json.hpp>
+#include "slic3r/GUI/MsgDialog.hpp"
+#include "slic3r/GUI/Widgets/Label.hpp"
+#include "slic3r/GUI/Widgets/TextInput.hpp"
+#include <utility>
+#include "slic3r/GUI/SelectMachine.hpp"
+#include <wx/arrstr.h>
+#include <wx/chartype.h>
+#include <wx/layout.h>
+#include "slic3r/GUI/Widgets/Button.hpp"
+#include "slic3r/GUI/MultiMachinePage.hpp"
+#include "libslic3r/Config.hpp"
+#include "slic3r/GUI/BitmapCache.hpp"
+#include "libslic3r/GCode/ThumbnailData.hpp"
+#include <wx/image.h>
+#include <cstdio>
+#include "slic3r/GUI/Auxiliary.hpp"
+#include <cstddef>
+#include <cstring>
 #include <wx/listimpl.cpp>
+#include <wx/scrolwin.h>
+#include <wx/string.h>
+#include <wx/toplevel.h>
+#include <wx/sizer.h>
+#include <wx/panel.h>
+#include <wx/timer.h>
+#include <wx/tglbtn.h>
+#include <wx/valtext.h>
+#include <wx/stattext.h>
+#include <wx/textctrl.h>
+#include <wx/wxcrt.h>
+#include <wx/simplebook.h>
+
+#include "DeviceCore/DevManager.h"
+#include "DeviceCore/DevStorage.h"
+#include "libslic3r/AppConfig.hpp"
+#include "libslic3r/GCode/GCodeProcessor.hpp"
+#include "libslic3r/Model.hpp"
+#include "libslic3r/Preset.hpp"
+#include "libslic3r/PresetBundle.hpp"
+#include "libslic3r/Print.hpp"
+#include "libslic3r/ProjectTask.hpp"
+#include "slic3r/GUI/DeviceManager.hpp"
+#include "slic3r/GUI/Jobs/SendJob.hpp"
+#include "slic3r/GUI/Plater.hpp"
+#include "slic3r/GUI/Widgets/CheckBox.hpp"
+#include "slic3r/GUI/wxExtensions.hpp"
+#include <boost/filesystem.hpp>
+#include <wx/dcgraph.h>
+
+namespace fs = boost::filesystem;
+using json = nlohmann::json;
 
 namespace Slic3r {
 namespace GUI {
 
-
-
+#define MATERIAL_ITEM_SIZE wxSize(FromDIP(64), FromDIP(34))
+#define MATERIAL_ITEM_REAL_SIZE wxSize(FromDIP(62), FromDIP(32))
+#define MAPPING_ITEM_REAL_SIZE wxSize(FromDIP(48), FromDIP(45))
 WX_DEFINE_LIST(AmsRadioSelectorList);
 
 class ScrolledWindow : public wxScrolledWindow {
@@ -198,11 +271,11 @@ void SendDeviceItem::doRender(wxDC& dc)
     if (state_local_task <= 1) {
         dc.DrawBitmap(m_bitmap_check_disable.bmp(), wxPoint(left, (size.y - m_bitmap_check_disable.GetBmpSize().y) / 2 ));
     }
- 
+
     left += FromDIP(SEND_LEFT_PRINTABLE);
-     
+
     //dev names
-    DrawTextWithEllipsis(dc, wxString::FromUTF8(get_obj()->dev_name),  FromDIP(SEND_LEFT_DEV_NAME), left);
+    DrawTextWithEllipsis(dc, wxString::FromUTF8(get_obj()->get_dev_name()),  FromDIP(SEND_LEFT_DEV_NAME), left);
     left += FromDIP(SEND_LEFT_DEV_NAME);
 
     //device state
@@ -224,7 +297,7 @@ void SendDeviceItem::doRender(wxDC& dc)
 
 
     //AMS
-    if (!obj_->has_ams()) {
+    if (!obj_->HasAms()) {
         DrawTextWithEllipsis(dc, _L("No AMS"), FromDIP(SEND_LEFT_DEV_NAME), left);
     }
     else {
@@ -240,7 +313,7 @@ void SendDeviceItem::doRender(wxDC& dc)
 void SendDeviceItem::post_event(wxCommandEvent&& event)
 {
     event.SetEventObject(this);
-    event.SetString(obj_->dev_id);
+    event.SetString(obj_->get_dev_id());
     event.SetInt(state_selected);
     wxPostEvent(this, event);
 }
@@ -273,7 +346,7 @@ SendMultiMachinePage::SendMultiMachinePage(Plater* plater)
 
     m_main_scroll = new ScrolledWindow(this, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxVSCROLL);
     m_main_scroll->SetBackgroundColour(*wxWHITE);
-    m_main_scroll->SetScrollRate(5, 5);
+    m_main_scroll->SetScrollRate(5, FromDIP(20));
 
     m_sizer_body = new wxBoxSizer(wxVERTICAL);
     m_main_page = create_page();
@@ -337,16 +410,14 @@ void SendMultiMachinePage::on_dpi_changed(const wxRect& suggested_rect)
     print_weight->msw_rescale();
     timeimg->SetBitmap(print_time->bmp());
     weightimg->SetBitmap(print_weight->bmp());
-    m_button_add->Rescale();
-    m_button_add->SetMinSize(wxSize(FromDIP(90), FromDIP(36)));
-    m_button_add->SetMaxSize(wxSize(FromDIP(90), FromDIP(36)));
-    m_button_send->Rescale();
-    m_button_send->SetMinSize(wxSize(FromDIP(120), FromDIP(40)));
-    m_button_send->SetMinSize(wxSize(FromDIP(120), FromDIP(40)));
+    m_button_add->Rescale(); // ORCA no need to re set size
+    m_button_send->Rescale(); // ORCA no need to re set size
 
     for (auto it = m_device_items.begin(); it != m_device_items.end(); ++it) {
         it->second->Refresh();
     }
+
+    if (m_mapping_popup) { m_mapping_popup->msw_rescale();}
 
     Fit();
     Layout();
@@ -437,9 +508,9 @@ void SendMultiMachinePage::refresh_user_device()
     Fit();
 }
 
-BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
+PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
 {
-    BBL::PrintParams params;
+    PrintParams params;
 
     //get all setting
     bool bed_leveling = app_config->get("print", "bed_leveling") == "1" ? true : false;
@@ -447,12 +518,10 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
     bool timelapse = app_config->get("print", "timelapse") == "1" ? true : false;
     auto use_ams = false;
 
-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
     auto                     groupid = 0;
 
-
-    while (node) {
-        AmsRadioSelector* rs = node->GetData();
+    for (auto it = m_radio_group.begin(); it != m_radio_group.end(); ++it) {
+        AmsRadioSelector* rs = *it;
         if (rs->m_param_name == "use_ams" && rs->m_radiobox->GetValue()) {
             use_ams = true;
         }
@@ -460,13 +529,11 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
         if (rs->m_param_name == "use_extra" && rs->m_radiobox->GetValue()) {
             use_ams = false;
         }
-        
-        node = node->GetNext();
     }
 
     //use ams
 
-   
+
     PrintPrepareData job_data;
     m_plater->get_print_job_data(&job_data);
 
@@ -485,9 +552,9 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
     else
         curr_plate_idx = m_plater->get_partplate_list().get_curr_plate_index() + 1;
 
-    params.dev_ip = obj->dev_ip;
-    params.dev_id = obj->dev_id;
-    params.dev_name = obj->dev_name;
+    params.dev_ip = obj->get_dev_ip();
+    params.dev_id = obj->get_dev_id();
+    params.dev_name = obj->get_dev_name();
     params.ftp_folder = obj->get_ftp_folder();
     params.connection_type = obj->connection_type();
     params.print_type = "from_normal";
@@ -502,16 +569,49 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
 
     if (use_ams) {
         std::string ams_array;
+        std::string ams_array2;
         std::string mapping_info;
-        get_ams_mapping_result(ams_array, mapping_info);
+        get_ams_mapping_result(ams_array, ams_array2, mapping_info);
         params.ams_mapping = ams_array;
+        params.ams_mapping2 = ams_array2;
         params.ams_mapping_info = mapping_info;
     }
     else {
-        params.ams_mapping = "";
-        params.ams_mapping_info = "";
+        std::string temp;
+        std::string ams_array;
+        std::string ams_array2;
+        std::string mapping_info;
+
+        // change to old version
+        for(auto &info : m_ams_mapping_result){
+            info.tray_id = VIRTUAL_TRAY_DEPUTY_ID;
+            info.ams_id = VIRTUAL_AMS_DEPUTY_ID_STR;
+            info.slot_id = "0";
+        }
+        get_ams_mapping_result(ams_array, temp, mapping_info);
+
+        // change to new version
+        for(auto &info : m_ams_mapping_result){
+            info.tray_id = VIRTUAL_TRAY_DEPUTY_ID;
+            info.ams_id = VIRTUAL_AMS_MAIN_ID_STR;
+            info.slot_id = "0";
+        }
+        temp.clear();
+        mapping_info.clear();
+        get_ams_mapping_result(temp, ams_array2, mapping_info);
+
+        // restore
+        for(auto &info : m_ams_mapping_result){
+            info.tray_id = 0;
+            info.ams_id = "";
+            info.slot_id = "";
+        }
+
+        params.ams_mapping = ams_array;
+        params.ams_mapping2 = ams_array2;
+        params.ams_mapping_info = mapping_info;
     }
-    
+
     params.connection_type = obj->connection_type();
     params.task_use_ams = use_ams;
 
@@ -527,7 +627,7 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
     else {
         filename = m_current_project_name;
     }
-    
+
     if (m_print_plate_idx == PLATE_ALL_IDX && filename.empty()) {
         filename = _L("Untitled");
     }
@@ -565,7 +665,7 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
             params.comments = "no_ip";
         else if (obj->is_support_cloud_print_only)
             params.comments = "low_version";
-        else if (obj->get_sdcard_state() == MachineObject::SdcardState::NO_SDCARD)
+        else if (obj->GetStorage()->get_sdcard_state() == DevStorage::SdcardState::NO_SDCARD)
             params.comments = "no_sdcard";
         else if (params.password.empty())
             params.comments = "no_password";
@@ -574,13 +674,12 @@ BBL::PrintParams SendMultiMachinePage::request_params(MachineObject* obj)
     return params;
 }
 
-bool SendMultiMachinePage::get_ams_mapping_result(std::string& mapping_array_str, std::string& ams_mapping_info)
+bool SendMultiMachinePage::get_ams_mapping_result(std::string &mapping_array_str, std::string &mapping_array_str2, std::string &ams_mapping_info)
 {
-    if (m_ams_mapping_result.empty())
-        return false;
+    if (m_ams_mapping_result.empty()) return false;
 
     bool valid_mapping_result = true;
-    int invalid_count = 0;
+    int  invalid_count        = 0;
     for (int i = 0; i < m_ams_mapping_result.size(); i++) {
         if (m_ams_mapping_result[i].tray_id == -1) {
             valid_mapping_result = false;
@@ -590,38 +689,72 @@ bool SendMultiMachinePage::get_ams_mapping_result(std::string& mapping_array_str
 
     if (invalid_count == m_ams_mapping_result.size()) {
         return false;
-    }
-    else {
-        json          j = json::array();
+    } else {
+        json mapping_v0_json   = json::array();
+        json mapping_v1_json   = json::array();
         json mapping_info_json = json::array();
 
-        for (int i = 0; i < wxGetApp().preset_bundle->filament_presets.size(); i++) {
-            int tray_id = -1;
-            json mapping_item;
-            mapping_item["ams"] = tray_id;
-            mapping_item["targetColor"] = "";
-            mapping_item["filamentId"] = "";
-            mapping_item["filamentType"] = "";
+        /* get filament maps */
+        std::vector<int> filament_maps;
+        Plater *         plater = wxGetApp().plater();
+        if (plater) {
+            PartPlate *curr_plate = plater->get_partplate_list().get_curr_plate();
+            if (curr_plate) {
+                filament_maps = curr_plate->get_filament_maps();
+            } else {
+                BOOST_LOG_TRIVIAL(error) << "get_ams_mapping_result, curr_plate is nullptr";
+            }
+        } else {
+            BOOST_LOG_TRIVIAL(error) << "get_ams_mapping_result, plater is nullptr";
+        }
 
+        for (int i = 0; i < wxGetApp().preset_bundle->filament_presets.size(); i++) {
+            int  tray_id = -1;
+            json mapping_item_v1;
+            mapping_item_v1["ams_id"]  = 0xff;
+            mapping_item_v1["slot_id"] = 0xff;
+            json mapping_item;
+            mapping_item["ams"]          = tray_id;
+            mapping_item["targetColor"]  = "";
+            mapping_item["filamentId"]   = "";
+            mapping_item["filamentType"] = "";
             for (int k = 0; k < m_ams_mapping_result.size(); k++) {
                 if (m_ams_mapping_result[k].id == i) {
-                    tray_id = m_ams_mapping_result[k].tray_id;
-                    mapping_item["ams"] = tray_id;
+                    tray_id                      = m_ams_mapping_result[k].tray_id;
+                    mapping_item["ams"]          = tray_id;
                     mapping_item["filamentType"] = m_filaments[k].type;
-                    auto it = wxGetApp().preset_bundle->filaments.find_preset(wxGetApp().preset_bundle->filament_presets[i]);
-                    if (it != nullptr) {
-                        mapping_item["filamentId"] = it->filament_id;
+                    if (i >= 0 && i < wxGetApp().preset_bundle->filament_presets.size()) {
+                        auto it = wxGetApp().preset_bundle->filaments.find_preset(wxGetApp().preset_bundle->filament_presets[i]);
+                        if (it != nullptr) { mapping_item["filamentId"] = it->filament_id; }
                     }
-                    //convert #RRGGBB to RRGGBBAA
+                    /* nozzle id */
+                    mapping_item["nozzleId"] = 0;
+
+                    // convert #RRGGBB to RRGGBBAA
                     mapping_item["sourceColor"] = m_filaments[k].color;
                     mapping_item["targetColor"] = m_ams_mapping_result[k].color;
+                    if (tray_id == VIRTUAL_TRAY_MAIN_ID || tray_id == VIRTUAL_TRAY_DEPUTY_ID) { tray_id = -1; }
+
+                    /*new ams mapping data*/
+                    try {
+                        if (m_ams_mapping_result[k].ams_id.empty() || m_ams_mapping_result[k].slot_id.empty()) { // invalid case
+                            mapping_item_v1["ams_id"]  = VIRTUAL_TRAY_MAIN_ID;
+                            mapping_item_v1["slot_id"] = VIRTUAL_TRAY_MAIN_ID;
+                        } else {
+                            mapping_item_v1["ams_id"]  = std::stoi(m_ams_mapping_result[k].ams_id);
+                            mapping_item_v1["slot_id"] = std::stoi(m_ams_mapping_result[k].slot_id);
+                        }
+                    } catch (...) {}
                 }
             }
-            j.push_back(tray_id);
+            mapping_v0_json.push_back(tray_id);
+            mapping_v1_json.push_back(mapping_item_v1);
             mapping_info_json.push_back(mapping_item);
         }
-        mapping_array_str = j.dump();
-        ams_mapping_info = mapping_info_json.dump();
+
+        mapping_array_str  = mapping_v0_json.dump();
+        mapping_array_str2 = mapping_v1_json.dump();
+        ams_mapping_info   = mapping_info_json.dump();
         return valid_mapping_result;
     }
     return true;
@@ -655,7 +788,7 @@ void SendMultiMachinePage::on_send(wxCommandEvent& event)
     // export config 3mf if needed
     result = m_plater->export_config_3mf(m_print_plate_idx);
     if (result < 0) {
-        BOOST_LOG_TRIVIAL(trace) << "export_config_3mf failed, result = " << result;
+        BOOST_LOG_TRIVIAL(info) << "export_config_3mf failed, result = " << result;
         return;
     }
 
@@ -666,15 +799,15 @@ void SendMultiMachinePage::on_send(wxCommandEvent& event)
     }
 
 
-    std::vector<BBL::PrintParams> print_params;
+    std::vector<PrintParams> print_params;
 
     for (auto it = m_device_items.begin(); it != m_device_items.end(); ++it) {
         auto obj = it->second->get_obj();
 
         if (obj && obj->is_online() && !obj->can_abort() && !obj->is_in_upgrading() && it->second->get_state_selected() == 1 && it->second->state_printable <= 2) {
 
-            if (!it->second->is_blocking_printing(obj)) {
-                BBL::PrintParams params = request_params(obj);
+            if (!wxGetApp().is_blocking_printing(obj)) {
+                PrintParams params = request_params(obj);
                 print_params.push_back(params);
             }
         }
@@ -733,7 +866,7 @@ bool SendMultiMachinePage::Show(bool show)
         m_refresh_timer->Stop();
         m_refresh_timer->SetOwner(this);
         m_refresh_timer->Start(4000);
-        wxPostEvent(this, wxTimerEvent());
+        wxPostEvent(this, wxTimerEvent(*m_refresh_timer));
     }
     else {
         m_refresh_timer->Stop();
@@ -742,7 +875,7 @@ bool SendMultiMachinePage::Show(bool show)
            dev->subscribe_device_list(std::vector<std::string>());
         }
     }
-    return wxDialog::Show(show);
+    return DPIDialog::Show(show);
 }
 
 wxBoxSizer* SendMultiMachinePage::create_item_title(wxString title, wxWindow* parent, wxString tooltip)
@@ -750,13 +883,13 @@ wxBoxSizer* SendMultiMachinePage::create_item_title(wxString title, wxWindow* pa
     wxBoxSizer* m_sizer_title = new wxBoxSizer(wxHORIZONTAL);
 
     auto m_title = new wxStaticText(parent, wxID_ANY, title, wxDefaultPosition, wxDefaultSize, 0);
-    m_title->SetForegroundColour(DESIGN_GRAY800_COLOR);
+    m_title->SetForegroundColour(SEND_DESIGN_GRAY800_COLOR);
     m_title->SetFont(::Label::Head_13);
     m_title->Wrap(-1);
     m_title->SetToolTip(tooltip);
 
     auto m_line = new wxPanel(parent, wxID_ANY, wxDefaultPosition, wxSize(-1, 1), wxTAB_TRAVERSAL);
-    m_line->SetBackgroundColour(DESIGN_GRAY400_COLOR);
+    m_line->SetBackgroundColour(SEND_DESIGN_GRAY400_COLOR);
 
     m_sizer_title->Add(m_title, 0, wxALIGN_CENTER | wxALL, 3);
     m_sizer_title->Add(0, 0, 0, wxLEFT, 9);
@@ -779,7 +912,7 @@ wxBoxSizer* SendMultiMachinePage::create_item_checkbox(wxString title, wxWindow*
     m_sizer_checkbox->Add(0, 0, 0, wxEXPAND | wxLEFT, 8);
 
     auto checkbox_title = new wxStaticText(parent, wxID_ANY, title, wxDefaultPosition, wxDefaultSize, 0);
-    checkbox_title->SetForegroundColour(DESIGN_GRAY900_COLOR);
+    checkbox_title->SetForegroundColour(SEND_DESIGN_GRAY900_COLOR);
     checkbox_title->SetFont(::Label::Body_13);
 
     auto size = checkbox_title->GetTextExtent(title);
@@ -803,12 +936,12 @@ wxBoxSizer* SendMultiMachinePage::create_item_input(wxString str_before, wxStrin
 {
     wxBoxSizer* sizer_input = new wxBoxSizer(wxHORIZONTAL);
     auto input_title = new wxStaticText(parent, wxID_ANY, str_before);
-    input_title->SetForegroundColour(DESIGN_GRAY900_COLOR);
+    input_title->SetForegroundColour(SEND_DESIGN_GRAY900_COLOR);
     input_title->SetFont(::Label::Body_13);
     input_title->SetToolTip(tooltip);
     input_title->Wrap(-1);
 
-    auto input = new ::TextInput(parent, wxEmptyString, wxEmptyString, wxEmptyString, wxDefaultPosition, DESIGN_INPUT_SIZE, wxTE_PROCESS_ENTER);
+    auto input = new ::TextInput(parent, wxEmptyString, wxEmptyString, wxEmptyString, wxDefaultPosition, SEND_DESIGN_INPUT_SIZE, wxTE_PROCESS_ENTER);
     StateColor input_bg(std::pair<wxColour, int>(wxColour("#F0F0F1"), StateColor::Disabled), std::pair<wxColour, int>(*wxWHITE, StateColor::Enabled));
     input->SetBackgroundColor(input_bg);
     input->GetTextCtrl()->SetValue(app_config->get(param));
@@ -816,7 +949,7 @@ wxBoxSizer* SendMultiMachinePage::create_item_input(wxString str_before, wxStrin
     input->GetTextCtrl()->SetValidator(validator);
 
     auto second_title = new wxStaticText(parent, wxID_ANY, str_after, wxDefaultPosition, wxDefaultSize, wxST_ELLIPSIZE_END);
-    second_title->SetForegroundColour(DESIGN_GRAY900_COLOR);
+    second_title->SetForegroundColour(SEND_DESIGN_GRAY900_COLOR);
     second_title->SetFont(::Label::Body_13);
     second_title->SetToolTip(tooltip);
     second_title->Wrap(-1);
@@ -870,19 +1003,36 @@ wxBoxSizer* SendMultiMachinePage::create_item_radiobox(wxString title, wxWindow*
 
 void SendMultiMachinePage::OnSelectRadio(wxMouseEvent& event)
 {
-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
+    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
     auto                     groupid = 0;
 
-    while (node) {
-        AmsRadioSelector* rs = node->GetData();
-        if (rs->m_radiobox->GetId() == event.GetId()) groupid = rs->m_groupid;
-        node = node->GetNext();
-    }
+    //while (node) {
+    //    AmsRadioSelector* rs = node->GetData();
+    //    if (rs->m_radiobox->GetId() == event.GetId()) groupid = rs->m_groupid;
+    //    node = node->GetNext();
+    //}
 
     node = m_radio_group.GetFirst();
     while (node) {
-        AmsRadioSelector* rs = node->GetData();
-        if (rs->m_groupid == groupid && rs->m_radiobox->GetId() == event.GetId()) rs->m_radiobox->SetValue(true);
+        AmsRadioSelector *rs = node->GetData();
+        if (rs->m_groupid == groupid && rs->m_radiobox->GetId() == event.GetId()) {
+            rs->m_radiobox->SetValue(true);
+            if (rs->m_param_name == "use_external") {
+                MaterialHash::iterator iter = m_material_list.begin();
+                while (iter != m_material_list.end()) {
+                    Material *    item = iter->second;
+                    MaterialItem *m    = item->item;
+                    if (item->id == m_current_filament_id) { m->set_ams_info(wxColour("#CECECE"), _L("Ext"), 0, std::vector<wxColour>()); }
+                    iter++;
+                }
+            } else if (rs->m_param_name == "use_ams") {
+                m_current_filament_id = 1;
+                wxCommandEvent event(EVT_SET_FINISH_MAPPING);
+                event.SetInt(0);
+                event.SetString("206|206|206|255|A1|1|0|0");
+                wxPostEvent(this, event);
+            }
+        }
         if (rs->m_groupid == groupid && rs->m_radiobox->GetId() != event.GetId()) rs->m_radiobox->SetValue(false);
         node = node->GetNext();
     }
@@ -890,7 +1040,7 @@ void SendMultiMachinePage::OnSelectRadio(wxMouseEvent& event)
 
 void SendMultiMachinePage::on_select_radio(std::string param)
 {
-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
+    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
     auto                     groupid = 0;
 
     while (node) {
@@ -910,7 +1060,7 @@ void SendMultiMachinePage::on_select_radio(std::string param)
 
 bool SendMultiMachinePage::get_value_radio(std::string param)
 {
-    AmsRadioSelectorList::Node* node = m_radio_group.GetFirst();
+    AmsRadioSelectorList::compatibility_iterator node = m_radio_group.GetFirst();
     auto                     groupid = 0;
     while (node) {
         AmsRadioSelector* rs = node->GetData();
@@ -924,11 +1074,11 @@ bool SendMultiMachinePage::get_value_radio(std::string param)
 void SendMultiMachinePage::on_set_finish_mapping(wxCommandEvent& evt)
 {
     auto selection_data = evt.GetString();
-    auto selection_data_arr = wxSplit(selection_data.ToStdString(), '|');
+    auto selection_data_arr = wxSplit(selection_data, '|');
 
     BOOST_LOG_TRIVIAL(info) << "The ams mapping selection result: data is " << selection_data;
 
-    if (selection_data_arr.size() == 6) {
+    if (selection_data_arr.size() == 8) {
         auto ams_colour = wxColour(wxAtoi(selection_data_arr[0]), wxAtoi(selection_data_arr[1]), wxAtoi(selection_data_arr[2]), wxAtoi(selection_data_arr[3]));
         int  old_filament_id = (int)wxAtoi(selection_data_arr[5]);
 
@@ -950,11 +1100,14 @@ void SendMultiMachinePage::on_set_finish_mapping(wxCommandEvent& evt)
         for (auto i = 0; i < m_ams_mapping_result.size(); i++) {
             if (m_ams_mapping_result[i].id == wxAtoi(selection_data_arr[5])) {
                 m_ams_mapping_result[i].tray_id = evt.GetInt();
-                auto ams_colour = wxColour(wxAtoi(selection_data_arr[0]), wxAtoi(selection_data_arr[1]), wxAtoi(selection_data_arr[2]), wxAtoi(selection_data_arr[3]));
-                wxString color = wxString::Format("#%02X%02X%02X%02X", ams_colour.Red(), ams_colour.Green(), ams_colour.Blue(), ams_colour.Alpha());
-                m_ams_mapping_result[i].color = color.ToStdString();
-                m_ams_mapping_result[i].ctype = ctype;
+                auto     ams_colour = wxColour(wxAtoi(selection_data_arr[0]), wxAtoi(selection_data_arr[1]), wxAtoi(selection_data_arr[2]), wxAtoi(selection_data_arr[3]));
+                wxString color      = wxString::Format("#%02X%02X%02X%02X", ams_colour.Red(), ams_colour.Green(), ams_colour.Blue(), ams_colour.Alpha());
+                m_ams_mapping_result[i].color  = color.ToStdString();
+                m_ams_mapping_result[i].ctype  = ctype;
                 m_ams_mapping_result[i].colors = tray_cols;
+
+                m_ams_mapping_result[i].ams_id  = selection_data_arr[6].ToStdString();
+                m_ams_mapping_result[i].slot_id = selection_data_arr[7].ToStdString();
             }
             BOOST_LOG_TRIVIAL(trace) << "The ams mapping result: id is " << m_ams_mapping_result[i].id << "tray_id is " << m_ams_mapping_result[i].tray_id;
         }
@@ -1073,7 +1226,7 @@ wxPanel* SendMultiMachinePage::create_page()
     m_sizer_basic_time->Add(m_stext_time, 0, wxALL, FromDIP(5));
     m_sizer_basic->Add(m_sizer_basic_time, 0, wxALIGN_CENTER, 0);
     m_sizer_basic->Add(0, 0, 0, wxEXPAND | wxLEFT | wxRIGHT, FromDIP(30));
-    
+
     print_weight = new ScalableBitmap(m_title_panel, "print-weight", 18);
     weightimg = new wxStaticBitmap(m_title_panel, wxID_ANY, print_weight->bmp(), wxDefaultPosition, wxSize(FromDIP(18), FromDIP(18)), 0);
     m_sizer_basic_weight->Add(weightimg, 1, wxEXPAND | wxALL, FromDIP(5));
@@ -1101,7 +1254,7 @@ wxPanel* SendMultiMachinePage::create_page()
 
     // add ams item
     m_ams_list_sizer = new wxGridSizer(0, 4, 0, FromDIP(5));
-    //sync_ams_list();
+
     sizer->Add(m_ams_list_sizer, 0, wxLEFT, FromDIP(25));
     sizer->AddSpacer(FromDIP(10));
 
@@ -1127,7 +1280,7 @@ wxPanel* SendMultiMachinePage::create_page()
     m_select_checkbox->Bind(wxEVT_TOGGLEBUTTON, [this](wxCommandEvent& e) {
         if (m_select_checkbox->GetValue()) {
             for (auto it = m_device_items.begin(); it != m_device_items.end(); it++) {
-                
+
                 if (it->second->state_printable <= 2) {
                     it->second->selected();
                 }
@@ -1142,7 +1295,7 @@ wxPanel* SendMultiMachinePage::create_page()
         e.Skip();
     });
 
-    m_printer_name = new Button(m_table_head_panel, _L("Device Name"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SIZE);
+    m_printer_name = new Button(m_table_head_panel, _L("Device Name"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SINGLE_SIZE);
     m_printer_name->SetBackgroundColor(head_bg);
     m_printer_name->SetCornerRadius(0);
     m_printer_name->SetFont(TABLE_HEAD_FONT);
@@ -1164,7 +1317,7 @@ wxPanel* SendMultiMachinePage::create_page()
     m_table_head_sizer->Add( 0, 0, 0, wxLEFT, FromDIP(10) );
     m_table_head_sizer->Add(m_printer_name, 0, wxALIGN_CENTER_VERTICAL, 0);
 
-    m_device_status = new Button(m_table_head_panel, _L("Device Status"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SIZE);
+    m_device_status = new Button(m_table_head_panel, _L("Device Status"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SINGLE_SIZE);
     m_device_status->SetBackgroundColor(head_bg);
     m_device_status->SetFont(TABLE_HEAD_FONT);
     m_device_status->SetCornerRadius(0);
@@ -1207,7 +1360,7 @@ wxPanel* SendMultiMachinePage::create_page()
 
     //m_table_head_sizer->Add(m_task_status, 0, wxALIGN_CENTER_VERTICAL, 0);
 
-    m_ams = new Button(m_table_head_panel, _L("AMS Status"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SIZE, false);
+    m_ams = new Button(m_table_head_panel, _L("AMS Status"), "toolbar_double_directional_arrow", wxNO_BORDER, ICON_SINGLE_SIZE, false);
     m_ams->SetBackgroundColor(head_bg);
     m_ams->SetCornerRadius(0);
     m_ams->SetFont(TABLE_HEAD_FONT);
@@ -1228,7 +1381,7 @@ wxPanel* SendMultiMachinePage::create_page()
     });
     m_table_head_sizer->Add(m_ams, 0, wxALIGN_CENTER_VERTICAL, 0);
 
-    m_refresh_button = new Button(m_table_head_panel, "", "mall_control_refresh", wxNO_BORDER, ICON_SIZE, false);
+    m_refresh_button = new Button(m_table_head_panel, "", "mall_control_refresh", wxNO_BORDER, ICON_SINGLE_SIZE, false);
     m_refresh_button->SetBackgroundColor(head_bg);
     m_refresh_button->SetCornerRadius(0);
     m_refresh_button->SetFont(TABLE_HEAD_FONT);
@@ -1253,25 +1406,12 @@ wxPanel* SendMultiMachinePage::create_page()
     m_tip_text->SetMinSize(wxSize(FromDIP(DEVICE_ITEM_MAX_WIDTH), -1));
     m_tip_text->SetMaxSize(wxSize(FromDIP(DEVICE_ITEM_MAX_WIDTH), -1));
     m_tip_text->SetLabel(_L("Please select the devices you would like to manage here (up to 6 devices)"));
-    m_tip_text->SetForegroundColour(DESIGN_GRAY800_COLOR);
+    m_tip_text->SetForegroundColour(SEND_DESIGN_GRAY800_COLOR);
     m_tip_text->SetFont(::Label::Head_20);
     m_tip_text->Wrap(-1);
 
-    auto m_btn_bg_enable = StateColor(
-        std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed),
-        std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(255, 124, 63), StateColor::Normal)
-    );
-
     m_button_add = new Button(main_page, _L("Add"));
-    m_button_add->SetBackgroundColor(m_btn_bg_enable);
-    m_button_add->SetBorderColor(m_btn_bg_enable);
-    m_button_add->SetTextColor(*wxWHITE);
-    m_button_add->SetFont(Label::Body_12);
-    m_button_add->SetCornerRadius(6);
-    m_button_add->SetMinSize(wxSize(FromDIP(90), FromDIP(36)));
-    m_button_add->SetMaxSize(wxSize(FromDIP(90), FromDIP(36)));
-
+    m_button_add->SetStyle(ButtonStyle::Confirm, ButtonType::Window);
     m_button_add->Bind(wxEVT_BUTTON, [this](wxCommandEvent& evt) {
         MultiMachinePickPage dlg;
         dlg.ShowModal();
@@ -1281,7 +1421,7 @@ wxPanel* SendMultiMachinePage::create_page()
 
     scroll_macine_list = new wxScrolledWindow(main_page, wxID_ANY, wxDefaultPosition, wxSize(FromDIP(800), FromDIP(300)), wxHSCROLL | wxVSCROLL);
     scroll_macine_list->SetBackgroundColour(*wxWHITE);
-    scroll_macine_list->SetScrollRate(5, 5);
+    scroll_macine_list->SetScrollRate(5, FromDIP(SEND_ITEM_MAX_HEIGHT));
     scroll_macine_list->SetMinSize(wxSize(FromDIP(DEVICE_ITEM_MAX_WIDTH), 10 * FromDIP(SEND_ITEM_MAX_HEIGHT)));
     scroll_macine_list->SetMaxSize(wxSize(FromDIP(DEVICE_ITEM_MAX_WIDTH), 10 * FromDIP(SEND_ITEM_MAX_HEIGHT)));
 
@@ -1298,7 +1438,7 @@ wxPanel* SendMultiMachinePage::create_page()
 
     // add printing options
     wxBoxSizer* title_print_option = create_item_title(_L("Printing Options"), main_page, "");
-    wxBoxSizer* item_bed_level = create_item_checkbox(_L("Bed Leveling"), main_page, "", 50, "bed_leveling");
+    wxBoxSizer* item_bed_level = create_item_checkbox(_L("Bed leveling"), main_page, "", 50, "bed_leveling");
     wxBoxSizer* item_timelapse = create_item_checkbox(_L("Timelapse"), main_page, "", 50, "timelapse");
     wxBoxSizer* item_flow_dy_ca = create_item_checkbox(_L("Flow Dynamic Calibration"), main_page, "", 50, "flow_cali");
     sizer->Add(title_print_option, 0, wxEXPAND, 0);
@@ -1312,7 +1452,7 @@ wxPanel* SendMultiMachinePage::create_page()
     // add send option
     wxBoxSizer* title_send_option = create_item_title(_L("Send Options"), main_page, "");
     wxBoxSizer* max_printer_send = create_item_input(_L("Send to"), _L("printers at the same time. (It depends on how many devices can undergo heating at the same time.)"), main_page, "", "max_send");
-    wxBoxSizer* delay_time = create_item_input(_L("Wait"), _L("minute each batch. (It depends on how long it takes to complete the heating.)"), main_page, "", "sending_interval");
+    wxBoxSizer* delay_time = create_item_input(_L("Wait"), _L("minute each batch. (It depends on how long it takes to complete heating.)"), main_page, "", "sending_interval");
     sizer->Add(title_send_option, 0, wxEXPAND, 0);
     sizer->Add(max_printer_send, 0, wxLEFT, FromDIP(20));
     sizer->AddSpacer(FromDIP(3));
@@ -1320,17 +1460,8 @@ wxPanel* SendMultiMachinePage::create_page()
     sizer->AddSpacer(FromDIP(10));
 
     // add send button
-    btn_bg_enable = StateColor(std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed), std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Hovered),
-        std::pair<wxColour, int>(wxColour(255, 124, 63), StateColor::Normal));
-
     m_button_send = new Button(main_page, _L("Send"));
-    m_button_send->SetBackgroundColor(btn_bg_enable);
-    m_button_send->SetBorderColor(btn_bg_enable);
-    m_button_send->SetTextColor(StateColor::darkModeColorFor("#FFFFFE"));
-    m_button_send->SetSize(wxSize(FromDIP(120), FromDIP(40)));
-    m_button_send->SetMinSize(wxSize(FromDIP(120), FromDIP(40)));
-    m_button_send->SetMinSize(wxSize(FromDIP(120), FromDIP(40)));
-    m_button_send->SetCornerRadius(FromDIP(5));
+    m_button_send->SetStyle(ButtonStyle::Confirm, ButtonType::Choice);
     m_button_send->Bind(wxEVT_BUTTON, &SendMultiMachinePage::on_send, this);
     //m_button_send->Disable();
     //m_button_send->SetBackgroundColor(wxColour(0x90, 0x90, 0x90));
@@ -1376,7 +1507,7 @@ void SendMultiMachinePage::sync_ams_list()
         }
     }
 
-    auto           extruders = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_used_extruders();
+    auto           extruders = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_used_filaments();
     BitmapCache    bmcache;
     MaterialHash::iterator iter = m_material_list.begin();
     while (iter != m_material_list.end()) {
@@ -1402,10 +1533,11 @@ void SendMultiMachinePage::sync_ams_list()
         if (extruder >= materials.size() || extruder < 0 || extruder >= display_materials.size()) continue;
 
         MaterialItem* item = new MaterialItem(m_main_page, colour_rgb, _L(display_materials[extruder]));
-        item->set_ams_info(wxColour("#CECECE"), "A1", 0, std::vector<wxColour>());
+        //item->set_ams_info(wxColour("#CECECE"), "A1", 0, std::vector<wxColour>());
+        item->set_ams_info(wxColour("#CECECE"), _L("Ext"), 0, std::vector<wxColour>());
         m_ams_list_sizer->Add(item, 0, wxALL, FromDIP(4));
 
-        item->Bind(wxEVT_LEFT_UP, [this, item, materials, extruder](wxMouseEvent& e) {});
+        item->Bind(wxEVT_LEFT_UP, [materials](wxMouseEvent& e) {});
         item->Bind(wxEVT_LEFT_DOWN, [this, item, materials, extruder](wxMouseEvent& e) {
             MaterialHash::iterator iter = m_material_list.begin();
             while (iter != m_material_list.end()) {
@@ -1428,6 +1560,7 @@ void SendMultiMachinePage::sync_ams_list()
                 wxPoint pos = item->ClientToScreen(wxPoint(0, 0));
                 pos.y += item->GetRect().height;
                 m_mapping_popup->Move(pos);
+                m_mapping_popup->set_send_win(this);
                 m_mapping_popup->set_parent_item(item);
                 m_mapping_popup->set_current_filament_id(extruder);
                 m_mapping_popup->set_tag_texture(materials[extruder]);
@@ -1586,17 +1719,17 @@ void SendMultiMachinePage::on_rename_enter()
     }
 
     if (m_valid_type == Valid && new_file_name.empty()) {
-        info_line = _L("The name is not allowed to be empty.");
+        info_line = _L("The name field is not allowed to be empty.");
         m_valid_type = NoValid;
     }
 
     if (m_valid_type == Valid && new_file_name.find_first_of(' ') == 0) {
-        info_line = _L("The name is not allowed to start with space character.");
+        info_line = _L("The name is not allowed to start with a space.");
         m_valid_type = NoValid;
     }
 
     if (m_valid_type == Valid && new_file_name.find_last_of(' ') == new_file_name.length() - 1) {
-        info_line = _L("The name is not allowed to end with space character.");
+        info_line = _L("The name is not allowed to end with a space.");
         m_valid_type = NoValid;
     }
 

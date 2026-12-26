@@ -1,0 +1,12 @@
+{
+	"type": "filament",
+	"name": "SpiderMaker PLA Matte @System",
+	"inherits": "SpiderMaker PLA Matte @base",
+	"from": "system",
+	"setting_id": "41rfUeGTrJUDOy5H",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle",
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

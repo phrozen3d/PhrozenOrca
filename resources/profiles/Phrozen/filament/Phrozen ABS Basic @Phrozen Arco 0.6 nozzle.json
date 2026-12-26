@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen ABS Basic @Phrozen Arco 0.6 nozzle",
+	"inherits": "Phrozen ABS Basic @base",
+	"from": "system",
+	"setting_id": "VcOtegwNzKFpc4qh",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

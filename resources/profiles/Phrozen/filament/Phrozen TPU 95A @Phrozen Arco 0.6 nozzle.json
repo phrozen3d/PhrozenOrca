@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen TPU 95A @Phrozen Arco 0.6 nozzle",
+	"inherits": "Phrozen TPU 95A @base",
+	"from": "system",
+	"setting_id": "BTPd98EJ8AYYd526",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

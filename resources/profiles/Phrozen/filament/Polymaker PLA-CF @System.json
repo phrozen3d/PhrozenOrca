@@ -1,0 +1,13 @@
+{
+	"type": "filament",
+	"name": "Polymaker PLA-CF @System",
+	"inherits": "Polymaker PLA-CF @base",
+	"from": "system",
+	"setting_id": "iBwGOD7WtMipXoB2",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle",
+		"Phrozen Arco 0.4 nozzle",
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

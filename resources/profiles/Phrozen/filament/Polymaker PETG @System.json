@@ -1,0 +1,13 @@
+{
+	"type": "filament",
+	"name": "Polymaker PETG @System",
+	"inherits": "Polymaker PETG @base",
+	"from": "system",
+	"setting_id": "uAvKFeeXm0w7ON3H",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle",
+		"Phrozen Arco 0.4 nozzle",
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

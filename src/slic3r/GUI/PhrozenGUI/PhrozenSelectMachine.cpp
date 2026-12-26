@@ -1944,7 +1944,6 @@ void PhrozenSelectMachineDialog::do_send_to_printer()
     bool bIsUseChroma_Kit   = m_checkbox_list[ EPhrozenPrintOption::Chroma_Kit ]->GetValue();
 
     // 決定使用哪種格式
-    bool use_3mf=false;// 根據需求設定
     // 例如：如果需要保留完整專案資訊，設為 true
 
     // 1. 確保 m_print_plate_idx 對應的列印板是當前列印板
@@ -1992,7 +1991,7 @@ void PhrozenSelectMachineDialog::do_send_to_printer()
     this->Hide();
     bool bSuccessSend = false;
     try {
-        bSuccessSend = m_plater->send_gcode_legacy(PLATE_CURRENT_IDX, nullptr, use_3mf, target_print_host, m_remap_output_path);
+        bSuccessSend = m_plater->send_gcode_legacy(PLATE_CURRENT_IDX, nullptr, target_print_host, m_remap_output_path);
     } catch (...) {
         BOOST_LOG_TRIVIAL(error) << "Exception occurred in send_gcode_legacy()";
     }

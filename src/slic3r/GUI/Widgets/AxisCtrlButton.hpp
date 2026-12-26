@@ -1,17 +1,21 @@
 #ifndef slic3r_GUI_AxisCtrlButton_hpp_
 #define slic3r_GUI_AxisCtrlButton_hpp_
 
+#include <wx/gdicmn.h>
+#include "slic3r/GUI/Widgets/StateColor.hpp"
+#include <wx/event.h>
+#include <wx/dc.h>
 #include <wx/stattext.h>
 #include <wx/vlbox.h>
 #include <wx/combo.h>
 #include "../wxExtensions.hpp"
 #include "StateHandler.hpp"
 
-#pragma region AxisCtrlButton
+class wxDC;
+
+
 class AxisCtrlButton : public wxWindow
 {
-
-protected:
     wxSize minSize;
     double stretch;
     double r_outer;
@@ -44,7 +48,7 @@ protected:
         INNER_RIGHT = 7,
         INNER_HOME = 8,
 
-        //Phrozen Style Control Button
+        // Phrozen style control button
         PHROZEN_UP = 9,
         PHROZEN_LEFT = 10,
         PHROZEN_DOWN = 11,
@@ -52,7 +56,6 @@ protected:
         MOVE_STEP_01MM = 13,
         MOVE_STEP_1MM = 14,
         MOVE_STEP_10MM = 15,
-
 
         UNDEFINED = 16
     };
@@ -74,12 +77,12 @@ public:
 
     void Rescale();
 
-protected:
-    void render(wxDC& dc);
 private:
     void updateParams();
 
     void paintEvent(wxPaintEvent& evt);
+
+    void render(wxDC& dc);
 
     void mouseDown(wxMouseEvent& event);
     void mouseReleased(wxMouseEvent& event);
@@ -89,6 +92,4 @@ private:
 
     DECLARE_EVENT_TABLE()
 };
-#pragma endregion
-
 #endif // !slic3r_GUI_Button_hpp_

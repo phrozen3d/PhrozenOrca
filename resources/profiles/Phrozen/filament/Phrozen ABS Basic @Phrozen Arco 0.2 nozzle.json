@@ -1,0 +1,17 @@
+{
+	"type": "filament",
+	"name": "Phrozen ABS Basic @Phrozen Arco 0.2 nozzle",
+	"inherits": "Phrozen ABS Basic @base",
+	"from": "system",
+	"setting_id": "wil26kazGAKijRRo",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"2"
+	],
+	"filament_retraction_length": [
+		"0"
+	]
+}

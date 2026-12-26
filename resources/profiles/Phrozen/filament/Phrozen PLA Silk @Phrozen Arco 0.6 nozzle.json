@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Silk @Phrozen Arco 0.6 nozzle",
+	"inherits": "Phrozen PLA Silk @base",
+	"from": "system",
+	"setting_id": "a96mvcV3XZHiXBBv",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

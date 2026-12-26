@@ -1,0 +1,14 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Matte @Phrozen Arco 0.2 nozzle",
+	"inherits": "Phrozen PLA Matte @base",
+	"from": "system",
+	"setting_id": "IjzfgegKhs4P60mc",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"2"
+	]
+}

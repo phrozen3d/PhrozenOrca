@@ -1,6 +1,14 @@
 #include "CheckBox.hpp"
 
 #include "../wxExtensions.hpp"
+#include <wx/anybutton.h>
+#include <wx/gdicmn.h>
+#include <wx/checklst.h>
+#include <wx/tglbtn.h>
+
+#ifdef __WXGTK__
+#include "../GUI_Utils.hpp"
+#endif
 
 CheckBox::CheckBox(wxWindow *parent, int id)
     : wxBitmapToggleButton(parent, id, wxNullBitmap, wxDefaultPosition, wxDefaultSize, wxBORDER_NONE)
@@ -24,15 +32,20 @@ CheckBox::CheckBox(wxWindow *parent, int id)
     Bind(wxEVT_ENTER_WINDOW, &CheckBox::updateBitmap, this);
     Bind(wxEVT_LEAVE_WINDOW, &CheckBox::updateBitmap, this);
 #endif
-	SetSize(m_on.GetBmpSize());
-	SetMinSize(m_on.GetBmpSize());
-	update();
+
+#ifdef __WXGTK__
+    Slic3r::GUI::RemoveButtonBorder(this);
+#endif
+
+    Rescale();
 }
 
 void CheckBox::SetValue(bool value)
 {
-	wxBitmapToggleButton::SetValue(value);
-	update();
+    if (wxBitmapToggleButton::GetValue() != value) {
+        wxBitmapToggleButton::SetValue(value);
+        update();
+    }
 }
 
 void CheckBox::SetHalfChecked(bool value)
@@ -53,7 +66,8 @@ void CheckBox::Rescale()
     m_half_focused.msw_rescale();
     m_off_focused.msw_rescale();
     SetSize(m_on.GetBmpSize());
-	update();
+    SetMinSize(m_on.GetBmpSize());
+    update();
 }
 
 void CheckBox::update()
@@ -73,6 +87,13 @@ void CheckBox::update()
 #ifdef __WXMSW__
 
 CheckBox::State CheckBox::GetNormalState() const { return State_Normal; }
+
+bool CheckBox::MSWCommand(WXUINT param, WXWORD id)
+{
+    // Owner-drawn, so a double click sends BN_DBLCLK besides the click wxAnyButton makes of it,
+    // and wxToggleButton toggles on both. Ignore it so a double click toggles twice, not three times.
+    return param == BN_DBLCLK || wxBitmapToggleButton::MSWCommand(param, id);
+}
 
 #endif
 

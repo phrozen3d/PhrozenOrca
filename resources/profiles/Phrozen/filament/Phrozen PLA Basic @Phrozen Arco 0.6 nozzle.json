@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Basic @Phrozen Arco 0.6 nozzle",
+	"inherits": "Phrozen PLA Basic @base",
+	"from": "system",
+	"setting_id": "aFCATksjSOgD96Hn",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

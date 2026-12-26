@@ -1,0 +1,14 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA HS CHT @Phrozen Arco 0.4 nozzle",
+	"inherits": "Phrozen PLA HS CHT @base",
+	"from": "system",
+	"setting_id": "nsGIV1ovCr4L56xn",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.4 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"42"
+	]
+}

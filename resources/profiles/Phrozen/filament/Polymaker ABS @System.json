@@ -1,0 +1,13 @@
+{
+	"type": "filament",
+	"name": "Polymaker ABS @System",
+	"inherits": "Polymaker ABS @base",
+	"from": "system",
+	"setting_id": "xHyxdf1cpS8YbW25",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle",
+		"Phrozen Arco 0.4 nozzle",
+		"Phrozen Arco 0.6 nozzle"
+	]
+}

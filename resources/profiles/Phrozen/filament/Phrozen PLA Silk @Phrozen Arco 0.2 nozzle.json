@@ -1,0 +1,14 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Silk @Phrozen Arco 0.2 nozzle",
+	"inherits": "Phrozen PLA Silk @base",
+	"from": "system",
+	"setting_id": "ZrCxWyHyZKTaeLUe",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.2 nozzle"
+	],
+	"filament_max_volumetric_speed": [
+		"2"
+	]
+}

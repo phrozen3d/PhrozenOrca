@@ -1,0 +1,11 @@
+{
+	"type": "filament",
+	"name": "Phrozen PLA Matte @Phrozen Arco 0.6 nozzle",
+	"inherits": "Phrozen PLA Matte @base",
+	"from": "system",
+	"setting_id": "NcR14OYOpPd4awuR",
+	"instantiation": "true",
+	"compatible_printers": [
+		"Phrozen Arco 0.6 nozzle"
+	]
+}
