@@ -717,6 +717,8 @@ wxMenu* MenuFactory::append_submenu_add_handy_model(wxMenu* menu, ModelVolumeTyp
 
     const std::vector<HandyModel>& models = handy_models();
     for (std::size_t i = 0; i < models.size(); ++i) {
+        if (models[i].has_orca_logo())
+            continue;
         append_menu_item(sub_menu, wxID_ANY, _(models[i].label), "",
             [i](wxCommandEvent&) { MenuFactory::load_handy_model(i); }, "", menu);
     }

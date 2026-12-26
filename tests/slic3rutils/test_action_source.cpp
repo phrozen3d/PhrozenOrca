@@ -255,8 +255,7 @@ TEST_CASE("Native command catalog includes the Help and developer-mode commands"
     const Slic3r::GUI::NativeCommand* first = find("help_keyboard_shortcuts");
     REQUIRE(first != nullptr);
     for (const char* key : {"help_setup_wizard", "help_open_config_folder", "help_migrate_filament_presets", "help_troubleshoot",
-                            "help_benchmark_3d_scene", "help_tip_of_the_day", "help_check_updates", "help_about", "open_wiki",
-                            "open_youtube"}) {
+                            "help_benchmark_3d_scene", "help_tip_of_the_day", "help_check_updates", "help_about", "open_wiki"}) {
         const Slic3r::GUI::NativeCommand* c = find(key);
         REQUIRE(c != nullptr);
         CHECK(c->group == first->group);
@@ -291,11 +290,10 @@ TEST_CASE("Native command catalog covers the Add menus", "[ActionSource][SpeedDi
         CHECK(*group == *primitive_group);
     }
 
-    const std::string* handy_group = group_of("add_handy_orca_cube");
+    const std::string* handy_group = group_of("add_handy_3dbenchy");
     REQUIRE(handy_group != nullptr);
-    for (const char* key : {"add_handy_orcasliced_combo", "add_handy_orca_badge", "add_handy_orca_tolerance_test",
-                            "add_handy_3dbenchy", "add_handy_cali_cat", "add_handy_autodesk_fdm_test", "add_handy_voron_cube",
-                            "add_handy_stanford_bunny", "add_handy_orca_string_hell"}) {
+    for (const char* key : {"add_handy_cali_cat", "add_handy_autodesk_fdm_test", "add_handy_voron_cube",
+                            "add_handy_stanford_bunny"}) {
         const std::string* group = group_of(key);
         INFO(key);
         REQUIRE(group != nullptr);
@@ -308,6 +306,11 @@ TEST_CASE("Native command catalog covers the Add menus", "[ActionSource][SpeedDi
         const std::string key = "add_handy_" + std::string(model.key);
         INFO(key);
         const auto it = std::find_if(commands.begin(), commands.end(), [&key](const auto& c) { return c.key == key; });
+        // Phrozen: models with the OrcaSlicer logo have no command.
+        if (model.has_orca_logo()) {
+            CHECK(it == commands.end());
+            continue;
+        }
         REQUIRE(it != commands.end());
         CHECK(it->title == model.label);
     }

@@ -1,8 +1,5 @@
 blank_issues_enabled: false
 contact_links:
-  - name: Community Support (Discord channel)
-    url: https://discord.gg/P4VE9UY9gJ
-    about: Please ask and answer support "how do I?"questions here.
-  - name: Discussion Forum
-    url: https://github.com/OrcaSlicer/OrcaSlicer/discussions
-    about: Please raise ideas and feature suggestions here.
+  - name: Phrozen Orca Wiki
+    url: https://github.com/phrozen3d/PhrozenOrca/wiki/Phrozen-Orca-Wiki-Page
+    about: Please read the guides here first.

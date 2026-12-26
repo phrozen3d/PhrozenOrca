@@ -474,7 +474,7 @@ std::string SceneBenchmarkDialog::report() const
 
     std::ostringstream out;
     out << SLIC3R_APP_NAME << " 3D scene benchmark\n"
-        << "Version:    " << SoftFever_VERSION << " (" << build_commit_label << ")\n"
+        << "Version:    " << Phrozen_VERSION << " (" << build_commit_label << ")\n"
         << "GPU:        " << gl.get_renderer() << '\n'
         << "OpenGL:     " << gl.get_version() << '\n'
         << "Viewport:   " << m_viewport_width << " x " << m_viewport_height << " px, " << m_camera_type << " camera\n"
@@ -494,7 +494,7 @@ std::string SceneBenchmarkDialog::report() const
         return collection.get_selected_preset_name() + (collection.get_edited_preset().is_dirty ? " (modified)" : "");
     };
     out << "Presets:    " << preset_name(presets.printers) << ", " << preset_name(presets.prints) << '\n'
-        << "Scene:      OrcaSliced Combo, " << PASS_FRAMES << " frames per pass\n";
+        << "Scene:      3DBenchy, " << PASS_FRAMES << " frames per pass\n";
     const GCodeViewer& gcode_viewer = wxGetApp().plater()->get_preview_canvas3D()->get_gcode_viewer();
     if (gcode_viewer.has_data())
         out << "Toolpaths:  " << gcode_viewer.get_vertices_count() << " vertices, " << gcode_viewer.get_layers_count() << " layers\n";
@@ -569,8 +569,9 @@ void run_scene_benchmark()
         return;
 
     const std::vector<MenuFactory::HandyModel>& models = MenuFactory::handy_models();
+    // Phrozen: 3DBenchy instead of the OrcaSliced Combo, which shows the OrcaSlicer logo.
     const auto combo = std::find_if(models.begin(), models.end(),
-                                    [](const MenuFactory::HandyModel& model) { return std::strcmp(model.key, "orcasliced_combo") == 0; });
+                                    [](const MenuFactory::HandyModel& model) { return std::strcmp(model.key, "3dbenchy") == 0; });
     MenuFactory::load_handy_model(size_t(combo - models.begin()));
     (new SceneBenchmarkDialog())->Show();
 }

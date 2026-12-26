@@ -785,7 +785,7 @@ wxString TroubleshootDialog::GetPackageType()
     wxString path = wxStandardPaths::Get().GetExecutablePath();
     wxString dir  = wxPathOnly(path);
 
-    if (path.Contains("OrcaSlicer\\build"))
+    if (path.Contains("PhrozenOrca\\build"))
         return "Local Build";
 
     if (wxFileExists(dir + "\\Uninstall.exe"))
@@ -801,7 +801,7 @@ wxString TroubleshootDialog::GetPackageType()
     //if (wxFileExists("/usr/bin/pacman")) return "Arch (pacman)";
 
     wxString path = wxStandardPaths::Get().GetExecutablePath();
-    if (path.Contains("OrcaSlicer/build")) return "Local Build";
+    if (path.Contains("PhrozenOrca/build")) return "Local Build";
     //if (path.StartsWith("/usr/local"))   return "Compiled (local)";
     if (path.StartsWith("/opt"))           return "Third-party";
 
@@ -810,7 +810,7 @@ wxString TroubleshootDialog::GetPackageType()
     wxString path = wxStandardPaths::Get().GetExecutablePath();
     wxString dir  = wxPathOnly(path);
 
-    if (path.Contains("OrcaSlicer/build"))
+    if (path.Contains("PhrozenOrca/build"))
         return "Local Build";
 
     //if (wxDirExists(dir + "/../_MASReceipt"))
@@ -819,7 +819,7 @@ wxString TroubleshootDialog::GetPackageType()
     if (path.Contains("/Cellar/") || wxGetEnv("HOMEBREW_PREFIX", nullptr))
         return "Homebrew";
 
-    if (path.StartsWith("/Volumes/OrcaSlicer")) // running from .dmg
+    if (path.StartsWith("/Volumes/PhrozenOrca")) // running from .dmg
         return "Temporary";
 
     if (path.StartsWith("/Applications"))

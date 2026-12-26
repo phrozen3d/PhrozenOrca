@@ -13147,7 +13147,8 @@ void Plater::priv::on_select_preset(wxCommandEvent &evt)
 #endif
 
         // Show shared profiles notification for the newly selected printer
-        if (wxGetApp().app_config->get_bool("show_shared_profiles_notification"))
+        // Phrozen: they are on Orca Cloud, so there is no notification while that is off.
+        if (AppConfig::CLOUD_SERVICES_AVAILABLE && wxGetApp().app_config->get_bool("show_shared_profiles_notification"))
         {
             std::string printer_name = wxGetApp().preset_bundle->printers.get_selected_preset_base().name;
             std::string encoded_name = Http::url_encode(printer_name);

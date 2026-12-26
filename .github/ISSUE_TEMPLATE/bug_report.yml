@@ -1,26 +1,26 @@
 name: 🐞 Bug Report
-description: Something behaves incorrectly while Orca Slicer keeps running
+description: Something behaves incorrectly while Phrozen Orca keeps running
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Thank you for using Orca Slicer and wanting to report a bug.**
+        **Thank you for using Phrozen Orca and wanting to report a bug.**
         
         Please note that this is not the place to make feature requests or ask for help.
-        For this, please use the [Feature request](https://github.com/OrcaSlicer/OrcaSlicer/issues/new?assignees=&labels=&projects=&template=feature_request.yml) issue type or you can discuss your idea on our [Discord server](https://discord.gg/P4VE9UY9gJ) with others.
+        For this, please use the [Feature request](https://github.com/phrozen3d/PhrozenOrca/issues/new?assignees=&labels=&projects=&template=feature_request.yml) issue type.
         
-        If Orca Slicer closes on its own, freezes or stops responding, please use the [Crash report](https://github.com/OrcaSlicer/OrcaSlicer/issues/new?assignees=&labels=&projects=&template=crash_report.yml) form instead. It asks for the logs a crash needs.
+        If Phrozen Orca closes on its own, freezes or stops responding, please use the [Crash report](https://github.com/phrozen3d/PhrozenOrca/issues/new?assignees=&labels=&projects=&template=crash_report.yml) form instead. It asks for the logs a crash needs.
         
         Before filing, please check if the issue already exists (either open or closed) by using the search bar on the issues page. If it does, comment there. Even if it's closed, we can reopen it based on your comment.
   - type: checkboxes
     attributes:
-      label: Is this issue reproducible in the latest nightly build?
+      label: Is this issue reproducible in the latest release?
       description: >
-        Please verify this issue still happens in the latest nightly build first. It may already be fixed there:
-        [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+        Please verify this issue still happens in the latest release first. It may already be fixed there:
+        [Latest release](https://github.com/phrozen3d/PhrozenOrca/releases/latest).
       options:
-        - label: I have checked the latest nightly build and the issue is still reproducible
+        - label: I have checked the latest release and the issue is still reproducible
           required: true
   - type: checkboxes
     attributes:
@@ -32,9 +32,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: OrcaSlicer Version
-      description: Which version of Orca Slicer are you running? You can see the full version in `Help` -> `About Orca Slicer`.
-      placeholder: e.g. 2.5.0
+      label: PhrozenOrca Version
+      description: Which version of Phrozen Orca are you running? You can see the full version in `Help` -> `About Phrozen Orca`.
+      placeholder: e.g. 1.3.0
     validations:
       required: true
   - type: input
@@ -119,10 +119,8 @@ body:
 
         * The **project file** used when the problem happened, zipped. Export it just before or after the problem occurs. Even if you did nothing and there is no object on the plate, export it, since we need the configuration it carries. `File` -> `Save project as...`
         * The **log folder**, zipped. `Help` -> `Show Configuration Folder` opens it, or find it at:
-          * Windows: `%APPDATA%\OrcaSlicer\log`, usually `C:\Users\<you>\AppData\Roaming\OrcaSlicer\log`
-          * macOS: `$HOME/Library/Application Support/OrcaSlicer/log`
-          * Linux: `$HOME/.config/OrcaSlicer/log`
-          * Flatpak: `$HOME/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer/log`
+          * Windows: `%APPDATA%\PhrozenOrca\log`, usually `C:\Users\<you>\AppData\Roaming\PhrozenOrca\log`
+          * macOS: `$HOME/Library/Application Support/PhrozenOrca/log`
           * If the zip comes out over 25 MB, attach the newest logs from that folder on their own instead.
       placeholder: |
         Zipped project file

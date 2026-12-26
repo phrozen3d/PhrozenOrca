@@ -4,6 +4,7 @@
 #include <functional>
 #include <imgui.h>
 #include "slic3r/GUI/GLTexture.hpp"
+#include "slic3r/GUI/GUI.hpp"
 #include "libslic3r/Utils.hpp"
 #include "slic3r/GUI/GUI_App.hpp"
 #include "slic3r/GUI/ImGuiWrapper.hpp"
@@ -97,7 +98,7 @@ void DailyTipsDataRenderer::open_wiki() const
 {
     if (!m_data.wiki_url.empty())
     {
-        wxGetApp().open_browser_with_warning_dialog(m_data.wiki_url);
+        wxGetApp().open_browser_with_warning_dialog(wiki_link(from_u8(m_data.wiki_url)));
     }
 }
 

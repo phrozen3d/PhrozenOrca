@@ -424,6 +424,8 @@ std::vector<NativeCommand> build_command_catalog()
     // ---- Add Handy models ---- (the Add > Add Handy models submenu)
     const std::vector<MenuFactory::HandyModel>& handy = MenuFactory::handy_models();
     for (std::size_t i = 0; i < handy.size(); ++i) {
+        if (handy[i].has_orca_logo())
+            continue;
         add("add_handy_" + std::string(handy[i].key), handy[i].label, L("Add Handy models"),
             [i](const std::string&) {
                 if (Plater* plater = wxGetApp().plater())
@@ -610,10 +612,7 @@ std::vector<NativeCommand> build_command_catalog()
         wxLaunchDefaultBrowser(wiki_link("https://www.orcaslicer.com/wiki/"), wxBROWSER_NEW_WINDOW);
         return AppActionRunResult{AppActionRunResult::Level::Success};
     });
-    add("open_youtube", L("Open YouTube Channel"), L("Help"), [](const std::string&) {
-        wxLaunchDefaultBrowser("https://www.youtube.com/@OfficialOrcaSlicer/videos", wxBROWSER_NEW_WINDOW);
-        return AppActionRunResult{AppActionRunResult::Level::Success};
-    });
+    // Phrozen: no "Open YouTube Channel" command, that is the channel of OrcaSlicer.
 
     // ---- Plugins ----
     add("open_plugins", L("Open Plugins"), L("Plugins"), [](const std::string&) {

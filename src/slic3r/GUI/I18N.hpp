@@ -49,9 +49,22 @@ namespace I18N {
 	// string that is about the OrcaSlicer project itself.
 	inline wxString brand(wxString text)
 	{
-		if (text.find(wxS("Slicer")) != wxString::npos) {
-			text.Replace(wxS("Orca Slicer"), wxS("Phrozen Orca"));
-			text.Replace(wxS("OrcaSlicer"), wxS("PhrozenOrca"));
+		size_t pos = text.find(wxS("Orca"));
+		if (pos == wxString::npos)
+			return text;
+		text.Replace(wxS("Orca Slicer"), wxS("Phrozen Orca"));
+		text.Replace(wxS("OrcaSlicer"), wxS("PhrozenOrca"));
+		text.Replace(wxS("OrcaSliced Combo"), wxS("3DBenchy")); // the model run_scene_benchmark() loads
+		// Upstream also shortens its name to "Orca". Names that only start with it are left alone:
+		// "OrcaCloud", "Orca Cloud" (the upstream service) and "Orca Arena" (a printer).
+		for (pos = text.find(wxS("Orca")); pos != wxString::npos; pos = text.find(wxS("Orca"), pos + 4)) {
+			const wxString before = text.Mid(pos < 8 ? 0 : pos - 8, pos < 8 ? pos : 8);
+			const wxString after  = text.Mid(pos + 4, 6);
+			const bool part_of_name = (!after.empty() && after[0] >= 'A' && after[0] <= 'Z') || after.StartsWith(wxS(" Cloud")) || after.StartsWith(wxS(" Arena"));
+			if (!part_of_name && !before.EndsWith(wxS("Phrozen")) && !before.EndsWith(wxS("Phrozen "))) {
+				text.insert(pos, wxS("Phrozen"));
+				pos += 7;
+			}
 		}
 		return text;
 	}

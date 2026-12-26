@@ -3,6 +3,7 @@
 
 #include <map>
 #include <string>
+#include <string_view>
 #include <vector>
 #include <array>
 #include <cstddef>
@@ -62,6 +63,8 @@ public:
         std::vector<std::string> file_names;
         bool                     arrange_after_import = false;
         bool                     is_stringhell        = false;
+        // Phrozen: models that carry the OrcaSlicer logo or name are not offered to the user.
+        bool has_orca_logo() const { return std::string_view(key).substr(0, 4) == "orca"; }
     };
     static const std::vector<HandyModel>& handy_models();
     static void                           load_handy_model(std::size_t index);

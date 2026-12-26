@@ -7,6 +7,7 @@
 
 #include "ColorSpaceConvert.hpp"
 #include "libslic3r/AABBTreeIndirect.hpp"
+#include "libslic3r/AppConfig.hpp"
 #include "libslic3r/BoundingBox.hpp"
 #include "libslic3r/Color.hpp"
 #include "libslic3r/FilamentMixer.hpp"
@@ -4789,12 +4790,15 @@ void GLGizmoTextureDisplacement::render_texture_library_popup(const ImVec2 &pane
             end_grid(origin, count);
         }
 
-        ImGui::Dummy(ImVec2(0.f, spacing));
-        const std::string download_label = _u8L("Explore more texture libraries");
-        if (ImGui::Button(download_label.c_str(), ImVec2(grid_w, frame_h)))
-            download_clicked = true;
-        if (ImGui::IsItemHovered())
-            panel_tooltip(_u8L("Opens OrcaCloud in the Home page to browse for plugins."));
+        // Phrozen: the button opens Orca Cloud, so it is not shown while that is off.
+        if (AppConfig::CLOUD_SERVICES_AVAILABLE) {
+            ImGui::Dummy(ImVec2(0.f, spacing));
+            const std::string download_label = _u8L("Explore more texture libraries");
+            if (ImGui::Button(download_label.c_str(), ImVec2(grid_w, frame_h)))
+                download_clicked = true;
+            if (ImGui::IsItemHovered())
+                panel_tooltip(_u8L("Opens OrcaCloud in the Home page to browse for plugins."));
+        }
     }
 
     const Section &user = sections.back();

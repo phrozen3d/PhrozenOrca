@@ -1,5 +1,5 @@
 name: 💥 Crash Report
-description: Orca Slicer closes on its own, freezes or stops responding
+description: Phrozen Orca closes on its own, freezes or stops responding
 labels: ["crash"]
 body:
   - type: markdown
@@ -7,19 +7,19 @@ body:
       value: |
         **Thank you for taking the time to report a crash.**
 
-        Use this form when Orca Slicer closes on its own, freezes, or stops responding.
-        If the application stays open and only produces a wrong result, please use the [Bug report](https://github.com/OrcaSlicer/OrcaSlicer/issues/new?assignees=&labels=&projects=&template=bug_report.yml) form instead.
+        Use this form when Phrozen Orca closes on its own, freezes, or stops responding.
+        If the application stays open and only produces a wrong result, please use the [Bug report](https://github.com/phrozen3d/PhrozenOrca/issues/new?assignees=&labels=&projects=&template=bug_report.yml) form instead.
         A printer whose toolhead collides with the print is also a bug report rather than a crash, since the application itself did not stop.
 
         Before filing, please check if the issue already exists (either open or closed) by using the search bar on the issues page. If it does, comment there. Even if it's closed, we can reopen it based on your comment.
   - type: checkboxes
     attributes:
-      label: Is this crash reproducible in the latest nightly build?
+      label: Is this crash reproducible in the latest release?
       description: >
-        Please verify this crash still happens in the latest nightly build first. It may already be fixed there:
-        [Nightly builds](https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/nightly-builds).
+        Please verify this crash still happens in the latest release first. It may already be fixed there:
+        [Latest release](https://github.com/phrozen3d/PhrozenOrca/releases/latest).
       options:
-        - label: I have checked the latest nightly build and the crash is still reproducible
+        - label: I have checked the latest release and the crash is still reproducible
           required: true
   - type: checkboxes
     attributes:
@@ -31,9 +31,9 @@ body:
   - type: input
     id: version
     attributes:
-      label: OrcaSlicer Version
-      description: Which version of Orca Slicer are you running? You can see the full version in `Help` -> `About Orca Slicer`.
-      placeholder: e.g. 2.5.0
+      label: PhrozenOrca Version
+      description: Which version of Phrozen Orca are you running? You can see the full version in `Help` -> `About Phrozen Orca`.
+      placeholder: e.g. 1.3.0
     validations:
       required: true
   - type: input
@@ -76,7 +76,7 @@ body:
     id: crash_moment
     attributes:
       label: When does the crash happen?
-      description: Pick the point where Orca Slicer stops working.
+      description: Pick the point where Phrozen Orca stops working.
       options:
         - Not sure
         - On startup, before the main window appears
@@ -109,8 +109,8 @@ body:
     attributes:
       label: Does it still crash with a fresh configuration?
       description: >
-        Close Orca Slicer and rename your configuration folder (`%APPDATA%\OrcaSlicer` on Windows,
-        `$HOME/Library/Application Support/OrcaSlicer` on macOS, `$HOME/.config/OrcaSlicer` on Linux),
+        Close Phrozen Orca and rename your configuration folder (`%APPDATA%\PhrozenOrca` on Windows,
+        `$HOME/Library/Application Support/PhrozenOrca` on macOS),
         then start it again. Renaming keeps your settings, so you can put the folder back afterwards.
       options:
         - I have not tried this
@@ -127,7 +127,7 @@ body:
         1. Go to '...'
         2. Click on '...'
         3. Scroll down to '...'
-        4. Orca Slicer closes
+        4. Phrozen Orca closes
     validations:
       required: true
   - type: textarea
@@ -152,14 +152,11 @@ body:
 
         * The **project file** used when the crash happened, zipped. Export it just before or after the crash, even if the plate is empty, since we need the configuration it carries. `File` -> `Save project as...`
         * The whole **log folder**, zipped rather than single files picked out of it. `Help` -> `Show Configuration Folder` opens it, or find it at:
-          * Windows: `%APPDATA%\OrcaSlicer\log`, usually `C:\Users\<you>\AppData\Roaming\OrcaSlicer\log`
-          * macOS: `$HOME/Library/Application Support/OrcaSlicer/log`
-          * Linux: `$HOME/.config/OrcaSlicer/log`
-          * Flatpak: `$HOME/.var/app/com.orcaslicer.OrcaSlicer/config/OrcaSlicer/log`
+          * Windows: `%APPDATA%\PhrozenOrca\log`, usually `C:\Users\<you>\AppData\Roaming\PhrozenOrca\log`
+          * macOS: `$HOME/Library/Application Support/PhrozenOrca/log`
           * On Windows the crash itself is written to a separate `crash_*.log` in there, and that is the file we need most. If the zip comes out over 25 MB GitHub will refuse it, so attach the newest log and any `crash_*.log` on their own instead.
-        * The **operating system crash report**, on macOS and Linux, where Orca Slicer cannot write its own crash log. It is often the only record of where it died:
-          * macOS: Console.app -> Crash Reports, or `$HOME/Library/Logs/DiagnosticReports/`. The file starts with `OrcaSlicer` and ends in `.ips`. Zip it before attaching, GitHub does not accept `.ips` files.
-          * Linux: run `orca-slicer` from a terminal (Flatpak: `flatpak run com.orcaslicer.OrcaSlicer`) and paste everything it prints when it dies. On systemd systems `coredumpctl info orca-slicer` gives a backtrace.
+        * The **operating system crash report**, on macOS, where Phrozen Orca cannot write its own crash log. It is often the only record of where it died:
+          * macOS: Console.app -> Crash Reports, or `$HOME/Library/Logs/DiagnosticReports/`. The file starts with `PhrozenOrca` and ends in `.ips`. Zip it before attaching, GitHub does not accept `.ips` files.
       placeholder: |
         Zipped project file
         Zipped log folder

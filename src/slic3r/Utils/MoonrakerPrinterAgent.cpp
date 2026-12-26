@@ -1876,7 +1876,7 @@ void MoonrakerPrinterAgent::run_status_stream(std::string dev_id, std::string ba
                 }
             });
             ws.set_option(websocket::stream_base::decorator([&](websocket::request_type& req) {
-                req.set(http::field::user_agent, "OrcaSlicer");
+                req.set(http::field::user_agent, "PhrozenOrca");
                 if (!api_key.empty()) {
                     req.set("X-Api-Key", api_key);
                 }
@@ -1895,10 +1895,10 @@ void MoonrakerPrinterAgent::run_status_stream(std::string dev_id, std::string ba
             nlohmann::json identify;
             identify["jsonrpc"]               = "2.0";
             identify["method"]                = "server.connection.identify";
-            identify["params"]["client_name"] = "OrcaSlicer";
+            identify["params"]["client_name"] = "PhrozenOrca";
             identify["params"]["version"]     = MoonrakerPrinterAgent_VERSION;
             identify["params"]["type"]        = "agent";
-            identify["params"]["url"]         = "https://github.com/SoftFever/OrcaSlicer";
+            identify["params"]["url"]         = "https://github.com/phrozen3d/PhrozenOrca";
             identify["id"]                    = 0;
             const std::string identify_payload = identify.dump();
             if (const auto ec = run([&](auto&& handler) { ws.async_write(net::buffer(identify_payload), handler); })) {
