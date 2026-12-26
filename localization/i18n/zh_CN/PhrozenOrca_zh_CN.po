@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:36+0800\n"
+"POT-Creation-Date: 2026-12-26 19:14+0800\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -37304,6 +37304,18 @@ msgid "Plugin manifest was not found."
 msgstr "未找到插件清单。"
 
 # AI Translated
+#, boost-format
+msgid ""
+"Plugins run program code on this computer. The permission checks do not isolate a plugin completely, so a harmful plugin can read or change your files.\n"
+"\n"
+"Only enable \"%1%\" if you trust its author. Do you want to enable it?"
+msgstr "插件会在这台电脑上运行程序代码。权限检查无法完全隔离插件，有害的插件可能读取或更改您的文件。\n\n请只在您信任作者时启用“%1%”。要启用吗？"
+
+# AI Translated
+msgid "Enable plugin"
+msgstr "启用插件"
+
+# AI Translated
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "正在激活“%s”..."
@@ -37317,7 +37329,12 @@ msgid ""
 "Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
 "\n"
 "Only enable it if you trust the plugin. Do you want to enable it?"
-msgstr "插件“%2%”的“%1%”可以改变切片结果和 G-code。\n\n导出时对 G-code 所做的修改不会显示在预览中。错误的修改可能造成打印失败或损坏打印机。\n\n请仅在您信任此插件时启用。要启用吗？"
+msgstr ""
+"插件“%2%”的“%1%”可以改变切片结果和 G-code。\n"
+"\n"
+"导出时对 G-code 所做的修改不会显示在预览中。错误的修改可能造成打印失败或损坏打印机。\n"
+"\n"
+"请仅在您信任此插件时启用。要启用吗？"
 
 # AI Translated
 msgid "This plugin can change your prints"
@@ -38292,7 +38309,10 @@ msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr "插件“%s”尝试执行需要权限的文件操作。\n\n此操作已被拒绝。请使用允许的位置。"
+msgstr ""
+"插件“%s”尝试执行需要权限的文件操作。\n"
+"\n"
+"此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38306,7 +38326,11 @@ msgid_plural ""
 "%s\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr[0] "插件“%s”尝试创建以下文件：\n%s\n\n此操作已被拒绝。请使用允许的位置。"
+msgstr[0] ""
+"插件“%s”尝试创建以下文件：\n"
+"%s\n"
+"\n"
+"此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38320,7 +38344,11 @@ msgid_plural ""
 "%s\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr[0] "插件“%s”尝试删除以下文件：\n%s\n\n此操作已被拒绝。请使用允许的位置。"
+msgstr[0] ""
+"插件“%s”尝试删除以下文件：\n"
+"%s\n"
+"\n"
+"此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -39223,7 +39251,9 @@ msgstr "预估："
 msgid ""
 "You have completed printing the mall model, \n"
 "but the synchronization of rating information has failed."
-msgstr "您已完成打印商城模型，\n但评分信息同步失败。"
+msgstr ""
+"您已完成打印商城模型，\n"
+"但评分信息同步失败。"
 
 # AI Translated
 msgid "Console Page"
@@ -39290,7 +39320,9 @@ msgstr "等待中..."
 msgid ""
 "Automatically check your 3D printer conditions and detect\n"
 "any errors to maintain its optimal performance."
-msgstr "自动检查您的3D打印机状况并检测\n任何错误以保持其最佳性能。"
+msgstr ""
+"自动检查您的3D打印机状况并检测\n"
+"任何错误以保持其最佳性能。"
 
 msgid "Auto-Leveling"
 msgstr "自动调平"
@@ -39319,7 +39351,9 @@ msgstr "固件重新启动失败。请关闭打印机电源后再打开。"
 msgid ""
 "Spool\n"
 "Holder"
-msgstr "料盘\n支架"
+msgstr ""
+"料盘\n"
+"支架"
 
 msgid "Unload All Slots"
 msgstr "卸载所有插槽"

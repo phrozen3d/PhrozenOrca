@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:36+0800\n"
+"POT-Creation-Date: 2026-12-26 19:14+0800\n"
 "PO-Revision-Date: 2025-11-28 13:48-0600\n"
 "Last-Translator: tntchn <15895303+tntchn@users.noreply.github.com>\n"
 "Language-Team: \n"
@@ -37848,6 +37848,18 @@ msgid "Plugin manifest was not found."
 msgstr "找不到外掛資訊清單。"
 
 # AI Translated
+#, boost-format
+msgid ""
+"Plugins run program code on this computer. The permission checks do not isolate a plugin completely, so a harmful plugin can read or change your files.\n"
+"\n"
+"Only enable \"%1%\" if you trust its author. Do you want to enable it?"
+msgstr "外掛會在這台電腦上執行程式碼。權限檢查無法完全隔離外掛，有害的外掛可能讀取或變更您的檔案。\n\n請只在您信任作者時啟用「%1%」。要啟用嗎？"
+
+# AI Translated
+msgid "Enable plugin"
+msgstr "啟用外掛"
+
+# AI Translated
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "正在啟用「%s」..."
@@ -37861,7 +37873,12 @@ msgid ""
 "Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
 "\n"
 "Only enable it if you trust the plugin. Do you want to enable it?"
-msgstr "外掛「%2%」的「%1%」可以改變切片結果與 G-code。\n\n匯出時對 G-code 所做的修改不會顯示在預覽中。錯誤的修改可能造成列印失敗或損壞印表機。\n\n請只在您信任此外掛時啟用。要啟用嗎？"
+msgstr ""
+"外掛「%2%」的「%1%」可以改變切片結果與 G-code。\n"
+"\n"
+"匯出時對 G-code 所做的修改不會顯示在預覽中。錯誤的修改可能造成列印失敗或損壞印表機。\n"
+"\n"
+"請只在您信任此外掛時啟用。要啟用嗎？"
 
 # AI Translated
 msgid "This plugin can change your prints"
@@ -38850,7 +38867,10 @@ msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr "外掛「%s」嘗試執行需要權限的檔案操作。\n\n此操作已被拒絕。請使用允許的位置。"
+msgstr ""
+"外掛「%s」嘗試執行需要權限的檔案操作。\n"
+"\n"
+"此操作已被拒絕。請使用允許的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38864,7 +38884,11 @@ msgid_plural ""
 "%s\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr[0] "外掛「%s」嘗試建立下列檔案：\n%s\n\n此操作已被拒絕。請使用允許的位置。"
+msgstr[0] ""
+"外掛「%s」嘗試建立下列檔案：\n"
+"%s\n"
+"\n"
+"此操作已被拒絕。請使用允許的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38878,7 +38902,11 @@ msgid_plural ""
 "%s\n"
 "\n"
 "The operation was denied. Use an allowed location."
-msgstr[0] "外掛「%s」嘗試刪除下列檔案：\n%s\n\n此操作已被拒絕。請使用允許的位置。"
+msgstr[0] ""
+"外掛「%s」嘗試刪除下列檔案：\n"
+"%s\n"
+"\n"
+"此操作已被拒絕。請使用允許的位置。"
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -39780,7 +39808,9 @@ msgstr "預估："
 msgid ""
 "You have completed printing the mall model, \n"
 "but the synchronization of rating information has failed."
-msgstr "您已完成列印商城模型，\n但評分資訊同步失敗。"
+msgstr ""
+"您已完成列印商城模型，\n"
+"但評分資訊同步失敗。"
 
 # AI Translated
 msgid "Console Page"
@@ -39847,7 +39877,9 @@ msgstr "等待中..."
 msgid ""
 "Automatically check your 3D printer conditions and detect\n"
 "any errors to maintain its optimal performance."
-msgstr "自動檢查您的 3D 列印設備狀況並偵測\n任何錯誤，以保持其最佳性能。"
+msgstr ""
+"自動檢查您的 3D 列印設備狀況並偵測\n"
+"任何錯誤，以保持其最佳性能。"
 
 msgid "Auto-Leveling"
 msgstr "自動調平"
@@ -39876,7 +39908,9 @@ msgstr "韌體重新啟動失敗。請關閉印表機電源後再開啟。"
 msgid ""
 "Spool\n"
 "Holder"
-msgstr "料盤\n支架"
+msgstr ""
+"料盤\n"
+"支架"
 
 msgid "Unload All Slots"
 msgstr "卸載所有槽位"

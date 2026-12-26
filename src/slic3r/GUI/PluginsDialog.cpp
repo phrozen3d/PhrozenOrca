@@ -1144,6 +1144,26 @@ void PluginsDialog::toggle_plugin(const std::string& plugin_key, bool enabled)
         return;
     }
 
+    // Phrozen: loading a plugin already runs its code, so the user has to agree first.
+    {
+        MessageDialog dialog(this,
+                             format_wxstr(_L("Plugins run program code on this computer. The permission checks do not isolate a plugin completely, "
+                                             "so a harmful plugin can read or change your files.\n\n"
+                                             "Only enable \"%1%\" if you trust its author. Do you want to enable it?"),
+                                          plugin_display_name(plugin_key)),
+                             _L("Enable plugin"), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING);
+        // MsgDialog always gives Yes the initial focus; focus No so Enter cannot enable the plugin.
+        dialog.SetButtonLabel(wxID_NO, _L("No"), /*set_focus=*/true);
+        const bool confirmed = dialog.ShowModal() == wxID_YES;
+        restore_z_order();
+        // The plugin can be removed or loaded elsewhere while the warning is open.
+        if (!confirmed || manager.is_plugin_loaded(plugin_key) || manager.is_plugin_load_in_progress(plugin_key) ||
+            !manager.try_get_valid_plugin_descriptor(plugin_key, valid_descriptor)) {
+            send_plugins();
+            return;
+        }
+    }
+
     BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Starting plugin load from web dialog: " << plugin_key;
     manager.load_plugin(plugin_key);
     send_plugins();

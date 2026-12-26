@@ -1035,6 +1035,12 @@ struct Sidebar::priv
 #endif
 };
 
+// Phrozen: Phrozen printers connect in the Device page, so the connection button is for developer mode only
+static bool printer_connect_allowed()
+{
+    return !wxGetApp().preset_bundle->is_phrozen_vendor() || wxGetApp().IsPhrozenDeveloperMode();
+}
+
 void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
 {
     // Printer - preset
@@ -1102,7 +1108,7 @@ void Sidebar::priv::layout_printer(bool isBBL, bool isDual)
     }
 
     //btn_connect_printer->Show(!isBBL);
-    m_printer_connect->Show(!isBBL);
+    m_printer_connect->Show(!isBBL && printer_connect_allowed());
     //btn_sync_printer->Show(isBBL);
     m_printer_bbl_sync->Show(isBBL);
 
@@ -3825,9 +3831,7 @@ void Sidebar::update_all_preset_comboboxes()
     } else {
         //p->btn_connect_printer->Show();
         // ORCA: hide the physical-printer connection button when printer agents are enabled
-        // Phrozen: Phrozen printers connect in the Device page, so the button is for developer mode only
-        p->m_printer_connect->Show(!use_printer_agents &&
-                                   (!preset_bundle.is_phrozen_vendor() || wxGetApp().IsPhrozenDeveloperMode()));
+        p->m_printer_connect->Show(!use_printer_agents && printer_connect_allowed());
 
         // ORCA: show/hide sync-ams button based on filament sync mode
         auto agent = wxGetApp().getAgent();

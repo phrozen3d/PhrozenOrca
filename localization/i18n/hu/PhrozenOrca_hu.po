@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:36+0800\n"
+"POT-Creation-Date: 2026-12-26 19:14+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -36618,6 +36618,16 @@ msgstr "Nem engedélyezett felhőbővítmények nem telepíthetők."
 msgid "Plugin manifest was not found."
 msgstr "A bővítményjegyzék (manifest) nem található."
 
+#, boost-format
+msgid ""
+"Plugins run program code on this computer. The permission checks do not isolate a plugin completely, so a harmful plugin can read or change your files.\n"
+"\n"
+"Only enable \"%1%\" if you trust its author. Do you want to enable it?"
+msgstr ""
+
+msgid "Enable plugin"
+msgstr ""
+
 # AI Translated
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
@@ -38667,7 +38677,9 @@ msgstr ""
 msgid ""
 "Spool\n"
 "Holder"
-msgstr "Orsó\nTartó"
+msgstr ""
+"Orsó\n"
+"Tartó"
 
 msgid "Unload All Slots"
 msgstr ""

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:36+0800\n"
+"POT-Creation-Date: 2026-12-26 19:14+0800\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -37414,6 +37414,16 @@ msgstr "Không thể cài đặt plugin đám mây chưa được cấp phép."
 # AI Translated
 msgid "Plugin manifest was not found."
 msgstr "Không tìm thấy tệp kê khai (manifest) của plugin."
+
+#, boost-format
+msgid ""
+"Plugins run program code on this computer. The permission checks do not isolate a plugin completely, so a harmful plugin can read or change your files.\n"
+"\n"
+"Only enable \"%1%\" if you trust its author. Do you want to enable it?"
+msgstr ""
+
+msgid "Enable plugin"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format

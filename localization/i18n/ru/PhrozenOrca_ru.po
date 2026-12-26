@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: OrcaSlicer V2.5.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-26 17:36+0800\n"
+"POT-Creation-Date: 2026-12-26 19:14+0800\n"
 "PO-Revision-Date: 2026-02-25 13:38+0300\n"
 "Last-Translator: Felix14_v2\n"
 "Language-Team: Felix14_v2 (ДС/ТГ: @felix14_v2, почта: aleks111001@list.ru), Andylg <andylg@yandex.ru>\n"
@@ -35999,6 +35999,16 @@ msgstr "Неавторизованные облачные плагины не м
 msgid "Plugin manifest was not found."
 msgstr "Манифест плагина не найден."
 
+#, boost-format
+msgid ""
+"Plugins run program code on this computer. The permission checks do not isolate a plugin completely, so a harmful plugin can read or change your files.\n"
+"\n"
+"Only enable \"%1%\" if you trust its author. Do you want to enable it?"
+msgstr ""
+
+msgid "Enable plugin"
+msgstr ""
+
 # AI Translated
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
@@ -37958,7 +37968,9 @@ msgstr "Оценено:"
 msgid ""
 "You have completed printing the mall model, \n"
 "but the synchronization of rating information has failed."
-msgstr "Печать модели из Makerworld успешно завершена, \nно синхронизировать информацию о рейтинге не удалось."
+msgstr ""
+"Печать модели из Makerworld успешно завершена, \n"
+"но синхронизировать информацию о рейтинге не удалось."
 
 msgid "Console Page"
 msgstr ""
@@ -38050,7 +38062,9 @@ msgstr ""
 msgid ""
 "Spool\n"
 "Holder"
-msgstr "Держатель\nКатушки"
+msgstr ""
+"Держатель\n"
+"Катушки"
 
 msgid "Unload All Slots"
 msgstr ""
