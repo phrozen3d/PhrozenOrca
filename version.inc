@@ -9,7 +9,7 @@ set(BBL_INTERNAL_TESTING "0")
 endif()
 # Phrozen_VERSION: product version shown to users (About, G-code header, installer, update check).
 # SoftFever_VERSION: OrcaSlicer compatibility version (3MF, presets, migration checks).
-set(Phrozen_VERSION "1.2.3")
+set(Phrozen_VERSION "1.3.0")
 set(SoftFever_VERSION "2.5.4")
 string(REGEX MATCH "^([0-9]+)\\.([0-9]+)\\.([0-9]+)"
        Phrozen_VERSION_MATCH ${Phrozen_VERSION})
