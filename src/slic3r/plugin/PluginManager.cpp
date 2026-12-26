@@ -897,8 +897,13 @@ void PluginManager::load_plugin(const std::string& plugin_key, bool skip_deps, s
         // inactive-plugin reference. Runs outside m_mutex.
         for (const std::string& capability_name : capabilities_to_enable) {
             if (std::find(loaded_capability_names.begin(), loaded_capability_names.end(), capability_name) !=
-                loaded_capability_names.end())
-                set_capability_enabled({PluginCapabilityType::Unknown, capability_name, plugin_id}, true);
+                loaded_capability_names.end()) {
+                const auto pipeline = get_plugin_capability({PluginCapabilityType::SlicingPipeline, capability_name, plugin_id}, /*only_enabled=*/false);
+                if (pipeline && !pipeline->is_enabled())
+                    request_enable_confirmation(pipeline->identity());
+                else
+                    set_capability_enabled({PluginCapabilityType::Unknown, capability_name, plugin_id}, true);
+            }
         }
 
         run_on_load_callbacks(plugin_id);
@@ -1020,6 +1025,8 @@ void PluginManager::load_plugin_impl(const std::string& plugin_key, bool skip_de
         m_config.save_config({id, plugin.descriptor.installed_version, config});
     }
 
+    const std::vector<PluginCapabilityId> awaiting_confirmation = plugin.awaiting_confirmation;
+
     bool committed = false;
     bool cancelled = false;
     std::string registry_error;
@@ -1067,6 +1074,10 @@ void PluginManager::load_plugin_impl(const std::string& plugin_key, bool skip_de
     }
 
     BOOST_LOG_TRIVIAL(info) << "[load_plugin_impl] SUCCESS plugin=" << plugin_key;
+
+    if (!m_shutting_down.load(std::memory_order_acquire))
+        for (const PluginCapabilityId& id : awaiting_confirmation)
+            request_enable_confirmation(id);
 }
 
 bool PluginManager::unload_plugin(const std::string& plugin_key)
@@ -1277,6 +1288,11 @@ bool PluginManager::mutate_plugin_permissions(const std::string& plugin_key, con
         return false;
     }
 
+    if (!PLUGIN_FULL_ACCESS_ALLOWED && mutation.full_access && *mutation.full_access) {
+        BOOST_LOG_TRIVIAL(warning) << __FUNCTION__ << ": Full access is not available: " << plugin_key;
+        return false;
+    }
+
     // Enabling full access is the dangerous direction and must target a loadable (non-invalid)
     // package. Disabling and plain list edits accept any known installed package.
     PluginDescriptor descriptor;
@@ -1378,11 +1394,31 @@ void PluginManager::subscribe_on_capability_unload_callback(CapabilityLifecycleF
     m_capability_callbacks[CallbackType::Unload].push_back(std::move(fn));
 }
 
+void PluginManager::set_enable_confirmation_callback(CapabilityLifecycleFn fn)
+{
+    std::lock_guard<std::mutex> lock(m_mutex);
+    m_enable_confirmation_callback = std::move(fn);
+}
+
+void PluginManager::request_enable_confirmation(const PluginCapabilityId& id) const
+{
+    CapabilityLifecycleFn fn;
+    {
+        std::lock_guard<std::mutex> lock(m_mutex);
+        fn = m_enable_confirmation_callback;
+    }
+    if (fn)
+        fn(id);
+    else
+        BOOST_LOG_TRIVIAL(warning) << "Plugin capability stays disabled, no confirmation is possible: " << id.plugin_key << "/" << id.name;
+}
+
 void PluginManager::clear_callbacks()
 {
     std::lock_guard<std::mutex> lock(m_mutex);
     m_callbacks.clear();
     m_capability_callbacks.clear();
+    m_enable_confirmation_callback = nullptr;
 }
 
 std::vector<PluginManager::PluginLifecycleCompleteFn> PluginManager::copy_callbacks(CallbackType type) const

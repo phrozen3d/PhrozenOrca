@@ -118,6 +118,8 @@ void load_config_probe(PluginManager& manager)
     REQUIRE(manager.wait_for_plugin_load("ConfigProbe", std::chrono::seconds(120), error));
     INFO("load error: " << error);
     REQUIRE(manager.is_plugin_loaded("ConfigProbe"));
+    // Phrozen: a slicing capability is off until the user confirms it. This stands for that yes.
+    manager.set_capability_enabled({PluginCapabilityType::SlicingPipeline, "ConfigEcho", "ConfigProbe"}, true);
 }
 
 } // namespace

@@ -332,12 +332,16 @@ TEST_CASE("A backup without the checksum line is not restored", "[AppConfig][Reg
 }
 #endif
 
-TEST_CASE("Signing in releases the pre-wizard stealth default", "[AppConfig]") {
+// Phrozen: cloud services are off in code, so neither a sign-in nor the setting can turn them on.
+TEST_CASE("Stealth mode is always on because cloud services are not available", "[AppConfig]") {
     AppConfig config;
-    CHECK(config.get_stealth_mode());
-
+    config.set_defaults();
+    config.set("firstguide", "finish", "1");
+    config.set("app", "stealth_mode", false);
     config.set_cloud_logged_in(true);
-    CHECK_FALSE(config.get_stealth_mode());
+
+    CHECK(config.get_stealth_mode());
+    CHECK(config.get_stealth_mode_setting());
 }
 
 TEST_CASE("The Stealth mode setting stays on after sign-in", "[AppConfig]") {

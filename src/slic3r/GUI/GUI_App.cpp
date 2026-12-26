@@ -62,6 +62,7 @@
 #include <cctype>
 #include <cstdio>
 #include <libslic3r/Config.hpp>
+#include "slic3r/GUI/Widgets/SideButton.hpp"
 #include "slic3r/GUI/Widgets/StateColor.hpp"
 #include <ostream>
 #include <new>
@@ -751,7 +752,7 @@ wxString file_wildcards(FileType file_type, const std::string &custom_extension)
     return GUI::format_wxstr("%s (%s)|%s", translated_title, title, mask);
 }
 
-static std::string libslic3r_translate_callback(const char *s) { return wxGetTranslation(wxString(s, wxConvUTF8)).utf8_str().data(); }
+static std::string libslic3r_translate_callback(const char *s) { return I18N::translate_utf8(s); }
 
 #ifdef WIN32
 static GUID GUID_DEVINTERFACE_HID = { 0x4D1E55B2, 0xF16F, 0x11CF, { 0x88, 0xCB, 0x00, 0x11, 0x11, 0x00, 0x00, 0x30 } };
@@ -891,7 +892,7 @@ static void generic_exception_handle()
         // and terminate the app so it is at least certain to happen now.
         BOOST_LOG_TRIVIAL(error) << boost::format("std::bad_alloc exception: %1%") % ex.what();
         flush_logs();
-        wxString errmsg = wxString::Format(_L("PhrozenOrca will terminate because of running out of memory. "
+        wxString errmsg = wxString::Format(_L("OrcaSlicer will terminate because of running out of memory. "
                                               "It may be a bug. It will be appreciated if you report the issue to our team."));
         wxMessageBox(errmsg + "\n\n" + wxString(ex.what()), _L("Fatal error"), wxOK | wxICON_ERROR);
 
@@ -900,7 +901,7 @@ static void generic_exception_handle()
      } catch (const boost::io::bad_format_string& ex) {
      	BOOST_LOG_TRIVIAL(error) << boost::format("Uncaught exception: %1%") % ex.what();
         	flush_logs();
-        wxString errmsg = _L("PhrozenOrca will terminate because of a localization error. "
+        wxString errmsg = _L("OrcaSlicer will terminate because of a localization error. "
                              "It will be appreciated if you report the specific scenario this issue happened.");
         wxMessageBox(errmsg + "\n\n" + wxString(ex.what()), _L("Critical error"), wxOK | wxICON_ERROR);
         std::terminate();
@@ -3091,6 +3092,26 @@ void GUI_App::init_plugin_gui_wiring()
         });
     };
 
+    // Phrozen: the user must accept a dedicated warning before a slicing capability runs.
+    plugin_mgr.set_enable_confirmation_callback([](const PluginCapabilityId& id) {
+        if (wxTheApp == nullptr || wxGetApp().is_closing())
+            return;
+        wxGetApp().CallAfter([id]() {
+            GUI_App& app = wxGetApp();
+            PluginManager& manager = PluginManager::instance();
+            const auto is_waiting = [&manager, &id]() {
+                const auto capability = manager.get_plugin_capability(id, /*only_enabled=*/false);
+                return capability && !capability->is_enabled();
+            };
+            if (app.is_closing() || !is_waiting())
+                return;
+            wxWindow* parent = app.m_plugins_dlg != nullptr && app.m_plugins_dlg->IsShown() ? static_cast<wxWindow*>(app.m_plugins_dlg) : app.mainframe;
+            // The plugin can be unloaded while the warning is open.
+            if (PluginsDialog::confirm_enable_slicing_capability(parent, id) && is_waiting())
+                manager.set_capability_enabled(id, true);
+        });
+    });
+
     plugin_mgr.subscribe_on_unload_callback(PluginHostUi::close_windows_for_plugin);
     plugin_mgr.subscribe_on_load_callback([refresh_plugins_dialog](const std::string&) { refresh_plugins_dialog(); });
     plugin_mgr.subscribe_on_unload_callback([refresh_plugins_dialog](const std::string&) { refresh_plugins_dialog(); });
@@ -3485,7 +3506,7 @@ bool GUI_App::on_init_inner()
                /* wxString tips = wxString::Format(_L("Click to download new version in default browser: %s"), version_info.version_str);
                 DownloadDialog dialog(this->mainframe,
                     tips,
-                    _L("New version of Phrozen Orca"),
+                    _L("New version of Orca Slicer"),
                     false,
                     wxCENTER | wxICON_INFORMATION);
 
@@ -3506,8 +3527,7 @@ bool GUI_App::on_init_inner()
                     || evt.GetInt() != 0) {
                     UpdateVersionDialog dialog(this->mainframe);
                     wxString            extmsg = wxString::FromUTF8(version_info.url.c_str());
-                    wxString            file_url = wxString::FromUTF8(version_info.file_url.c_str());
-                    dialog.update_version_info(extmsg, version_info.version_str, file_url);
+                    dialog.update_version_info(extmsg, version_info.version_str);
                     //dialog.update_version_info(version_info.description);
                     if (evt.GetInt() != 0) {
                         dialog.m_button_skip_version->Hide();
@@ -3626,7 +3646,7 @@ bool GUI_App::on_init_inner()
     // Set cloud plugin directory from previous session so cloud-installed
     // plugins are discovered even before the network agent is ready.
     const std::string preset_folder = app_config->get("preset_folder");
-    if (!preset_folder.empty()) {
+    if (AppConfig::CLOUD_SERVICES_AVAILABLE && !preset_folder.empty()) {
         plugin_mgr.set_cloud_user(preset_folder);
     }
 
@@ -3885,7 +3905,7 @@ bool GUI_App::on_init_inner()
         m_config_corrupted = false;
         show_error(nullptr,
                    _u8L(
-                       "The PhrozenOrca configuration file may be corrupted and cannot be parsed.\nPhrozenOrca has attempted to recreate the "
+                       "The OrcaSlicer configuration file may be corrupted and cannot be parsed.\nOrcaSlicer has attempted to recreate the "
                        "configuration file.\nPlease note, application settings will be lost, but printer profiles will not be affected."));
     }
     return true;
@@ -4205,7 +4225,10 @@ bool GUI_App::on_init_network(bool try_backup)
         init_networking_callbacks();
         std::string country_code = app_config->get_country_code();
         m_agent->set_country_code(country_code);
-        m_agent->start();
+        // Phrozen: start() restores a stored cloud session. Without it nobody is signed in, so no
+        // cloud feature that needs a user can run.
+        if (AppConfig::CLOUD_SERVICES_AVAILABLE)
+            m_agent->start();
         // Seed the flag for a restored session, so post_init() can queue its login event.
         app_config->set_cloud_logged_in(m_agent->is_user_login(ORCA_CLOUD_PROVIDER));
         // Orca: disable Bambu telemetry up-front (before any login) so it never starts.
@@ -5119,6 +5142,10 @@ void GUI_App::ShowDownNetPluginDlg() {
 
 void GUI_App::ShowUserLogin(bool show, const std::string& provider)
 {
+    // Phrozen: every sign-in path ends here.
+    if (show && !AppConfig::CLOUD_SERVICES_AVAILABLE)
+        return;
+
     // Show user Login Dialog for specified cloud
     if (show) {
         try {
@@ -5546,6 +5573,8 @@ std::string GUI_App::handle_web_request(std::string cmd)
                 });
                 return "";
             }
+            if (!AppConfig::CLOUD_SERVICES_AVAILABLE && stealth_blocked_login_commands.count(command_str))
+                return "";
             // The setting only: an unfinished wizard must not block sign-in.
             if (app_config->get_stealth_mode_setting() && stealth_blocked_login_commands.count(command_str)) {
                 CallAfter([this, command_str] {
@@ -5789,6 +5818,9 @@ std::string GUI_App::handle_web_request(std::string cmd)
 
 void GUI_App::open_orca_cloud(const std::string& next)
 {
+    if (!AppConfig::CLOUD_SERVICES_AVAILABLE)
+        return;
+
     // Remembered so a login while the pane is open re-seeds the same page rather than the default.
     m_cloud_open_path = next;
     // Deferred: set_cloud_mode() may create the second native webview, so this must not run inside
@@ -5923,7 +5955,7 @@ void GUI_App::on_http_error(wxCommandEvent &evt)
 
     // Version limit
     if (code == HttpErrorVersionLimited) {
-        MessageDialog msg_dlg(nullptr, _L("The version of Phrozen Orca is too low and needs to be updated to the latest version before it can be used normally."), "", wxAPPLY | wxOK);
+        MessageDialog msg_dlg(nullptr, _L("The version of Orca Slicer is too low and needs to be updated to the latest version before it can be used normally."), "", wxAPPLY | wxOK);
         if (msg_dlg.ShowModal() == wxOK) {
         }
     }
@@ -8878,7 +8910,7 @@ void GUI_App::install_local_plugin()
     if (mainframe == nullptr)
         return;
 
-    wxFileDialog dialog(mainframe, _L("Select plugin package"), wxEmptyString, wxEmptyString, _L("Plugin files (*.py;*.whl)|*.py;*.whl"),
+    wxFileDialog dialog(mainframe, _L("Select plugin package"), from_u8(resources_dir() + "/plugin_examples"), wxEmptyString, _L("Plugin files (*.py;*.whl)|*.py;*.whl"),
                         wxFD_OPEN | wxFD_FILE_MUST_EXIST);
     if (dialog.ShowModal() != wxID_OK)
         return;

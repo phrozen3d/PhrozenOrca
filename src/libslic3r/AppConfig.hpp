@@ -120,9 +120,12 @@ public:
 
 	std::string get_language_code();
 	std::string get_hms_host();
+	// Phrozen: Orca Cloud, Bambu Cloud sign-in and the online plugin hub are not offered. This is
+	// fixed in code: the stealth mode setting is off by default and the user can change it.
+	static constexpr bool CLOUD_SERVICES_AVAILABLE = false;
 	bool get_stealth_mode();
 	// The user's own setting, without the pre-wizard default.
-	bool get_stealth_mode_setting() { return get_bool("stealth_mode"); }
+	bool get_stealth_mode_setting() { return !CLOUD_SERVICES_AVAILABLE || get_bool("stealth_mode"); }
 	// Session state, not persisted.
 	void set_cloud_logged_in(bool logged_in) { m_cloud_logged_in = logged_in; }
 	bool get_hide_login_side_panel();

@@ -113,8 +113,8 @@ TEST_CASE("Plugin audit denies host-managed filenames anywhere", "[audit]")
 
     SECTION("matching is case-insensitive on every platform")
     {
-        CHECK(mgr.is_denied_filename(fs::path("orcaslicer.conf")));
-        CHECK(mgr.is_denied_filename(fs::path("ORCASLICER.CONF")));
+        CHECK(mgr.is_denied_filename(fs::path("phrozenorca.conf")));
+        CHECK(mgr.is_denied_filename(fs::path("PHROZENORCA.CONF")));
         CHECK(mgr.is_denied_filename(fs::path("ORCA_REFRESH_TOKEN.SEC")));
     }
 
@@ -2143,7 +2143,8 @@ TEST_CASE("Thread creation is denied without a grant and remembered after approv
     CHECK(describe(harness.prompts).empty());
 }
 
-TEST_CASE("Full access allows an audited operation without a grant", "[audit][Python]")
+// Phrozen: full access is not available, so a sidecar that stores it changes nothing.
+TEST_CASE("A stored full access flag does not allow an audited operation", "[audit][Python]")
 {
     AuditHarness harness;
     if (!harness.initialized)
@@ -2156,11 +2157,11 @@ TEST_CASE("Full access allows an audited operation without a grant", "[audit][Py
     permissions.full_access = true;
     harness.save_permissions(PLUGIN, permissions);
 
-    // PRIVATE sits outside every allowed root, so without full access this read would prompt.
+    // PRIVATE sits outside every allowed root, so this read still prompts.
     python.run_as(PLUGIN, "outcome = attempt(lambda: open(PRIVATE).read())");
 
-    CHECK(python.str("outcome") == "ok");
-    CHECK(describe(harness.prompts).empty());
+    CHECK(python.str("outcome") == "denied");
+    CHECK(describe(harness.prompts) == "open: " + python.str("PRIVATE") + "\n");
 }
 
 TEST_CASE("Without full access an audited operation still prompts", "[audit][Python]")
@@ -2208,7 +2209,7 @@ TEST_CASE("Full access does not bypass an unconditional denied path", "[audit][P
     CHECK(violation.reason == "denied path");
 }
 
-TEST_CASE("A full access plugin's permission declaration is not prompted", "[audit]")
+TEST_CASE("A stored full access flag does not skip the prompt for a permission declaration", "[audit]")
 {
     AuditHarness harness;
     if (!harness.initialized)
@@ -2233,14 +2234,13 @@ TEST_CASE("A full access plugin's permission declaration is not prompted", "[aud
 
     PluginAuditManager::set_permission_message_prompt_for_testing(nullptr);
 
-    // The declaration is accepted without a prompt and without adding a grant: full access already
-    // covers the event, and the stored list stays as it was.
-    CHECK(granted);
-    CHECK_FALSE(prompted);
+    // The user refuses, so nothing is granted and the stored list stays as it was.
+    CHECK_FALSE(granted);
+    CHECK(prompted);
     CHECK(harness.saved_permissions(PLUGIN).fs_read == std::vector<std::string>{"/previously/granted"});
 }
 
-TEST_CASE("Toggling full access preserves the other stored grants", "[audit]")
+TEST_CASE("Enabling full access is rejected and preserves the stored grants", "[audit]")
 {
     AuditHarness harness;
     if (!harness.initialized)
@@ -2255,9 +2255,9 @@ TEST_CASE("Toggling full access preserves the other stored grants", "[audit]")
     PluginManager& manager = PluginManager::instance();
     PluginPermissionMutation toggle;
     toggle.full_access = true;
-    REQUIRE(manager.mutate_plugin_permissions(PLUGIN, toggle));
+    CHECK_FALSE(manager.mutate_plugin_permissions(PLUGIN, toggle));
     PluginPermissions after_enable = harness.saved_permissions(PLUGIN);
-    CHECK(after_enable.full_access);
+    CHECK_FALSE(after_enable.full_access);
     CHECK(after_enable.fs_read == std::vector<std::string>{"/kept/read"});
     CHECK(after_enable.network_http == std::vector<std::string>{"https://kept.example"});
 
@@ -2389,7 +2389,7 @@ TEST_CASE("A permission mutation changes boolean grants only when asked", "[audi
     PluginPermissions applied;
     REQUIRE(manager.mutate_plugin_permissions(PLUGIN, PluginPermissionMutation{}, &applied));
     CHECK_FALSE(applied.threading);
-    CHECK(applied.full_access);
+    CHECK_FALSE(applied.full_access);
     CHECK(applied.fs_read == std::vector<std::string>{"/kept"});
 
     PluginPermissionMutation booleans;
@@ -2440,7 +2440,7 @@ TEST_CASE("A permission edit applies to the next audited operation without a rel
     harness.prompts.clear();
 
     PluginPermissionMutation mutation;
-    mutation.full_access = true;
+    mutation.add = {{PluginPermissionCategory::FsRead, python.str("PRIVATE")}};
     REQUIRE(PluginManager::instance().mutate_plugin_permissions(PLUGIN, mutation));
 
     // The running audit re-reads the sidecar, so the edit covers the next operation.

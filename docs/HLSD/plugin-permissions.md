@@ -6,13 +6,13 @@ Python plugins run inside the OrcaSlicer process. OrcaSlicer restricts what a pl
 can do by installing a CPython audit hook and judging the events it recognizes against
 per-plugin grants. This document describes that policy: how an event is attributed to a
 plugin, when it is allowed without a prompt, how the user is asked, where the answer is
-stored, and what full access changes.
+stored, why full access is not available, and how a slicing plugin is confirmed.
 
 The policy is a Python audit-hook policy, not an operating-system sandbox. A plugin still
 runs in the host process with the user's filesystem and network rights. The limits that
 follow from that are listed under "Security limitations".
 
-The Plugins dialog exposes the stored grants and the full-access switch, but the
+The Plugins dialog exposes the stored grants, but the
 enforcement lives in `src/slic3r/plugin` (built into `libslic3r_gui`) and applies whenever
 a capability call runs, whether or not the dialog is open. The Script execution path that opens the audit scope is described
 in [python-plugin-async-bridge.md](python-plugin-async-bridge.md).
@@ -30,12 +30,12 @@ Permissions are stored per plugin key. A plugin can hold:
 | `process` | target list | Process creation and process replacement: `os.system`, `subprocess.Popen`, `os.spawn*`, `os.exec*`, `pty.spawn`, `_winapi.CreateProcess`, and similar. Targets match the audited value verbatim. |
 | `threading` | boolean | Permission to start a Python thread with `_thread.start_new_thread`. |
 | `events` | target list | Audited events that expose no target, keyed as `<Category>:<event>`, for example `Socket:socket.__new__`. Matched verbatim. |
-| `full_access` | boolean | Turns off the permission decision for the plugin. See "Full access". |
+| `full_access` | boolean | Kept in the file format only. PhrozenOrca always reads and writes it as false. See "Full access". |
 
 Filesystem create and delete events (`os.mkdir`, `os.symlink`, `tempfile.mkstemp`,
 `os.remove`, `shutil.rmtree`, and similar) are audited, but they have no persistent grant
 list. A `fs_read` or `fs_readwrite` grant does not cover these events, although a write grant
-can create a file through `open()`. Without full access, each such
+can create a file through `open()`. Each such
 event outside an allowed root is prompted only when it can be answered inline. On the wx
 main thread a Yes applies only to the operation that raised it and is not saved. Off the
 main thread the event is denied immediately and an informational denial is shown instead;
@@ -98,7 +98,7 @@ order:
 
 1. **Unconditional denied path.** For a filesystem event, a target whose base name is a
    denied filename, or whose path contains a denied keyword, is denied. This check runs
-   before allowed roots, before a granted operation and before full access, so no grant
+   before allowed roots and before a granted operation, so no grant
    can make a denied path reachable.
 2. **Covered by a granted operation.** When a granted root operation is still running,
    nested events raised through its standard-library frames are allowed without another
@@ -108,10 +108,8 @@ order:
 3. **Implicit allowed root or standard-library read.** A filesystem target inside an
    allowed root is allowed; a read of the interpreter's standard library is also allowed.
    See "Implicit access".
-4. **Full access.** If the plugin's readable sidecar has `full_access` set, the event is
-   allowed.
-5. **Saved grant.** A matching entry in the appropriate list allows the event.
-6. **Prompt.** Otherwise the user is asked. A granted prompt allows the event and, for a
+4. **Saved grant.** A matching entry in the appropriate list allows the event.
+5. **Prompt.** Otherwise the user is asked. A granted prompt allows the event and, for a
    category with a persistent list, saves the target. A denied or unanswered prompt raises
    `PermissionError` in the plugin and records the violation.
 
@@ -126,8 +124,7 @@ A plugin declares its needs from Python with `orca.request_permissions(...)` whi
 `register_capabilities` runs. The bridge collects the declarations per plugin. After
 registration returns and before any capability instance is created, OrcaSlicer presents
 one combined prompt for the targets not already stored. Denying the request aborts the
-load. A readable sidecar with `full_access` accepts the declaration without a prompt and
-without adding a grant.
+load.
 
 Network URLs passed to `request_permissions(network=...)` are normalized to
 `scheme://host` before prompting or storing, so one approval covers every path and port
@@ -168,7 +165,7 @@ Some access needs no grant because it is part of the plugin system's normal oper
 
 ### Denied paths
 
-The following are denied before any allowed root or full-access check:
+The following are denied before any allowed root:
 
 - Base names starting with the application configuration names, the cloud user-secret
   file, or `.install_state.json`. The comparison is case-insensitive and covers `.bak`
@@ -192,12 +189,12 @@ The lock does not coordinate separate OrcaSlicer processes sharing a data direct
 
 Reading is deliberately fail-closed:
 
-- A missing, unreadable, or malformed sidecar means no grants and no full access.
+- A missing, unreadable, or malformed sidecar means no grants.
 - `threading` is a boolean. Older sidecars stored a string or array; a nonempty value
   reads as granted, an empty one as denied, and the next normal write stores the boolean
   form. Reading never rewrites the file.
-- `full_access` is enabled only by an explicit JSON boolean. A missing key, a string, a
-  number, or any other type reads as false.
+- `full_access` always reads as false, whatever the file holds, and the next normal write
+  stores false.
 
 A sidecar that exists but cannot be read is never overwritten, because it may still hold
 grants and capability choices. The one exception is a plugin load: if the sidecar is a
@@ -234,36 +231,32 @@ lowercase `scheme://host`, dropping port, path, query and fragment. Bare hosts, 
 schemes, wildcards and URLs carrying userinfo are refused rather than guessed. Network
 entries cover every port, path and query on the host.
 
-The dialog warns before enabling full access. Grants stored
-while full access is on are inert and apply again when full access is off. Turning full access
-on does not delete the stored lists. A permission change affects subsequent audit decisions,
-not operations already authorized.
+A permission change affects subsequent audit decisions, not operations already authorized.
 
 ## Full access
 
-Full access is a per-plugin boolean that turns off the permission decision. It does not
-remove the audit hook. For recognized events it is reached after the unconditional
-denied-path check, so the application configuration, the cloud user-secret file,
-certificates, configuration paths, and `.install_state.json` stay blocked from direct
-Python access. Everything else that the audit hook recognizes is allowed without a grant
-or a prompt, and declared permissions are accepted without prompting. The read-only
-`resources_dir()` root is a normal-mode restriction only: full access permits writes there
-when the operating system allows them. The denied `cert` keyword still blocks the bundled
-certificate.
+OrcaSlicer can turn off the permission decision for one plugin. PhrozenOrca does not offer
+this, because the audit policy is the only check between a plugin and the user's files.
+`PLUGIN_FULL_ACCESS_ALLOWED` in `PluginFsUtils.hpp` is false: the sidecar reader and writer
+force the field to false, `PluginManager` refuses a request to enable it, and the Plugins
+dialog has no switch. A sidecar written by OrcaSlicer with full access on is therefore
+subject to the normal decision. The field stays in the schema so files remain exchangeable.
 
-Enabling full access requires a known installed package with valid metadata. Disabling it
-accepts any known installed package, including one whose metadata has become invalid, so
-the switch can always be turned off. The Plugins dialog asks for a native confirmation
-before enabling it and gives the No button the initial focus. The confirmation is a
-warning about the actual limit: full access is not a sandbox. The plugin can read and
-write most files the user can access, and modifying startup or application files can run
-code outside these checks. A subprocess started by the plugin is not restricted by the
-audit hook at all.
+## Confirming a slicing plugin
 
-A change applies to subsequent top-level audited operations. An operation that already
-recorded its root frame keeps that coverage for its lifetime; changing the flag does not
-retract it. Because the flag is read from the sidecar, a sidecar that cannot be read is
-never treated as an opt-out.
+A slicing-pipeline capability can change the sliced result or the exported G-code, and a
+change made after the export is not visible in the preview. The permission model does not
+cover this, so such a capability needs its own confirmation before it is enabled.
+
+- `PluginManager::requires_enable_confirmation` names the capability types that need it.
+  Only the slicing pipeline does.
+- After a load, the capability is enabled only if the sidecar already stores it as enabled.
+  Otherwise it stays disabled and the callback set with `set_enable_confirmation_callback`
+  asks the user. The GUI answers with `PluginsDialog::confirm_enable_slicing_capability`,
+  which gives the No button the initial focus.
+- The switch in the Plugins dialog asks the same question. A No leaves the capability
+  disabled, and the choice is stored, so a later start does not ask again.
+- Without a callback, as in a console run, the capability stays disabled.
 
 ## Security limitations
 
@@ -277,7 +270,7 @@ never treated as an opt-out.
   capability calls, not for importing a plugin module or running
   `register_capabilities`. Code executed during those phases has no plugin audit
   context, so its events are not attributed or restricted.
-- **Subprocesses leave the policy.** A process created by a granted or full-access
+- **Subprocesses leave the policy.** A process created by a granted
   plugin runs with the user's rights and is not covered by the parent's audit scope.
 - **Host APIs are not audit events.** Calls into OrcaSlicer's Python host APIs, such as
   preset updates or UI actions, execute C++ host code and follow that API's contract. The
@@ -302,8 +295,7 @@ never treated as an opt-out.
   `PermissionError`. Create and delete have no persistable grant and no retryable approval:
   off the main thread they are denied and only an informational denial is shown, while the
   inline main-thread prompt covers only the operation that raised it.
-- **A running root operation is not re-evaluated.** Revoking full access or changing a
-  grant affects later top-level operations, not an operation whose root frame already
+- **A running root operation is not re-evaluated.** Changing a grant affects later top-level operations, not an operation whose root frame already
   recorded coverage.
 
 ## File and symbol map
@@ -322,8 +314,8 @@ never treated as an opt-out.
   provides the scoped G-code folder root.
 - `src/slic3r/plugin/PluginManager.hpp` / `.cpp` - `mutate_plugin_permissions`,
   `revoke_plugin_permissions`, `get_install_state`.
-- `src/slic3r/GUI/PluginsDialog.cpp` - permission editor payloads, native confirmations,
-  and the full-access request path.
+- `src/slic3r/GUI/PluginsDialog.cpp` - permission editor payloads, the native
+  confirmation for a slicing plugin.
 - `tests/slic3rutils/test_plugin_audit.cpp`, `tests/slic3rutils/test_plugin_install.cpp`,
   `tests/slic3rutils/test_plugin_lifecycle.cpp` - audit decision, sidecar, and permission
   mutation coverage.

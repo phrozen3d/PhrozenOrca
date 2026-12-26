@@ -483,13 +483,10 @@ protected:
     PrintOptionsDialog*  print_options_dlg { nullptr };
     PhrozenCalibrationDlg* calibration_dlg {nullptr};
 
-    PrintErrorDialog* m_print_error_dlg = nullptr;
-    SecondaryCheckDialog* m_print_error_dlg_no_action = nullptr;
     SecondaryCheckDialog* abort_dlg = nullptr;
     SecondaryCheckDialog* ctrl_e_hint_dlg = nullptr;
     SecondaryCheckDialog* sdcard_hint_dlg = nullptr;
      
-    FanControlPopup* m_fan_control_popup{nullptr};
 
     wxString     m_request_url;
     bool         m_start_loading_thumbnail = false;
@@ -522,8 +519,6 @@ protected:
     void on_subtask_pause_resume(wxCommandEvent &event);
     void on_subtask_abort(wxCommandEvent &event);
     void on_print_error_clean(wxCommandEvent &event);
-    void show_error_message(
-        MachineObject *obj, bool is_exist, wxString msg, std::string print_error_str = "", wxString image_url = "", std::vector<int> used_button = std::vector<int>());
     void error_info_reset();
     void show_recenter_dialog();
 
@@ -534,23 +529,14 @@ protected:
     void on_axis_ctrl_z_up_1(wxCommandEvent &event);
     void on_axis_ctrl_z_down_1(wxCommandEvent &event);
     void on_axis_ctrl_z_down_10(wxCommandEvent &event);
-    void on_axis_ctrl_e_up_10(wxCommandEvent &event);
-    void on_axis_ctrl_e_down_10(wxCommandEvent &event);
-    void axis_ctrl_e_hint(bool up_down);
 
-	void on_start_unload(wxCommandEvent &event);
 
     /* extruder apis */
     void on_ams_guide(wxCommandEvent &event);
     void on_print_error_done(wxCommandEvent& event);
 
-    void on_fan_changed(wxCommandEvent& event);
     void on_cham_temp_kill_focus(wxFocusEvent& event);
     void on_cham_temp_set_focus(wxFocusEvent& event);
-    void on_switch_speed(wxCommandEvent& event);
-    void on_lamp_switch(wxCommandEvent &event);
-    void on_printing_fan_switch(wxCommandEvent &event);
-    void on_nozzle_fan_switch(wxCommandEvent &event);
     void on_thumbnail_enter(wxMouseEvent &event);
     void on_thumbnail_leave(wxMouseEvent &event);
     void refresh_thumbnail_webrequest(wxMouseEvent& event);
@@ -673,14 +659,12 @@ protected:
     void on_nozzle_offset_range_mouse_left_down( wxMouseEvent& event );
     void on_manual_movement_changed( PhrozenMovement eMoveType );
 
-    void on_set_chamber_temp();// no use maybe future
 
     std::unique_ptr< wxTimer > m_spWebCam_refresh_timer = nullptr;
     bool IsWebCamRefreshTimerInitialized() { return m_spWebCam_refresh_timer != nullptr; }
 #pragma endregion
 
 public:
-    void update_error_message();
 
 public:
     PhrozenStatusPanel(wxWindow*       parent,

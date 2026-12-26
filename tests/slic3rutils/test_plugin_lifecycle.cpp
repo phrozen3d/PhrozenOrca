@@ -97,6 +97,40 @@ class EchoPackage(orca.base):
         orca.register_capability(Echo)
 )PY";
 
+// A plugin with one capability that can change the G-code ("Stamp") and one that cannot ("Echo").
+const char* const PIPELINE_PLUGIN_SOURCE = R"PY(# /// script
+# requires-python = ">=3.12"
+#
+# [tool.orcaslicer.plugin]
+# name = "Pipeline Plugin"
+# description = "Slicing capability confirmation fixture"
+# author = "Phrozen"
+# version = "1.0"
+# type = "slicing-pipeline"
+# ///
+import orca
+
+class Stamp(orca.slicing.SlicingPipelineCapabilityBase):
+    def get_name(self):
+        return "Stamp"
+
+    def execute(self, ctx):
+        return orca.ExecutionResult.success()
+
+class Echo(orca.script.ScriptPluginCapabilityBase):
+    def get_name(self):
+        return "Echo"
+
+    def execute(self, ctx):
+        return orca.ExecutionResult.success()
+
+@orca.plugin
+class PipelinePackage(orca.base):
+    def register_capabilities(self):
+        orca.register_capability(Stamp)
+        orca.register_capability(Echo)
+)PY";
+
 // A minimal printer-agent plugin exposing exactly one PrinterConnection capability.
 const char* const PRINTER_AGENT_PLUGIN_SOURCE = R"PY(# /// script
 # requires-python = ">=3.12"
@@ -332,6 +366,71 @@ TEST_CASE("A discovered script plugin loads and materializes its capability", "[
     manager.unload_plugin("Echo_Plugin");
 }
 
+TEST_CASE("A slicing capability stays disabled until the user confirms it", "[PluginLifecycle][Python]")
+{
+    ScopedPluginManager plugin_system;
+    if (!plugin_system.initialized)
+        SKIP("Bundled Python interpreter unavailable: " + PythonInterpreter::instance().last_error());
+
+    ScopedDataDir data_dir_guard("slicing-confirmation");
+    write_plugin(data_dir_guard, "Pipeline_Plugin", PIPELINE_PLUGIN_SOURCE);
+    const PluginCapabilityId stamp{PluginCapabilityType::SlicingPipeline, "Stamp", "Pipeline_Plugin"};
+    const PluginCapabilityId echo{PluginCapabilityType::Script, "Echo", "Pipeline_Plugin"};
+
+    PluginManager& manager = PluginManager::instance();
+    std::mutex asked_mutex;
+    std::condition_variable asked_cv;
+    std::vector<PluginCapabilityId> asked;
+    manager.set_enable_confirmation_callback([&](const PluginCapabilityId& id) {
+        std::lock_guard<std::mutex> lock(asked_mutex);
+        asked.push_back(id);
+        asked_cv.notify_all();
+    });
+    const auto wait_for_questions = [&](size_t count) {
+        std::unique_lock<std::mutex> lock(asked_mutex);
+        return asked_cv.wait_for(lock, std::chrono::seconds(10), [&] { return asked.size() >= count; });
+    };
+    const auto question_count = [&]() {
+        std::lock_guard<std::mutex> lock(asked_mutex);
+        return asked.size();
+    };
+
+    manager.discover_plugins(/*async=*/false, /*clear=*/true);
+    std::string error;
+    REQUIRE(load_and_wait(manager, "Pipeline_Plugin", error));
+    INFO("load error: " << error);
+
+    // First load: only the slicing capability waits, and it asks exactly once.
+    REQUIRE(wait_for_questions(1));
+    CHECK(question_count() == 1);
+    CHECK(asked.front() == stamp);
+    CHECK_FALSE(manager.get_plugin_capability(stamp));
+    CHECK(manager.get_plugin_capability(stamp, /*only_enabled=*/false));
+    CHECK(manager.get_plugin_capability(echo));
+
+    // Not confirmed: a restart keeps it disabled and does not ask again.
+    manager.unload_plugin("Pipeline_Plugin");
+    REQUIRE(load_and_wait(manager, "Pipeline_Plugin", error));
+    CHECK_FALSE(manager.get_plugin_capability(stamp));
+    CHECK(question_count() == 1);
+
+    // A preset that needs it asks for it by name. That asks the user again, it does not enable it.
+    manager.load_plugin("Pipeline_Plugin", /*skip_deps=*/false, {"Stamp"});
+    REQUIRE(wait_for_questions(2));
+    CHECK_FALSE(manager.get_plugin_capability(stamp));
+
+    // Confirmed: enabled now and after a restart, without another question.
+    manager.set_capability_enabled(stamp, true);
+    CHECK(manager.get_plugin_capability(stamp));
+    manager.unload_plugin("Pipeline_Plugin");
+    REQUIRE(load_and_wait(manager, "Pipeline_Plugin", error));
+    CHECK(manager.get_plugin_capability(stamp));
+    CHECK(question_count() == 2);
+
+    manager.unload_plugin("Pipeline_Plugin");
+    manager.set_enable_confirmation_callback(nullptr);
+}
+
 TEST_CASE("Permissions can be edited while a plugin is loaded", "[PluginLifecycle][Python]")
 {
     ScopedPluginManager plugin_system;
@@ -356,16 +455,14 @@ TEST_CASE("Permissions can be edited while a plugin is loaded", "[PluginLifecycl
     REQUIRE(manager.is_plugin_loaded("Echo_Plugin"));
 
     // A running plugin no longer locks its own permissions: the next audited operation re-reads
-    // the sidecar, so an edit and the full-access toggle both take effect without a reload.
+    // the sidecar, so an edit takes effect without a reload.
     PluginPermissionMutation while_loaded;
     while_loaded.add         = {{PluginPermissionCategory::FsRead, "/while/loaded"}};
-    while_loaded.full_access = true;
     REQUIRE(manager.mutate_plugin_permissions("Echo_Plugin", while_loaded));
 
     PluginInstallState stored;
     REQUIRE(manager.get_install_state("Echo_Plugin", stored));
     CHECK(stored.permissions.fs_read == std::vector<std::string>{"/while/loaded"});
-    CHECK(stored.permissions.full_access);
 
     // A second granular mutation also applies while the plugin stays loaded, and leaves the
     // earlier edit's other grants alone.
@@ -378,13 +475,11 @@ TEST_CASE("Permissions can be edited while a plugin is loaded", "[PluginLifecycl
     CHECK(applied.fs_read.empty());
     CHECK(applied.network_http == std::vector<std::string>{"https://while-loaded.example"});
     CHECK(applied.threading);
-    CHECK(applied.full_access);
 
     REQUIRE(manager.get_install_state("Echo_Plugin", stored));
     CHECK(stored.permissions.fs_read.empty());
     CHECK(stored.permissions.network_http == applied.network_http);
     CHECK(stored.permissions.threading);
-    CHECK(stored.permissions.full_access);
     CHECK(manager.is_plugin_loaded("Echo_Plugin"));
 
     manager.unload_plugin("Echo_Plugin");

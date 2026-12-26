@@ -19,6 +19,7 @@
 	"sparse_infill_acceleration": "100%",
 	"internal_solid_infill_acceleration": "2500",
 	"initial_layer_acceleration": "500",
+	"initial_layer_travel_acceleration": "500",
 	"top_surface_acceleration": "2000",
 	"travel_acceleration": "10000",
 	"support_top_z_distance": "0.12",

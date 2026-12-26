@@ -59,7 +59,7 @@ namespace {
 const wxString kDeletePluginTitle            = _L("Delete Plugin");
 const wxString kUnsubscribeTitle             = _L("Unsubscribe");
 const wxString kOverwritePluginTitle         = _L("Overwrite Plugin");
-std::string s_selected_plugin_install_action = "explore";
+std::string s_selected_plugin_install_action = "install-local";
 
 struct PluginContextAction
 {
@@ -527,24 +527,6 @@ void refresh_plugin_metadata_blocking(bool fetch_cloud)
     });
 }
 
-void open_plugin_hub()
-{
-    std::string cloud_base_url = "https://cloud.orcaslicer.com";
-
-    if (wxGetApp().getAgent()) {
-        auto orca_agent = std::dynamic_pointer_cast<OrcaCloudServiceAgent>(wxGetApp().getAgent()->get_cloud_agent());
-        if (orca_agent && !orca_agent->get_cloud_base_url().empty())
-            cloud_base_url = orca_agent->get_cloud_base_url();
-    }
-
-    while (!cloud_base_url.empty() && cloud_base_url.back() == '/')
-        cloud_base_url.pop_back();
-    if (cloud_base_url.empty())
-        cloud_base_url = "https://cloud.orcaslicer.com";
-
-    wxLaunchDefaultBrowser(wxString::FromUTF8(cloud_base_url + "/app/plugins/plugin-hub"));
-}
-
 bool install_local_plugin_package(const boost::filesystem::path& package_file, wxWindow* parent, wxString& message)
 {
     message.clear();
@@ -725,7 +707,7 @@ nlohmann::json PluginsDialog::localized_strings() const
         {"permissions_process", _u8L_CONTEXT("Processes", "Permission category")},
         {"permissions_threading", _u8L("Threading")},
         {"permissions_events", _u8L_CONTEXT("Events", "Permission category")},
-        {"permissions_filesystem_help", _u8L("Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking.")},
+        {"permissions_filesystem_help", _u8L("Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking.")},
 #ifdef _WIN32
         {"permissions_filesystem_placeholder", _u8L("C:\\path\\to\\directory\\*")},
 #else
@@ -737,7 +719,6 @@ nlohmann::json PluginsDialog::localized_strings() const
         {"permissions_threading_help_short", _u8L("Allow this plugin to create threads.")},
         {"permissions_events_help", _u8L("Enter a category and event separated by a colon, such as Socket:socket.__new__.")},
         {"permissions_events_placeholder", _u8L("Socket:socket.__new__")},
-        {"permissions_full_access_label", _u8L("Full access")},
         {"permissions_group_filesystem", _u8L("File system")},
         {"permissions_network_access_title", _u8L("Network access")},
         {"permissions_group_execution", _u8L("Execution")},
@@ -749,9 +730,6 @@ nlohmann::json PluginsDialog::localized_strings() const
         {"permissions_readwrite_unavailable", _u8L("Read and write permissions are unavailable.")},
         {"permissions_filesystem_read_name", _u8L("File system: Read")},
         {"permissions_filesystem_readwrite_name", _u8L("File system: Read and write")},
-        {"permissions_full_access_help", _u8L("Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted.")},
-        {"permissions_full_access_editor_disabled", _u8L("Permission list editing is disabled while full access is on.")},
-        {"permissions_full_access_unavailable", _u8L("Full access status is unavailable.")},
         {"permissions_values_empty", _u8L("No values added.")},
         {"permissions_apply", _u8L_CONTEXT("Apply", "Permission value")},
         {"permissions_apply_value_label", _u8L("Apply value for %s")},
@@ -872,8 +850,6 @@ void PluginsDialog::handle_web_command(const nlohmann::json& payload)
         update_plugin(payload.value("plugin_key", ""));
     } else if (command == "open_plugin_on_cloud") {
         open_plugin_on_cloud(payload.value("sharing_token", ""));
-    } else if (command == "open_plugin_hub") {
-        open_plugin_hub();
     } else if (command == "set_plugin_sort") {
         set_plugin_sort(payload.value("sort_key", ""), payload.value("sort_order", ""));
     } else if (command == "get_capability_config" || command == "save_capability_config" || command == "restore_capability_config") {
@@ -983,32 +959,6 @@ void PluginsDialog::refresh_plugins()
     refresh_plugin_metadata_async(_L("Refreshing"), _L("Refreshing plugins data"), kFetchCloudMeta);
 }
 
-bool PluginsDialog::prompt_enable_full_access(const std::string& plugin_key)
-{
-    const wxString plugin_name = plugin_display_name(plugin_key);
-    MessageDialog dialog(
-        this,
-        wxString::Format(
-            _L("Enable full access for \"%s\"?\n\n"
-               "Full access turns off permission auditing for this plugin: its file system, network, "
-               "process, thread and event permissions are no longer checked. The plugin can read and "
-               "write most files your user account can access, including startup scripts, SSH keys "
-               "and a writable OrcaSlicer installation. Modifying startup or application files can "
-               "let code run outside these checks. Direct Python access to OrcaSlicer's "
-               "configuration, secret, certificate and install-state paths stays blocked, but "
-               "subprocesses are not restricted. Full access is not a sandbox.\n\n"
-               "Only enable this for a plugin you trust."),
-            plugin_name),
-        _L("Full access"), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING);
-    // MsgDialog builds its own buttons in a fixed order and always gives Yes the initial focus;
-    // wxNO_DEFAULT does not change that. Focus No explicitly so Enter cannot grant full access.
-    dialog.SetButtonLabel(wxID_NO, _L("No"), /*set_focus=*/true);
-
-    const int rc = dialog.ShowModal();
-    restore_z_order();
-    return rc == wxID_YES;
-}
-
 void PluginsDialog::mutate_plugin_permission(const nlohmann::json& payload)
 {
     const auto string_field = [&payload](const char* key) -> std::string {
@@ -1056,21 +1006,12 @@ void PluginsDialog::mutate_plugin_permission(const nlohmann::json& payload)
         bucket = PluginPermissionCategory::Events; entries = &stored.permissions.events;
     }
 
-    if (category == "full_access" || category == "threading") {
+    if (category == "threading") {
         if (operation != "set" || !payload.contains("value") || !payload.at("value").is_boolean()) {
             invalid();
             return;
         }
-        const bool enabled = payload.at("value").get<bool>();
-        if (category == "full_access") {
-            if (enabled && !prompt_enable_full_access(plugin_key)) {
-                finish(false);
-                return;
-            }
-            mutation.full_access = enabled;
-        } else {
-            mutation.threading = enabled;
-        }
+        mutation.threading = payload.at("value").get<bool>();
     } else {
         if (!entries || (operation != "add" && operation != "remove" && operation != "replace") ||
             (operation != "add" && (!payload.contains("old_value") || !payload.at("old_value").is_string())) ||
@@ -1212,6 +1153,24 @@ void PluginsDialog::toggle_plugin(const std::string& plugin_key, bool enabled)
     show_status(wxString::Format(_L("Activating \"%s\"..."), plugin_display_name(plugin_key)), "info");
 }
 
+bool PluginsDialog::confirm_enable_slicing_capability(wxWindow* parent, const PluginCapabilityId& id)
+{
+    PluginDescriptor descriptor;
+    const bool       known = PluginManager::instance().try_get_plugin_descriptor(id.plugin_key, descriptor);
+    const wxString   plugin_name = from_u8(known && !descriptor.name.empty() ? descriptor.name : id.plugin_key);
+    MessageDialog dialog(parent,
+                         // TRN %1% is the capability name, %2% is the plugin name.
+                         format_wxstr(_L("\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n\n"
+                                         "Changes made to the G-code during export do not appear in the preview. "
+                                         "A wrong change can cause a failed print or damage the printer.\n\n"
+                                         "Only enable it if you trust the plugin. Do you want to enable it?"),
+                                      from_u8(id.name), plugin_name),
+                         _L("This plugin can change your prints"), wxYES_NO | wxNO_DEFAULT | wxICON_WARNING);
+    // MsgDialog always gives Yes the initial focus; focus No so Enter cannot enable the capability.
+    dialog.SetButtonLabel(wxID_NO, _L("No"), /*set_focus=*/true);
+    return dialog.ShowModal() == wxID_YES;
+}
+
 void PluginsDialog::toggle_plugin_capability(const std::string& plugin_key,
                                              PluginCapabilityType type,
                                              const std::string& capability_name,
@@ -1234,6 +1193,14 @@ void PluginsDialog::toggle_plugin_capability(const std::string& plugin_key,
 
     PluginManager& manager = PluginManager::instance();
     if (enabled) {
+        if (PluginManager::requires_enable_confirmation(type)) {
+            const bool confirmed = confirm_enable_slicing_capability(this, {type, capability_name, plugin_key});
+            restore_z_order();
+            if (!confirmed) {
+                send_plugins();
+                return;
+            }
+        }
         BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << ": Enabling plugin capability: " << plugin_key << " | " << capability_name;
         manager.set_capability_enabled({type, capability_name, plugin_key}, true);
     } else {
@@ -1286,7 +1253,7 @@ void PluginsDialog::restore_z_order()
 
 void PluginsDialog::install_plugin_from_file()
 {
-    wxFileDialog dialog(this, _L("Select plugin package"), wxEmptyString, wxEmptyString, _L("Plugin files (*.py;*.whl)|*.py;*.whl"),
+    wxFileDialog dialog(this, _L("Select plugin package"), from_u8(resources_dir() + "/plugin_examples"), wxEmptyString, _L("Plugin files (*.py;*.whl)|*.py;*.whl"),
                         wxFD_OPEN | wxFD_FILE_MUST_EXIST);
 
     const int rc = dialog.ShowModal();
@@ -1541,7 +1508,6 @@ void PluginsDialog::open_plugin_on_cloud(const std::string& sharing_token)
     wxLaunchDefaultBrowser(wxString::FromUTF8(orca_agent->get_cloud_base_url() + "/p/" + sharing_token));
 }
 
-void PluginsDialog::open_plugin_hub() { Slic3r::GUI::open_plugin_hub(); }
 
 void PluginsDialog::delete_local_plugin(const PluginDescriptor& plugin)
 {

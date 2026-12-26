@@ -5,7 +5,7 @@
 #include <atomic>
 #include <mutex>
 #include <type_traits>
-#include "../json_diff.hpp"
+#include "PhrozenCommon.hpp"
 
 typedef unsigned int GLuint;
 

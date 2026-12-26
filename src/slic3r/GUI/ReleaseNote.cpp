@@ -342,6 +342,9 @@ UpdateVersionDialog::UpdateVersionDialog(wxWindow *parent)
         m_vebview_release_note->EnableAccessToDevTools();
 
     m_vebview_release_note->Bind(wxEVT_WEBVIEW_NAVIGATING,[=, count = 0](wxWebViewEvent& event) mutable {
+        // Phrozen: the view shows a web page, not html_source
+        if (!url_line.empty())
+            return;
         count++;
         if (count == 1) {
             m_vebview_release_note->SetPage(wxString::FromUTF8(html_source), "");
@@ -523,6 +526,18 @@ void UpdateVersionDialog::update_version_info(wxString release_note, wxString ve
     //bbs check whether the web display is used
     bool use_web_link = false;
     url_line          = "";
+    // Phrozen: the caller gives the address of the GitHub release page instead of the release note text.
+    if (release_note.StartsWith("http://") || release_note.StartsWith("https://")) {
+        url_line = into_u8(release_note);
+        m_brand->Hide();
+        m_text_up_info->Hide();
+        m_simplebook_release_note->SetSelection(1);
+        WebView::LoadUrl(m_vebview_release_note, release_note);
+        wxGetApp().UpdateDlgDarkUI(this);
+        Layout();
+        Fit();
+        return;
+    }
     // Orca: not used in Orca Slicer
     // auto split_array = splitWithStl(release_note.ToStdString(), "###");
     // if (split_array.size() >= 3) {
@@ -1404,7 +1419,7 @@ void ConfirmBeforeSendDialog::edit_cancel_button_txt(const wxString& txt, bool s
 
     if (switch_green)
     {
-        StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed),
+        StateColor btn_bg_green(std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Pressed),
                                 std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Hovered),
                                 std::pair<wxColour, int>(AMS_CONTROL_BRAND_COLOUR, StateColor::Normal));
         m_button_cancel->SetBackgroundColor(btn_bg_green);

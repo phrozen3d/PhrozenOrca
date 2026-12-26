@@ -4158,6 +4158,16 @@ void PlateData::parse_filament_info(GCodeProcessorResult *result)
             throw version_error(error_msg);
     }
 
+    // PhrozenOrca 1.0 - 1.2 is based on OrcaSlicer 2.3.1, but wrote its own product version ("1.2.3") in the Application
+    // tag and no OrcaSlicer tag. Read those files as 2.3.1, or the migrations for files older than 2.0.0 change the
+    // project (rectangular prime tower, moved objects). BambuStudio writes four parts ("01.02.03.50") and early
+    // OrcaSlicer builds end in "-sf", so neither matches.
+    static boost::optional<Semver> parse_application_version(const std::string &version)
+    {
+        static const std::regex phrozen_version("1\\.[0-2]\\.[0-9]+(-(?!sf).*)?");
+        return Semver::parse(std::regex_match(version, phrozen_version) ? "2.3.1" : version);
+    }
+
     bool _BBS_3MF_Importer::_handle_end_metadata()
     {
         if ((m_curr_metadata_name == BBS_3MF_VERSION)||(m_curr_metadata_name == BBS_3MF_VERSION1)) {
@@ -4174,11 +4184,15 @@ void PlateData::parse_filament_info(GCodeProcessorResult *result)
             // SLIC3R_APP_KEY - SoftFever_VERSION
             if (boost::starts_with(m_curr_characters, "BambuStudio-")) {
                 m_is_bbl_3mf = true;
-                m_bambuslicer_generator_version = Semver::parse(m_curr_characters.substr(12));
+                m_bambuslicer_generator_version = parse_application_version(m_curr_characters.substr(12));
+            }
+            else if (boost::starts_with(m_curr_characters, "OrcaSlicer-")) {
+                m_is_bbl_3mf = true;
+                m_bambuslicer_generator_version = Semver::parse(m_curr_characters.substr(11));
             }
             else if (boost::starts_with(m_curr_characters, "PhrozenOrca-")) {
                 m_is_bbl_3mf = true;
-                m_bambuslicer_generator_version = Semver::parse(m_curr_characters.substr(11));
+                m_bambuslicer_generator_version = parse_application_version(m_curr_characters.substr(12));
             }
         } else if (m_curr_metadata_name == ORCASLICER_TAG) {
             // OrcaSlicer version tag (written from OrcaSlicer 2.3.2 onwards)

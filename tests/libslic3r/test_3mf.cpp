@@ -613,6 +613,61 @@ TEST_CASE("Components that share an off-center mesh keep their placement", "[3mf
     }
 }
 
+// PhrozenOrca 1.2.x wrote its product version and no OrcaSlicer tag. Such a file is read as 2.3.1,
+// the OrcaSlicer version it is based on, or the migrations for files older than 2.0.0 change it.
+TEST_CASE("A project of PhrozenOrca 1.2 is read as OrcaSlicer 2.3.1", "[3mf][Phrozen]")
+{
+    const auto [application, expected] = GENERATE(table<std::string, std::string>({
+        {"BambuStudio-1.2.3", "2.3.1"},
+        {"PhrozenOrca-1.2.3", "2.3.1"},
+        {"BambuStudio-1.2.0-beta", "2.3.1"},
+        {"BambuStudio-2.3.1", "2.3.1"},
+        {"BambuStudio-01.02.03.50", "01.02.03.50"},
+        {"OrcaSlicer-1.9.0", "1.9.0"},
+    }));
+    CAPTURE(application);
+
+    ScopedTemporaryFile temp(".3mf");
+    {
+        Model        model;
+        ModelObject* object = model.add_object();
+        object->add_volume(make_cube(10., 10., 10.));
+        object->add_instance();
+        store_project(model, temp.string(), SaveStrategy::Zip64 | SaveStrategy::Silence);
+    }
+    bool edited = false;
+    rewrite_3mf_entries(temp.string(), [&](std::string& name, std::string& data) {
+        if (!boost::algorithm::ends_with(name, "3dmodel.model"))
+            return false;
+        const std::string open = "<metadata name=\"Application\">";
+        const size_t      pos  = data.find(open);
+        if (pos == std::string::npos)
+            return false;
+        data.replace(pos + open.size(), data.find('<', pos + open.size()) - pos - open.size(), application);
+        // Files of that time have no OrcaSlicer version tag.
+        const std::string tag = "<metadata name=\"OrcaSlicer\">";
+        if (const size_t tag_pos = data.find(tag); tag_pos != std::string::npos)
+            data.erase(tag_pos, data.find("</metadata>", tag_pos) + 11 - tag_pos);
+        edited = true;
+        return true;
+    });
+    REQUIRE(edited);
+
+    ScopedTemporaryDir        backup_dir("orca_phrozen_version");
+    Model                     model;
+    model.set_backup_path(backup_dir.string());
+    DynamicPrintConfig        config;
+    ConfigSubstitutionContext ctxt{ForwardCompatibilitySubstitutionRule::Enable};
+    PlateDataPtrs             plates;
+    std::vector<Preset*>      project_presets;
+    bool                      is_bbl_3mf = false, is_orca_3mf = false;
+    Semver                    file_version;
+    REQUIRE(load_bbs_3mf(temp.string().c_str(), &config, &ctxt, &model, &plates, &project_presets, &is_bbl_3mf, &is_orca_3mf,
+                         &file_version, nullptr, LoadStrategy::LoadModel | LoadStrategy::LoadConfig));
+    release_PlateData_list(plates);
+    CHECK(Semver(file_version.maj(), file_version.min(), file_version.patch()) == *Semver::parse(expected));
+}
+
 TEST_CASE("A project in the 2.4.x layout keeps auto drop off from its build item", "[3mf][Regression]")
 {
     // 2.4.x wrote auto_drop on the build item and left it off the object, so the object is re-laid out here.

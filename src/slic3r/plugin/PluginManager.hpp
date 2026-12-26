@@ -58,6 +58,9 @@ struct Plugin
     // Materialized capability instances. Empty unless loaded.
     std::vector<std::shared_ptr<PluginCapabilityInterface>> capabilities;
 
+    // Phrozen: capabilities this load left disabled until the user confirms them.
+    std::vector<PluginCapabilityId> awaiting_confirmation;
+
     Plugin()                         = default;
     Plugin(const Plugin&)            = delete;
     Plugin& operator=(const Plugin&) = delete;
@@ -70,7 +73,8 @@ struct Plugin
           module_name(std::move(other.module_name)),
           plugin_sys_paths(std::move(other.plugin_sys_paths)),
           plugin_modules(std::move(other.plugin_modules)),
-          capabilities(std::move(other.capabilities))
+          capabilities(std::move(other.capabilities)),
+          awaiting_confirmation(std::move(other.awaiting_confirmation))
     {
         other.module = nullptr;
     }
@@ -85,6 +89,7 @@ struct Plugin
             plugin_sys_paths  = std::move(other.plugin_sys_paths);
             plugin_modules    = std::move(other.plugin_modules);
             capabilities      = std::move(other.capabilities);
+            awaiting_confirmation = std::move(other.awaiting_confirmation);
             other.module      = nullptr;
         }
         return *this;
@@ -241,6 +246,13 @@ public:
 
     void set_capability_enabled(const PluginCapabilityId& id, bool enabled);
 
+    // Phrozen: a capability that can change the slicing result or the exported G-code is enabled
+    // only after the user confirms a dedicated warning. Until then it stays loaded but disabled.
+    static bool requires_enable_confirmation(PluginCapabilityType type) { return type == PluginCapabilityType::SlicingPipeline; }
+    // `fn` is called, possibly off the GUI thread, for each capability that waits for that
+    // confirmation. It asks the user and calls set_capability_enabled() on a yes.
+    void set_enable_confirmation_callback(CapabilityLifecycleFn fn);
+
     // Sets the cloud user whose _subscribed/{user_id} directory is scanned and installed into.
     void set_cloud_user(const std::string& user_id);
 
@@ -341,6 +353,7 @@ private:
     void run_on_capability_load_callbacks(const PluginCapabilityId& id);
     void run_on_capability_unload_callbacks(const PluginCapabilityId& id);
     void clear_callbacks();
+    void request_enable_confirmation(const PluginCapabilityId& id) const;
 
     // Writes the sidecar for a loaded plugin (enabled=true plus the current per-capability flags).
     void write_loaded_plugin_install_state(const std::string& plugin_key);
@@ -380,6 +393,7 @@ private:
 
     std::map<CallbackType, std::vector<PluginLifecycleCompleteFn>> m_callbacks;
     std::map<CallbackType, std::vector<CapabilityLifecycleFn>> m_capability_callbacks;
+    CapabilityLifecycleFn m_enable_confirmation_callback;
 
     bool m_discovery_complete    = false;
     bool m_discovery_in_progress = false;

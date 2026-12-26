@@ -9302,7 +9302,7 @@ std::vector<size_t> Plater::priv::load_files(const std::vector<fs::path>& input_
                                                  _sparse_infill_pattern == ipZigZag || _sparse_infill_pattern == ipCrossZag ||
                                                  _sparse_infill_pattern == ipLockedZag;
                         if (!is_safe_to_rotate) {
-                            wxString msg_text = _(
+                            wxString msg_text = I18N::translate_unbranded(
                                 L("This project was created with an OrcaSlicer 2.3.1-alpha and uses "
                                   "infill rotation template settings that may not work properly with your current infill pattern. "
                                   "This could result in weak support or print quality issues."));
@@ -23158,27 +23158,24 @@ bool Plater::refresh_missing_plugin_block(bool* block_toggled)
 
     const std::vector<MissingPlugin> missing_cloud = get_missing_cloud_plugins();
     const std::vector<MissingPlugin> missing_local = get_missing_local_plugins();
-    const std::vector<std::string> missing_cloud_refs = missing_refs(missing_cloud);
-    const std::vector<std::string> missing_local_refs = missing_refs(missing_local);
 
     update(NotificationType::OrcaCloudPluginMissingError, missing_cloud,
            &p->m_cloud_missing_shown_sig,
-           _u8L("OrcaCloud plugins required by the current preset are not installed:"),
-           _u8L("Install Plugins"),
-           [this, missing_cloud_refs](wxEvtHandler*) { install_missing_cloud_plugins(missing_cloud_refs); return false; });
-    // "Find on OrcaCloud" is only a suggestion: it opens the browser but cannot resolve the missing
-    // plugin in-session, so it never closes the notification or unblocks slicing. The user resolves a
+           _u8L("Plugins required by the current preset are missing:"),
+           _u8L("Open Plugins"),
+           [](wxEvtHandler*) { wxGetApp().open_plugins_dialog(); return false; });
+    // Phrozen: plugins are installed from a file only, so every notice opens the plugins dialog.
+    // That does not resolve the missing plugin by itself, so it never closes the notification or unblocks slicing. The user resolves a
     // local plugin by installing it or by changing the setting that needs it.
     update(NotificationType::OrcaLocalPluginMissingError, missing_local,
            &p->m_local_missing_shown_sig,
            _u8L("Local plugins required by the current preset are missing:"),
-           _u8L("Find on OrcaCloud"),
-           [missing_local_refs](wxEvtHandler*) { open_missing_plugins_on_cloud(missing_local_refs); return false; });
+           _u8L("Open Plugins"),
+           [](wxEvtHandler*) { wxGetApp().open_plugins_dialog(); return false; });
 
     const std::vector<MissingPlugin> inactive      = get_inactive_plugins();
     const std::vector<MissingPlugin> broken        = get_broken_plugins();
     const std::vector<std::string>   inactive_refs = missing_refs(inactive);
-    const std::vector<std::string>   broken_refs   = missing_refs(broken);
 
     update(NotificationType::OrcaPluginInactiveError, inactive,
            &p->m_inactive_shown_sig,
@@ -23188,8 +23185,8 @@ bool Plater::refresh_missing_plugin_block(bool* block_toggled)
     update(NotificationType::OrcaPluginCapabilityUnavailableError, broken,
            &p->m_broken_shown_sig,
            _u8L("The installed plugin does not provide the required capability — it may be outdated:"),
-           _u8L("Find on OrcaCloud"),
-           [broken_refs](wxEvtHandler*) { open_missing_plugins_on_cloud(broken_refs); return false; });
+           _u8L("Open Plugins"),
+           [](wxEvtHandler*) { wxGetApp().open_plugins_dialog(); return false; });
 
     const bool blocked = has_missing_plugins() || has_inactive_plugins() || has_broken_plugins();
     if (block_toggled)

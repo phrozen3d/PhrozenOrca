@@ -30,9 +30,23 @@
 #include "../Notebook.hpp"
 #include "../BitmapCache.hpp"
 #include "../BindDialog.hpp"
+#include "../3DScene.hpp"
+#include "../Auxiliary.hpp"
+#include "../DeviceCore/DevConfigUtil.h"
+#include "../DeviceCore/DevManager.h"
+#include "../PartPlate.hpp"
+#include "slic3r/Utils/NetworkAgent.hpp"
+#include <boost/filesystem.hpp>
+#include "../SelectMachine.hpp"
+#include "../SelectMachinePop.hpp"
+#include "../Widgets/AMSItem.hpp"
+#include "slic3r/Utils/Phrozen/PhrozenCommon.hpp"
 #include "../MsgDialog.hpp"
 #include "PhrozenToolRemap.hpp"
 #include "PhrozenToolRemapApply.hpp"
+
+#define MATERIAL_ITEM_SIZE wxSize(FromDIP(64), FromDIP(34))
+#define MATERIAL_ITEM_REAL_SIZE wxSize(FromDIP(62), FromDIP(32))
 
 namespace Slic3r { namespace GUI {
 
@@ -1016,7 +1030,7 @@ void PhrozenSelectMachineDialog::init_bind()
 {
     Bind(wxEVT_TIMER, &PhrozenSelectMachineDialog::on_timer, this);
     Bind(EVT_CLEAR_IPADDRESS, &PhrozenSelectMachineDialog::clear_ip_address_config, this);
-    Bind(EVT_SHOW_ERROR_INFO, [this](auto& e) {show_print_failed_info(true);});
+    Bind(EVT_SHOW_ERROR_INFO_SEND, [this](auto& e) {show_print_failed_info(true);});
     Bind(EVT_UPDATE_USER_MACHINE_LIST, &PhrozenSelectMachineDialog::update_printer_combobox, this);
     Bind(EVT_PRINT_JOB_CANCEL, &PhrozenSelectMachineDialog::on_print_job_cancel, this);
     Bind(wxEVT_LEFT_DOWN, [this](auto& e) {check_fcous_state(this);e.Skip();});
@@ -1035,8 +1049,8 @@ void PhrozenSelectMachineDialog::init_bind()
             MachineObject* obj = dev->get_selected_machine();
             if (!obj) return;
 
-            if (obj->dev_id == e.GetString()) {
-                m_comboBox_printer->SetValue(obj->dev_name + "(LAN)");
+            if (obj->get_dev_id() == e.GetString()) {
+                m_comboBox_printer->SetValue(obj->get_dev_name() + "(LAN)");
             }
         }
     });
@@ -1615,7 +1629,7 @@ void PhrozenSelectMachineDialog::show_status(PhrozenPrintDialogStatus status, st
                 //}
             }
 
-            auto target_print_name = wxString(obj_->get_preset_printer_model_name(target_model_id));
+            auto target_print_name = wxString(DevPrinterConfigUtil::get_printer_display_name(target_model_id));
             target_print_name.Replace(wxT("Bambu Lab "), wxEmptyString);
             msg_text = wxString::Format(_L("The selected printer (%s) is incompatible with the chosen printer profile in the slicer (%s)."), sourcet_print_name, target_print_name);
             
@@ -1703,135 +1717,11 @@ void PhrozenSelectMachineDialog::on_cancel(wxCloseEvent &event)
     this->EndModal(wxID_CANCEL);
 }
 
-bool PhrozenSelectMachineDialog::is_blocking_printing(MachineObject* obj_)
-{
-    DeviceManager* dev = Slic3r::GUI::wxGetApp().getDeviceManager();
-    if (!dev) return true;
-    auto target_model = obj_->printer_type;
-    std::string source_model = "";
-
-    if (m_print_type == PhrozenPrintFromType::FROM_NORMAL) {
-        PresetBundle* preset_bundle = wxGetApp().preset_bundle;
-        source_model = preset_bundle->printers.get_edited_preset().get_printer_type(preset_bundle);
-
-
-    }else if (m_print_type == PhrozenPrintFromType::FROM_SDCARD_VIEW) {
-        assert( 0 );
-        //if (m_required_data_plate_data_list.size() > 0) {
-        //    source_model = m_required_data_plate_data_list[m_print_plate_idx]->printer_model_id;
-        //}
-    }
-
-    if (source_model != target_model) {
-        std::vector<std::string> compatible_machine = dev->get_compatible_machine(target_model);
-        vector<std::string>::iterator it = find(compatible_machine.begin(), compatible_machine.end(), source_model);
-        if (it == compatible_machine.end()) {
-            return true;
-        }
-    }
-
-    return false;
-}
-
-
 /**************************************************************//*
  * @param tag_nozzle_type -- return the mismatch nozzle type
  * @param tag_nozzle_diameter -- return the target nozzle_diameter but mismatch
  * @return is same or not
 /*************************************************************/
-bool PhrozenSelectMachineDialog::is_same_nozzle_diameters(float &tag_nozzle_diameter) const
-{
-    DeviceManager* dev = Slic3r::GUI::wxGetApp().getDeviceManager();
-    if (!dev) return false;
-
-    MachineObject* obj_ = dev->get_selected_machine();
-    if (obj_ == nullptr) return false;
-
-    PresetBundle* preset_bundle = wxGetApp().preset_bundle;
-    auto opt_nozzle_diameters = preset_bundle->printers.get_edited_preset().config.option<ConfigOptionFloats>("nozzle_diameter");
-    if (!opt_nozzle_diameters)
-    {
-        return false;
-    }
-
-    try
-    {
-        auto extruders = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_used_extruders();
-        for (auto i = 0; i < extruders.size(); i++) {
-            auto extruder = extruders[i] - 1;
-            tag_nozzle_diameter = float(opt_nozzle_diameters->get_at(extruder));
-            if (tag_nozzle_diameter != obj_->m_extder_data.extders[0].current_nozzle_diameter) {
-                return false;
-            }
-        }
-    }
-    catch (const std::exception&)
-    {
-        return false;
-    }
-
-    return true;
-}
-
-bool PhrozenSelectMachineDialog::is_same_nozzle_type(const Extder& extruder, std::string& filament_type) const
-{
-    auto printer_nozzle_hrc = Print::get_hrc_by_nozzle_type(extruder.current_nozzle_type);
-
-    auto preset_bundle = wxGetApp().preset_bundle;
-    auto iter = m_materialList.begin();
-    while (iter != m_materialList.end()) {
-        PhrozenMaterialItem* m = iter->second.slotMappingItem;
-        auto filament_nozzle_hrc = preset_bundle->get_required_hrc_by_filament_type(m->m_material_name.ToStdString());
-
-        if (abs(filament_nozzle_hrc) > abs(printer_nozzle_hrc)) {
-            filament_type = m->m_material_name.ToStdString();
-            BOOST_LOG_TRIVIAL(info) << "filaments hardness mismatch: filament = " << filament_type << " printer_nozzle_hrc = " << printer_nozzle_hrc;
-            return false;
-        }
-
-        iter++;
-    }
-
-    return true;
-}
-
-bool PhrozenSelectMachineDialog::is_same_printer_model()
-{
-    bool result = true;
-    DeviceManager* dev = Slic3r::GUI::wxGetApp().getDeviceManager();
-    if (!dev) return result;
-
-    MachineObject* obj_ = dev->get_selected_machine();
-
-    assert(obj_->dev_id == m_printer_last_select_ip);
-    if (obj_ == nullptr) {
-        return result;
-    }
-
-    PresetBundle* preset_bundle = wxGetApp().preset_bundle;
-    if(preset_bundle == nullptr) return result;
-    const auto source_model = preset_bundle->printers.get_edited_preset().get_printer_type(preset_bundle);
-    const auto target_model = obj_->printer_type;
-    // Orca: ignore P1P -> P1S
-    if (source_model != target_model) {
-        if ((source_model == "C12" && target_model == "C11") || (source_model == "C11" && target_model == "C12") ||
-            ((obj_->is_support_upgrade_kit && obj_->installed_upgrade_kit) && (source_model == "C12"))) {
-            return true;
-        }
-
-        BOOST_LOG_TRIVIAL(info) << "printer_model: source = " << source_model;
-        BOOST_LOG_TRIVIAL(info) << "printer_model: target = " << target_model;
-        return false;
-    }
-
-    if (obj_->is_support_upgrade_kit && obj_->installed_upgrade_kit) {
-        BOOST_LOG_TRIVIAL(info) << "printer_model: source = " << source_model;
-        BOOST_LOG_TRIVIAL(info) << "printer_model: target = " << obj_->printer_type << " (plus)";
-        return false;
-    }
-    return true;
-}
-
 void PhrozenSelectMachineDialog::show_errors(wxString &info)
 {
     ConfirmBeforeSendDialog confirm_dlg(this, wxID_ANY, _L("Errors"));
@@ -2421,7 +2311,7 @@ void PhrozenSelectMachineDialog::on_selection_changed(wxCommandEvent &event)
                 m_comboBox_printer->Update();
             }
 
-            m_printer_last_select = m_list[i]->dev_id;
+            m_printer_last_select = m_list[i]->get_dev_id();
             obj = m_list[i];
 
             BOOST_LOG_TRIVIAL(info) << __FUNCTION__ << "for send task, current printer id =  " << m_printer_last_select << std::endl;
@@ -2434,7 +2324,7 @@ void PhrozenSelectMachineDialog::on_selection_changed(wxCommandEvent &event)
         obj->command_request_push_all();
         if (!dev->get_selected_machine()) {
             dev->set_selected_machine(m_printer_last_select, true);
-        }else if (dev->get_selected_machine()->dev_id != m_printer_last_select) {
+        }else if (dev->get_selected_machine()->get_dev_id() != m_printer_last_select) {
             dev->set_selected_machine(m_printer_last_select, true);
         }
 
@@ -2446,7 +2336,7 @@ void PhrozenSelectMachineDialog::on_selection_changed(wxCommandEvent &event)
         }
 
         // Has changed machine unrecoverably
-        GUI::wxGetApp().sidebar().load_ams_list(obj->dev_id, obj);
+        GUI::wxGetApp().sidebar().load_ams_list(obj->get_dev_id(), obj);
         update_select_layout(obj);
     } else {
         BOOST_LOG_TRIVIAL(error) << "on_selection_changed dev_id not found";
@@ -2786,7 +2676,7 @@ void PhrozenSelectMachineDialog::set_default()
         if (filename.empty()) filename = _L("Untitled");
     }
 
-    fs::path filename_path(filename.c_str());
+    boost::filesystem::path filename_path(filename.c_str());
     std::string file_name  = filename_path.filename().string();
     if (from_u8(file_name).find(_L("Untitled")) != wxString::npos) {
         PartPlate *part_plate = m_plater->get_partplate_list().get_plate(m_print_plate_idx);
@@ -2886,7 +2776,7 @@ void PhrozenSelectMachineDialog::reset_and_sync_ams_list()
     }
 
     
-    auto           extruders = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_used_extruders();
+    auto           extruders = wxGetApp().plater()->get_partplate_list().get_curr_plate()->get_used_filaments();
     BitmapCache    bmcache;
     auto iter = m_materialList.begin();
     while (iter != m_materialList.end()) {
@@ -3129,7 +3019,7 @@ void PhrozenSelectMachineDialog::set_default_from_sdcard()
                 if (obj_ &&
                     obj_->has_ams() &&
                     m_checkbox_list["use_ams"]->GetValue() &&
-                    obj_->dev_id == m_printer_last_select)
+                    obj_->get_dev_id() == m_printer_last_select)
                 {
                     m_mapping_popup.set_parent_item(item);
                     m_mapping_popup.set_current_filament_id(fo.id);
@@ -3291,7 +3181,7 @@ void PhrozenSelectMachineDialog::update_lan_machine_list()
 {
     DeviceManager* dev = wxGetApp().getDeviceManager();
     if (!dev) return;
-   auto  m_free_machine_list = dev->get_local_machine_list();
+   auto  m_free_machine_list = dev->get_local_machinelist();
 
     BOOST_LOG_TRIVIAL(trace) << "SelectMachinePopup update_other_devices start";
 

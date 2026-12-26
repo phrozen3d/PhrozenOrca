@@ -37,8 +37,13 @@ struct PluginPermissions
     // prompt, except the unconditional denied paths (the install-state sidecar, the app config,
     // the cloud refresh token), which stay blocked. Stored as a JSON boolean; a missing or
     // non-boolean value reads as false. This is a Python audit-hook policy, not an OS sandbox.
+    // Phrozen: never available, see PLUGIN_FULL_ACCESS_ALLOWED.
     bool full_access = false;
 };
+
+// Phrozen: full access is disabled. A sidecar that stores it reads as off, and a mutation that
+// enables it is rejected, so a file edited by hand cannot turn permission checks off either.
+inline constexpr bool PLUGIN_FULL_ACCESS_ALLOWED = false;
 
 struct PluginInstallState {
     std::string installed_from;      // "local" | "cloud"

@@ -48,9 +48,6 @@ namespace GUI {
 // thread. Used by PluginsDialog (behind its progress dialog) and GUI_App::refresh_plugins().
 void refresh_plugin_metadata_blocking(bool fetch_cloud);
 
-// Opens the Cloud plugin hub in the default browser. No dialog needed.
-void open_plugin_hub();
-
 // Synchronously installs a local plugin package (.py/.whl). Runs on the UI thread but keeps it
 // responsive by performing the install on a worker behind a modal progress dialog. `parent` owns
 // the overwrite prompt and the progress dialog. On success `message` carries the localized
@@ -232,6 +229,9 @@ public:
     ~PluginsDialog();
 
     void set_open_terminal_dlg_fn();
+    // Phrozen: warning for a capability that can change slicing results or G-code. True only on an
+    // explicit Yes. It works without an open Plugins dialog.
+    static bool confirm_enable_slicing_capability(wxWindow* parent, const PluginCapabilityId& id);
     void update_plugin_dialog_ui();
     // Main thread only. Refresh visible permissions after an external grant; hidden dialogs
     // are refreshed by the normal open path instead.
@@ -239,7 +239,6 @@ public:
 
 private:
     void open_plugin_on_cloud(const std::string& sharing_token);
-    void open_plugin_hub();
     void on_script_message(const nlohmann::json& payload) override;
     nlohmann::json localized_strings() const override;
     // Runs one web command on a clean main-loop stack; see on_script_message.
@@ -260,8 +259,6 @@ private:
     void prompt_for_missing_plugins();
     void refresh_plugins();
     void toggle_plugin(const std::string& plugin_key, bool enabled);
-    // Shared native warning for enabling full access. Returns true only on an explicit Yes.
-    bool prompt_enable_full_access(const std::string& plugin_key);
     void mutate_plugin_permission(const nlohmann::json& payload);
     void toggle_plugin_capability(const std::string& plugin_key, PluginCapabilityType type, const std::string& capability_name, bool enabled);
     void handle_plugin_menu_action(const std::string& plugin_key, const std::string& action);

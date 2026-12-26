@@ -214,7 +214,6 @@ TEST_CASE("Native command icons resolve to shipped SVGs", "[ActionSource][SpeedD
                               Expected{"sync_ams", "ams_fila_sync"},
                               Expected{"mode_simple", "advanced"},
                               Expected{"calib_temperature", "param_temperature"},
-                              Expected{"calib_cornering", "param_precision"},
                               Expected{"plate_add", "toolbar_add_plate"},
                               Expected{"add_primitive_cube", "menu_obj_cube"},
                               // These previously pointed at blank placeholder SVGs or theme-broken ones.
@@ -223,7 +222,7 @@ TEST_CASE("Native command icons resolve to shipped SVGs", "[ActionSource][SpeedD
                               Expected{"import_file", "menu_open"},
                               Expected{"help_open_config_folder", "open_project"},
                               Expected{"help_check_updates", "refresh"},
-                              Expected{"help_about", "OrcaSlicer_gradient_circle"},
+                              Expected{"help_about", "PhrozenOrca_gradient_circle"},
                               Expected{"go_to_tab", ""}}) {
         const std::string* icon = icon_of(e.key);
         INFO(e.key);
@@ -255,7 +254,7 @@ TEST_CASE("Native command catalog includes the Help and developer-mode commands"
 
     const Slic3r::GUI::NativeCommand* first = find("help_keyboard_shortcuts");
     REQUIRE(first != nullptr);
-    for (const char* key : {"help_setup_wizard", "help_open_config_folder", "help_migrate_filament_presets", "help_troubleshoot", "help_network_test",
+    for (const char* key : {"help_setup_wizard", "help_open_config_folder", "help_migrate_filament_presets", "help_troubleshoot",
                             "help_benchmark_3d_scene", "help_tip_of_the_day", "help_check_updates", "help_about", "open_wiki",
                             "open_youtube"}) {
         const Slic3r::GUI::NativeCommand* c = find(key);

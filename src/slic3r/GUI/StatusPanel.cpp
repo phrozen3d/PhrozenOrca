@@ -2238,7 +2238,7 @@ wxBoxSizer* StatusBasePanel::create_filament_group(wxWindow* parent)
 
     auto m_title_filament_loading = new Label(m_scale_panel, _L("Filament loading..."));
     m_title_filament_loading->SetBackgroundColour(*wxWHITE);
-    m_title_filament_loading->SetForegroundColour(wxColour(0, 137, 123));
+    m_title_filament_loading->SetForegroundColour(wxColour(240, 94, 32));
     m_title_filament_loading->SetFont(::Label::Body_14);
 
     m_img_filament_loading = new wxStaticBitmap(m_scale_panel, wxID_ANY, create_scaled_bitmap("filament_load_fold", this, 24), wxDefaultPosition, wxSize(FromDIP(24), FromDIP(24)), 0);
@@ -4961,7 +4961,7 @@ void StatusPanel::on_ams_selected(wxCommandEvent &event)
 void StatusPanel::on_ams_guide(wxCommandEvent& event)
 {
     // Orca: neutral wiki link (vendor URLs removed)
-    wxString ams_wiki_url = "https://www.orcaslicer.com/wiki/";
+    wxString ams_wiki_url = wiki_link("https://www.orcaslicer.com/wiki/");
 
     wxLaunchDefaultBrowser(ams_wiki_url);
 }

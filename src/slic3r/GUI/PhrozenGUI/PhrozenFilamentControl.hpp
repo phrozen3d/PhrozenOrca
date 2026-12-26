@@ -8,6 +8,8 @@
 #include <vector>
 #include "../wxExtensions.hpp"
 #include "../Widgets/ImageSwitchButton.hpp"
+#include "../Widgets/Button.hpp"
+#include "../Widgets/Label.hpp"
 
 namespace Slic3r {
 namespace GUI {

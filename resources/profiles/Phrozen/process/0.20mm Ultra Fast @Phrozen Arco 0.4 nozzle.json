@@ -9,6 +9,7 @@
 	"default_jerk": "0",
 	"gap_infill_speed": "600",
 	"initial_layer_acceleration": "5000",
+	"initial_layer_travel_acceleration": "5000",
 	"initial_layer_speed": "80",
 	"inner_wall_acceleration": "40000",
 	"inner_wall_speed": "600",

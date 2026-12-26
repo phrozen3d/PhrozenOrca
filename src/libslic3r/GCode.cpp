@@ -1743,15 +1743,13 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
         // The head goes down and primes after Tx, then the tower G-code moves it to the tower.
         // A tower layer below the current Z keeps the upstream order, because the head must not go down on the print.
         const bool phrozen_lift_only = travel_to_tower_now && !tcr.priming && is_ramming && needs_toolchange && !will_go_down &&
-                                       !gcodegen.m_need_change_layer_lift_z &&
                                        boost::starts_with(gcodegen.config().printer_model.value, "Phrozen");
-        std::string phrozen_unretract;
         if (travel_to_tower_now) {
             // FIXME: It would be better if the wipe tower set the force_travel flag for all toolchanges,
             // then we could simplify the condition and make it more readable.
             if (phrozen_lift_only) {
                 gcode += gcodegen.retract(false, false, LiftType::NormalLift, true);
-                phrozen_unretract = gcodegen.unretract();
+                gcodegen.m_need_change_layer_lift_z = false; // the prime after Tx goes to the layer Z
             } else {
             // Orca: pass the configured lift type, as append_tcr does above. lazy_lift() keeps
             // the first type it is given, so the NormalLift default would pin this hop to a
@@ -1809,9 +1807,10 @@ static std::vector<Vec2d> get_path_of_change_filament(const Print& print)
             }
             toolchange_gcode_str = gcodegen.set_extruder(new_extruder_id, tcr.print_z, false, toolchange_temp_override,
                                                          WipeTower2::wait_for_temp_enabled(gcodegen.m_config)); // TODO: toolchange_z vs print_z
-            if (!phrozen_unretract.empty()) {
+            // set_extruder() retracts and lifts again when the head is primed, so prime only after it.
+            if (phrozen_lift_only) {
                 check_add_eol(toolchange_gcode_str);
-                toolchange_gcode_str += phrozen_unretract;
+                toolchange_gcode_str += gcodegen.unretract();
             }
             if (!travel_to_tower_now && !tcr.priming && WipeTower2::use_gap_wall(gcodegen.m_config)) {
                 // The tool changed in place (multi-tool printer without ramming), so the

@@ -70,6 +70,8 @@ void combochecklist_set_flags(wxComboCtrl* comboCtrl, unsigned int flags);
 // wxString conversions:
 
 // wxString from std::string in UTF8
+// Phrozen: the page to open for a link to the OrcaSlicer wiki. The source keeps the upstream links.
+wxString	wiki_link(const wxString& upstream_url);
 wxString	from_u8(const std::string &str);
 // std::string in UTF8 from wxString
 std::string	into_u8(const wxString &str);

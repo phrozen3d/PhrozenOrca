@@ -3952,9 +3952,7 @@ void GCodeProcessor::process_file(const std::string& filename, std::function<voi
             // Silently substitute unknown values by new ones for loading configurations from OrcaSlicer's own G-code.
             // Showing substitution log or errors may make sense, but we are not really reading many values from the G-code config,
             // thus a probability of incorrect substitution is low and the G-code viewer is a consumer-only anyways.
-            // Phrozen: G-code from OrcaSlicer has a different generator name in its header.
-            config.load_from_gcode_file(filename, ForwardCompatibilitySubstitutionRule::EnableSilent,
-                                        m_producer == EProducer::PhrozenOrca ? "" : "OrcaSlicer");
+            config.load_from_gcode_file(filename, ForwardCompatibilitySubstitutionRule::EnableSilent);
 
             // Get the correct printer vendor based on the `printer_model` field
             auto printer_model_opt = config.opt<ConfigOptionString>("printer_model");

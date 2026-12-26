@@ -200,6 +200,34 @@ private:
 
 } // namespace
 
+TEST_CASE("The PhrozenConnect web page address always has the printer's port", "[PrintHost][Phrozen]")
+{
+    DynamicPrintConfig config;
+    config.set_key_value("host_type", new ConfigOptionEnum<PrintHostType>(htPhrozenConnect));
+    config.set_key_value("print_host_webui", new ConfigOptionString(""));
+
+    const auto [host, expected] = GENERATE(table<std::string, std::string>({
+        {"", ""},
+        {"192.168.1.20", "http://192.168.1.20:8808"},
+        {"192.168.1.20:8808", "http://192.168.1.20:8808"},
+        {"http://192.168.1.20/", "http://192.168.1.20:8808"},
+    }));
+    config.set_key_value("print_host", new ConfigOptionString(host));
+    CHECK(PrintHost::get_print_host_webui(&config) == expected);
+
+    // Other hosts keep the address the user entered.
+    config.set_key_value("host_type", new ConfigOptionEnum<PrintHostType>(htOctoPrint));
+    if (!host.empty())
+        CHECK(PrintHost::get_print_host_webui(&config).find(host) != std::string::npos);
+    CHECK((host.find(":8808") != std::string::npos) == (PrintHost::get_print_host_webui(&config).find(":8808") != std::string::npos));
+}
+
+// The Host Type list has one item and uses this value as the index.
+TEST_CASE("PhrozenConnect is the first host type", "[PrintHost][Phrozen]")
+{
+    CHECK(static_cast<int>(htPhrozenConnect) == 0);
+}
+
 TEST_CASE("The Moonraker print host starts the selected 3MF plate at the stored path", "[PrintHost][Moonraker][Regression]")
 {
     const std::string plate = GENERATE("1", "7");

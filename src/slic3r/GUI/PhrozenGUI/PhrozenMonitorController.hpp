@@ -6,7 +6,7 @@
 #include <functional>
 #include <queue>
 #include <chrono>
-#include "slic3r/Utils/json_diff.hpp"
+#include "slic3r/Utils/Phrozen/PhrozenCommon.hpp"
 
 typedef unsigned int GLuint;
 

@@ -1,6 +1,8 @@
 #include "PhrozenCalibrationDlg.hpp"
 #include <wx/event.h>
 #include <wx/timer.h>
+#include <wx/graphics.h>
+#include <wx/dcbuffer.h>
 #include "../I18N.hpp"
 #include "libslic3r/Utils.hpp"
 #include "libslic3r/Thread.hpp"

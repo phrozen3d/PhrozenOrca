@@ -845,6 +845,7 @@ set(SLIC3R_GUI_SOURCES
     Utils/OctoPrint.hpp
     Utils/PresetUpdater.cpp
     Utils/PresetUpdater.hpp
+    Utils/Phrozen/PhrozenCommon.hpp
     Utils/Phrozen/PhrozenMachineDatas.cpp
     Utils/Phrozen/PhrozenMachineDatas.hpp
     Utils/Phrozen/PhrozenNetworkAgent.cpp

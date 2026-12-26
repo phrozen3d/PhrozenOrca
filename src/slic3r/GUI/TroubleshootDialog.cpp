@@ -184,7 +184,7 @@ TroubleshootDialog::TroubleshootDialog()
     m_logo            = ScalableBitmap(this, is_dark ? "PhrozenOrca_about_dark" : "PhrozenOrca_about", 64);
     m_header_logo     = new wxStaticBitmap(this, wxID_ANY, m_logo.bmp());
     auto logo_line    = new wxPanel(this, wxID_ANY, wxDefaultPosition, wxSize(-1, FromDIP(2)));
-    logo_line->SetBackgroundColour(StateColor::darkModeColorFor(wxColour("#009687")));
+    logo_line->SetBackgroundColour(StateColor::darkModeColorFor(wxColour("#FF7C3F")));
     auto version      = new Label(this, wxString(Phrozen_VERSION), wxALIGN_CENTRE_HORIZONTAL);
     wxFont version_font = GetFont();
     version_font = version_font.Scaled(1.65f); // SetPointSize(18) not works on macOS because it uses a 72 PPI reference
@@ -193,7 +193,7 @@ TroubleshootDialog::TroubleshootDialog()
 
     auto build = new Button(this, wxString(build_commit_label));
     build->SetStyle(ButtonStyle::Regular, ButtonType::Window);
-    auto hash_url = "https://github.com/OrcaSlicer/OrcaSlicer/commit/" + wxString(build_commit_hash);
+    auto hash_url = "https://github.com/phrozen3d/PhrozenOrca/commit/" + wxString(build_commit_hash);
     build->SetToolTip(hash_url);
     build->Bind(wxEVT_BUTTON, [hash_url](wxCommandEvent &e) {
          wxLaunchDefaultBrowser(hash_url);
@@ -245,7 +245,7 @@ TroubleshootDialog::TroubleshootDialog()
     });
 
     auto wiki_btn = new Button(this, "", "toolbar_wiki", 0, 15);
-    auto wiki_url = "https://www.orcaslicer.com/wiki/troubleshoot_center";
+    auto wiki_url = wiki_link("https://www.orcaslicer.com/wiki/troubleshoot_center");
     wiki_btn->SetToolTip(_L("Wiki Guide") + "\n" + wiki_url);
     wiki_btn->SetStyle(ButtonStyle::Confirm, ButtonType::Circle);
     wiki_btn->SetCanFocus(false);

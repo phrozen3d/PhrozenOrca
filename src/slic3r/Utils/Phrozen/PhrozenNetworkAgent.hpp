@@ -9,7 +9,7 @@
 #include <map>
 #include <thread>
 #include <atomic>
-#include "slic3r/Utils/json_diff.hpp"
+#include "PhrozenCommon.hpp"
 
 
 namespace Slic3r {

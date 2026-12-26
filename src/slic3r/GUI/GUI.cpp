@@ -546,6 +546,12 @@ AppConfig* get_app_config()
     return wxGetApp().app_config;
 }
 
+wxString wiki_link(const wxString& /*upstream_url*/)
+{
+    // The Phrozen wiki has one page, so every upstream topic opens it.
+    return "https://github.com/phrozen3d/PhrozenOrca/wiki/Phrozen-Orca-Wiki-Page";
+}
+
 wxString from_u8(const std::string &str)
 {
 	return wxString::FromUTF8(str.c_str());

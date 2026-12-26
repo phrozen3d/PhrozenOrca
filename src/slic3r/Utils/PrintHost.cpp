@@ -122,6 +122,14 @@ std::string PrintHost::get_print_host_webui(DynamicPrintConfig* config)
             return webui_url;
     }
 
+    // Phrozen: the web page of an Arco is on this port. Every caller gets it from here, because the
+    // page address is built again when the user switches tabs.
+    if (host_type == htPhrozenConnect && webui_url.find(":8808") == std::string::npos) {
+        while (!webui_url.empty() && webui_url.back() == '/')
+            webui_url.pop_back();
+        webui_url += ":8808";
+    }
+
     const bool has_http_scheme = boost::algorithm::istarts_with(webui_url, "http");
     const bool has_file_scheme = boost::algorithm::istarts_with(webui_url, "file:");
 

@@ -1,4 +1,5 @@
 #include "PhrozenSideTools.hpp"
+#include "slic3r/Utils/bambu_networking.hpp"
 //#include "../Widgets/bambu_networking.hpp"
 #include <wx/dcmemory.h>
 #include <wx/dcgraph.h>
@@ -457,7 +458,7 @@ void PhrozenSideTools::update_status(MachineObject* obj)
     if (!obj) return;
 
     /* Update Device Info */
-    m_side_tools->set_current_printer_name(obj->dev_name);
+    m_side_tools->set_current_printer_name(obj->get_dev_name());
 
     // update wifi signal image
     int wifi_signal_val = 0;

@@ -110,6 +110,8 @@ std::string AppConfig::get_hms_host()
 
 bool AppConfig::get_stealth_mode()
 {
+    if (!CLOUD_SERVICES_AVAILABLE)
+        return true;
     // Until the wizard is finished, default to stealth unless a cloud account is signed in.
     if (!m_cloud_logged_in && !get_bool("firstguide","finish")) {
         return true;
@@ -630,6 +632,10 @@ void AppConfig::set_defaults()
 
     if (get("max_recent_count").empty()) {
         set("max_recent_count", "18");
+    }
+
+    if (get("recent_models").empty()) {
+        set("recent_models", "0");
     }
 
     // if (get("staff_pick_switch").empty()) {

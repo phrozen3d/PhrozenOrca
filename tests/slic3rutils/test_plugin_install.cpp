@@ -644,7 +644,8 @@ TEST_CASE("reading a legacy threading value does not rewrite the sidecar and a n
     CHECK(migrated["capabilities"] == legacy["capabilities"]);
 }
 
-TEST_CASE("install-state reads full access as a boolean and defaults to off", "[PluginInstall]")
+// Phrozen: full access is not available, whatever the sidecar stores.
+TEST_CASE("install-state always reads full access as off", "[PluginInstall]")
 {
     ScopedDataDir data_dir_guard("full-access-read");
     const fs::path plugin_dir = data_dir_guard.dir / "plugin";
@@ -661,10 +662,10 @@ TEST_CASE("install-state reads full access as a boolean and defaults to off", "[
         CHECK_FALSE(read_full_access());
     }
 
-    SECTION("explicit booleans are read directly")
+    SECTION("explicit booleans are off")
     {
         write_raw_install_state(plugin_dir, {{"permissions", {{"full_access", true}}}});
-        CHECK(read_full_access());
+        CHECK_FALSE(read_full_access());
 
         write_raw_install_state(plugin_dir, {{"permissions", {{"full_access", false}}}});
         CHECK_FALSE(read_full_access());
@@ -681,7 +682,7 @@ TEST_CASE("install-state reads full access as a boolean and defaults to off", "[
     }
 }
 
-TEST_CASE("install-state writes full access as a boolean and reads it back", "[PluginInstall]")
+TEST_CASE("install-state always writes full access as off", "[PluginInstall]")
 {
     ScopedDataDir data_dir_guard("full-access-write");
     const fs::path plugin_dir = data_dir_guard.dir / "plugin";
@@ -696,13 +697,13 @@ TEST_CASE("install-state writes full access as a boolean and reads it back", "[P
     const nlohmann::json written = nlohmann::json::parse(in);
     REQUIRE(written["permissions"].contains("full_access"));
     CHECK(written["permissions"]["full_access"].is_boolean());
-    CHECK(written["permissions"]["full_access"].get<bool>());
+    CHECK_FALSE(written["permissions"]["full_access"].get<bool>());
     CHECK(written["permissions"]["fs_read"] == nlohmann::json::array({"/allowed/read"}));
     in.close();
 
     PluginInstallState read_back;
     REQUIRE(read_install_state(plugin_dir, read_back));
-    CHECK(read_back.permissions.full_access);
+    CHECK_FALSE(read_back.permissions.full_access);
     CHECK(read_back.permissions.fs_read == std::vector<std::string>{"/allowed/read"});
 
     // Turning full access off is also written as a boolean and preserves the other grants.

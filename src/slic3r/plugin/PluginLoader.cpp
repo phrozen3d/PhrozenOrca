@@ -379,13 +379,24 @@ bool load(const PluginDescriptor&                          descriptor,
                         std::find(capabilities_to_enable.begin(), capabilities_to_enable.end(), found.name) !=
                         capabilities_to_enable.end();
                     bool enabled = capabilities_to_enable.empty() || explicitly_requested;
-                    if (have_install_state && !explicitly_requested) {
+                    std::optional<bool> stored_enabled;
+                    if (have_install_state) {
                         for (const auto& [cap_name, cap_enabled] : install_state.capabilities) {
                             if (cap_name == found.name) {
-                                enabled = cap_enabled;
+                                stored_enabled = cap_enabled;
                                 break;
                             }
                         }
+                    }
+                    if (stored_enabled && !explicitly_requested)
+                        enabled = *stored_enabled;
+                    // Phrozen: only a stored "enabled" proves that the user accepted the dedicated
+                    // warning. Ask when nothing is stored yet, or when this load asks for the
+                    // capability; a stored "disabled" is respected without asking at every start.
+                    if (PluginManager::requires_enable_confirmation(type) && !stored_enabled.value_or(false)) {
+                        if (enabled)
+                            plugin.awaiting_confirmation.push_back({type, found.name, descriptor.plugin_key});
+                        enabled = false;
                     }
 
                     if (!seen_capabilities[type].insert(found.name).second) {

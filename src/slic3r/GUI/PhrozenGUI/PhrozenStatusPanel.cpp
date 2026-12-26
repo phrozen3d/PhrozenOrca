@@ -9,6 +9,10 @@
 #include "../Utils/Phrozen/PhrozenNetworkAgent.hpp"
 
 #include "../BitmapCache.hpp"
+#include "../DeviceCore/DevManager.h"
+#include "../DeviceCore/DevPrintTaskInfo.h"
+#include "../DeviceCore/DevStorage.h"
+#include "slic3r/Utils/NetworkAgent.hpp"
 #include "../GUI_App.hpp"
 #include "../MainFrame.hpp"
 
@@ -566,7 +570,7 @@ void PhrozenPrintingTaskPanel::create_panel(wxWindow* parent)
     m_request_failed_info->SetForegroundColour(*wxRED);
     m_request_failed_info->SetFont(::Label::Body_10);
     static_request_failed_panel_sizer->Add(m_request_failed_info, 0, wxEXPAND | wxALL, FromDIP(10));
-    StateColor btn_bg_green(std::pair<wxColour, int>(AMS_CONTROL_DISABLE_COLOUR, StateColor::Disabled), std::pair<wxColour, int>(wxColour(0, 137, 123), StateColor::Pressed),
+    StateColor btn_bg_green(std::pair<wxColour, int>(AMS_CONTROL_DISABLE_COLOUR, StateColor::Disabled), std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Pressed),
                             std::pair<wxColour, int>(wxColour(240, 94, 32), StateColor::Hovered), std::pair<wxColour, int>(AMS_CONTROL_BRAND_COLOUR, StateColor::Normal));
     StateColor btn_bd_green(std::pair<wxColour, int>(AMS_CONTROL_WHITE_COLOUR, StateColor::Disabled), std::pair<wxColour, int>(AMS_CONTROL_BRAND_COLOUR, StateColor::Enabled));
     m_button_market_retry = new Button(m_request_failed_panel, _L("Retry"));
@@ -1458,6 +1462,7 @@ wxBoxSizer* PhrozenStatusBasePanel::create_temp_control(wxWindow* parent)
     m_tempCtrl_nozzle    = new TempInput(parent, 
                                           nozzle_id, 
                                           PHROZEN_TEMP_BLANK_STR, 
+                                          TempInputType::TEMP_OF_NORMAL_TYPE, 
                                           PHROZEN_TEMP_BLANK_STR, 
                                           wxString("Phrozen_monitor_nozzle_temp"), 
                                           wxString("Phrozen_monitor_nozzle_temp_active"),
@@ -1487,6 +1492,7 @@ wxBoxSizer* PhrozenStatusBasePanel::create_temp_control(wxWindow* parent)
     m_tempCtrl_bed    = new TempInput(parent, 
                                        bed_id, 
                                        PHROZEN_TEMP_BLANK_STR, 
+                                       TempInputType::TEMP_OF_NORMAL_TYPE, 
                                        PHROZEN_TEMP_BLANK_STR, 
                                        wxString("Phrozen_monitor_bed_temp"), 
                                        wxString("Phrozen_monitor_bed_temp_active"), 
@@ -1508,6 +1514,7 @@ wxBoxSizer* PhrozenStatusBasePanel::create_temp_control(wxWindow* parent)
     m_tempCtrl_chamber    = new TempInput(parent, 
                                            frame_id, 
                                            PHROZEN_TEMP_BLANK_STR, 
+                                           TempInputType::TEMP_OF_NORMAL_TYPE, 
                                            PHROZEN_TEMP_BLANK_STR, 
                                            wxString("Phrozen_monitor_frame_temp"), 
                                            wxString("Phrozen_monitor_frame_temp_active"), 
@@ -2487,13 +2494,13 @@ void PhrozenStatusPanel::update_camera_state(MachineObject* obj)
 
     // m_bitmap_sdcard_abnormal_img->SetToolTip(_L("SD Card Abnormal"));
     // sdcard
-    if (m_last_sdcard != (int) obj->get_sdcard_state()) {
-        if (obj->get_sdcard_state() == MachineObject::SdcardState::NO_SDCARD) {
-        } else if (obj->get_sdcard_state() == MachineObject::SdcardState::HAS_SDCARD_NORMAL) {
-        } else if (obj->get_sdcard_state() == MachineObject::SdcardState::HAS_SDCARD_ABNORMAL) {
+    if (m_last_sdcard != (int) obj->GetStorage()->get_sdcard_state()) {
+        if (obj->GetStorage()->get_sdcard_state() == DevStorage::SdcardState::NO_SDCARD) {
+        } else if (obj->GetStorage()->get_sdcard_state() == DevStorage::SdcardState::HAS_SDCARD_NORMAL) {
+        } else if (obj->GetStorage()->get_sdcard_state() == DevStorage::SdcardState::HAS_SDCARD_ABNORMAL) {
         } else {
         }
-        m_last_sdcard = (int) obj->get_sdcard_state();
+        m_last_sdcard = (int) obj->GetStorage()->get_sdcard_state();
     }
 
     // recording
@@ -2538,7 +2545,6 @@ void PhrozenStatusPanel::update_camera_state(MachineObject* obj)
 
 PhrozenStatusPanel::PhrozenStatusPanel(wxWindow* parent, wxWindowID id, const wxPoint& pos, const wxSize& size, long style, const wxString& name)
     : PhrozenStatusBasePanel(parent, id, pos, size, style)
-    , m_fan_control_popup(new FanControlPopup(this))
 {
     obj = nullptr;
     m_score_data         = new ScoreData;
@@ -2646,16 +2652,8 @@ PhrozenStatusPanel::PhrozenStatusPanel(wxWindow* parent, wxWindowID id, const wx
 
 
     Bind(EVT_AMS_GUIDE_WIKI, &PhrozenStatusPanel::on_ams_guide, this);
-    Bind(EVT_FAN_CHANGED, &PhrozenStatusPanel::on_fan_changed, this);
     Bind(EVT_SECONDARY_CHECK_DONE, &PhrozenStatusPanel::on_print_error_done, this);
     Bind(EVT_SECONDARY_CHECK_RESUME, &PhrozenStatusPanel::on_subtask_pause_resume, this);
-    Bind(EVT_PRINT_ERROR_STOP, &PhrozenStatusPanel::on_subtask_abort, this);
-    Bind(EVT_JUMP_TO_LIVEVIEW, [this](wxCommandEvent& e) {
-        assert( 0 );
-        //m_media_play_ctrl->jump_to_play();
-        //if (m_print_error_dlg)
-        //    m_print_error_dlg->on_hide();
-    });
 
     m_calibration_btn->Connect(wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler(PhrozenStatusPanel::on_start_calibration), NULL, this);
 
@@ -2694,9 +2692,6 @@ PhrozenStatusPanel::~PhrozenStatusPanel()
     m_calibration_btn->Disconnect(wxEVT_COMMAND_BUTTON_CLICKED, wxCommandEventHandler(PhrozenStatusPanel::on_start_calibration), NULL, this);
 
     // remove warning dialogs
-    if (m_print_error_dlg != nullptr)
-        delete m_print_error_dlg;
-
     if (abort_dlg != nullptr)
         delete abort_dlg;
 
@@ -2801,12 +2796,12 @@ void PhrozenStatusPanel::on_subtask_pause_resume(wxCommandEvent &event)
         // 執行續印操作
         // ============================================
         BOOST_LOG_TRIVIAL(info) << "PhrozenStatusPanel::on_subtask_pause_resume: "
-                                << "Resuming print task, dev_id=" << obj->dev_id;
+                                << "Resuming print task, dev_id=" << obj->get_dev_id();
         
         bool result = obj->SetPhrozenCommand_resume();
         if (!result) {
             BOOST_LOG_TRIVIAL(error) << "PhrozenStatusPanel::on_subtask_pause_resume: "
-                                     << "Failed to execute resume command, dev_id=" << obj->dev_id;
+                                     << "Failed to execute resume command, dev_id=" << obj->get_dev_id();
         }
     }
     else {
@@ -2814,12 +2809,12 @@ void PhrozenStatusPanel::on_subtask_pause_resume(wxCommandEvent &event)
         // 執行暫停操作
         // ============================================
         BOOST_LOG_TRIVIAL(info) << "PhrozenStatusPanel::on_subtask_pause_resume: "
-                                << "Pausing print task, dev_id=" << obj->dev_id;
+                                << "Pausing print task, dev_id=" << obj->get_dev_id();
         
         bool result = obj->SetPhrozenCommand_pause();
         if (!result) {
             BOOST_LOG_TRIVIAL(error) << "PhrozenStatusPanel::on_subtask_pause_resume: "
-                                     << "Failed to execute pause command, dev_id=" << obj->dev_id;
+                                     << "Failed to execute pause command, dev_id=" << obj->get_dev_id();
         }
     }
     
@@ -2907,7 +2902,7 @@ void PhrozenStatusPanel::on_subtask_abort(wxCommandEvent &event)
             }
             
             BOOST_LOG_TRIVIAL(info) << "PhrozenStatusPanel::on_subtask_abort: "
-                                    << "User confirmed abort, executing stop command, dev_id=" << obj->dev_id;
+                                    << "User confirmed abort, executing stop command, dev_id=" << obj->get_dev_id();
             
             // ============================================
             // 執行取消列印命令並檢查結果
@@ -2919,7 +2914,7 @@ void PhrozenStatusPanel::on_subtask_abort(wxCommandEvent &event)
             bool result = obj->SetPhrozenCommand_abort();
             if (!result) {
                 BOOST_LOG_TRIVIAL(error) << "PhrozenStatusPanel::on_subtask_abort: "
-                                         << "Failed to execute abort command, dev_id=" << obj->dev_id;
+                                         << "Failed to execute abort command, dev_id=" << obj->get_dev_id();
             }
         });
     }
@@ -3107,20 +3102,20 @@ void PhrozenStatusPanel::update(MachineObject *obj)
         }
 
         if (!obj->dev_connection_type.empty()) {
-            auto iter_connect_type = m_print_connect_types.find(obj->dev_id);
+            auto iter_connect_type = m_print_connect_types.find(obj->get_dev_id());
             if (iter_connect_type != m_print_connect_types.end()) {
                 if (iter_connect_type->second != obj->dev_connection_type) {
 
                     if (iter_connect_type->second == "lan" && obj->dev_connection_type == "cloud") {
-                        m_print_connect_types[obj->dev_id] = obj->dev_connection_type;
+                        m_print_connect_types[obj->get_dev_id()] = obj->dev_connection_type;
                     }
 
                     if (iter_connect_type->second == "cloud" && obj->dev_connection_type == "lan") {
-                        m_print_connect_types[obj->dev_id] = obj->dev_connection_type;
+                        m_print_connect_types[obj->get_dev_id()] = obj->dev_connection_type;
                     }
                 }
             }
-             m_print_connect_types[obj->dev_id] = obj->dev_connection_type;
+             m_print_connect_types[obj->get_dev_id()] = obj->dev_connection_type;
         }
 
         update_error_message();
@@ -3175,7 +3170,7 @@ void PhrozenStatusPanel::start_webcam_update_timer()
 
     m_spWebCam_refresh_timer->SetOwner(this);
     m_spWebCam_refresh_timer->Start(REFRESH_WEBCAM_UI_INTERVAL);
-    wxPostEvent(this, wxTimerEvent());
+    wxPostEvent(this, wxTimerEvent(*m_spWebCam_refresh_timer));
 }
 
 void PhrozenStatusPanel::stop_webcam_update_timer()
@@ -3294,101 +3289,6 @@ void PhrozenStatusPanel::show_recenter_dialog() {
     RecenterDialog dlg(this);
     if (dlg.ShowModal() == wxID_OK)
         obj->command_go_home();
-}
-
-void PhrozenStatusPanel::show_error_message(MachineObject *obj, bool is_exist, wxString msg, std::string print_error_str, wxString image_url, std::vector<int> used_button)
-{
-    if (is_exist && msg.IsEmpty()) {
-        error_info_reset();
-    } else {
-        m_project_task_panel->show_error_msg(msg);
-
-        if (!used_button.empty()) {
-            BOOST_LOG_TRIVIAL(info) << "show print error! error_msg = " << msg;
-            if (m_print_error_dlg == nullptr) {
-                m_print_error_dlg = new PrintErrorDialog(this->GetParent(), wxID_ANY, _L("Error"));
-            }
-
-            m_print_error_dlg->update_title_style(_L("Error"), used_button, this);
-            m_print_error_dlg->update_text_image(msg, print_error_str, image_url);
-            m_print_error_dlg->Bind(EVT_SECONDARY_CHECK_CONFIRM, [this, obj](wxCommandEvent& e) {
-                if (obj) {
-                    obj->command_clean_print_error(obj->subtask_id_, obj->print_error);
-                }
-                });
-
-            m_print_error_dlg->on_show();
-        }
-        else {
-            //old error code dialog
-            auto it_retry  = std::find(phrozen_message_containing_retry.begin(), phrozen_message_containing_retry.end(), print_error_str);
-            auto it_done   = std::find(phrozen_message_containing_done.begin(), phrozen_message_containing_done.end(), print_error_str);
-            auto it_resume = std::find(phrozen_message_containing_resume.begin(), phrozen_message_containing_resume.end(), print_error_str);
-
-            BOOST_LOG_TRIVIAL(info) << "show print error! error_msg = " << msg;
-
-            wxDateTime now = wxDateTime::Now();
-            wxString show_time = now.Format("%H%M%d");
-            wxString error_code_msg = wxString::Format("%S\n[%S %S]", msg, print_error_str, show_time);
-
-            if (m_print_error_dlg_no_action == nullptr) {
-                m_print_error_dlg_no_action = new SecondaryCheckDialog(this->GetParent(), wxID_ANY, _L("Warning"), SecondaryCheckDialog::ButtonStyle::ONLY_CONFIRM);
-            }
-
-            if (it_done != phrozen_message_containing_done.end() && it_retry != phrozen_message_containing_retry.end()) {
-                m_print_error_dlg_no_action->update_title_style(_L("Warning"), SecondaryCheckDialog::ButtonStyle::DONE_AND_RETRY, this);
-            }
-            else if (it_done != phrozen_message_containing_done.end()) {
-                m_print_error_dlg_no_action->update_title_style(_L("Warning"), SecondaryCheckDialog::ButtonStyle::CONFIRM_AND_DONE, this);
-            }
-            else if (it_retry != phrozen_message_containing_retry.end()) {
-                m_print_error_dlg_no_action->update_title_style(_L("Warning"), SecondaryCheckDialog::ButtonStyle::CONFIRM_AND_RETRY, this);
-            }
-            else if (it_resume != phrozen_message_containing_resume.end()) {
-                m_print_error_dlg_no_action->update_title_style(_L("Warning"), SecondaryCheckDialog::ButtonStyle::CONFIRM_AND_RESUME, this);
-            }
-            else {
-                m_print_error_dlg_no_action->update_title_style(_L("Warning"), SecondaryCheckDialog::ButtonStyle::ONLY_CONFIRM, this);
-            }
-            m_print_error_dlg_no_action->update_text(error_code_msg);
-            m_print_error_dlg_no_action->Bind(EVT_SECONDARY_CHECK_CONFIRM, [this, obj](wxCommandEvent& e) {
-                if (obj) {
-                    obj->command_clean_print_error(obj->subtask_id_, obj->print_error);
-                }
-                });
-
-            m_print_error_dlg_no_action->on_show();
-        }
-        wxGetApp().mainframe->RequestUserAttention(wxUSER_ATTENTION_ERROR);
-    }
-}
-
-void PhrozenStatusPanel::update_error_message()
-{
-    if (obj->print_error <= 0) {
-        before_error_code = obj->print_error;
-        show_error_message(obj, true, wxEmptyString);
-        return;
-    } else if (before_error_code != obj->print_error && obj->print_error != skip_print_error) {
-        before_error_code = obj->print_error;
-
-        if (wxGetApp().get_hms_query()) {
-            char buf[32];
-            ::sprintf(buf, "%08X", obj->print_error);
-            std::string print_error_str = std::string(buf);
-            if (print_error_str.size() > 4) { print_error_str.insert(4, " "); }
-
-            wxString error_msg;
-            bool is_errocode_exist = wxGetApp().get_hms_query()->query_print_error_msg(obj->print_error, error_msg);
-            std::vector<int> used_button;
-            wxString error_image_url = wxGetApp().get_hms_query()->query_print_error_url_action(obj->print_error, obj->dev_id, used_button);
-            // special case
-            if (print_error_str == "0300 8003" || print_error_str == "0300 8002" || print_error_str == "0300 800A") {
-                used_button.emplace_back(PrintErrorDialog::PrintErrorButton::JUMP_TO_LIVEVIEW);
-            }
-            show_error_message(obj, is_errocode_exist, error_msg, print_error_str, error_image_url, used_button);
-        }
-    }
 }
 
 void PhrozenStatusPanel::update_temp_ctrl(MachineObject *obj)
@@ -5070,73 +4970,6 @@ void PhrozenStatusPanel::on_axis_ctrl_z_down_10(wxCommandEvent &event)
     }
 }
 
-void PhrozenStatusPanel::axis_ctrl_e_hint(bool up_down)
-{
-    if (ctrl_e_hint_dlg == nullptr) {
-        ctrl_e_hint_dlg = new SecondaryCheckDialog(this->GetParent(), wxID_ANY, _L("Warning"), SecondaryCheckDialog::ButtonStyle::CONFIRM_AND_CANCEL, wxDefaultPosition, wxDefaultSize, wxCLOSE_BOX | wxCAPTION, true);
-        ctrl_e_hint_dlg->update_text(_L("Please heat the nozzle to above 170°C before loading or unloading filament."));
-        ctrl_e_hint_dlg->show_again_config_text = std::string("not_show_ectrl_hint");
-    }
-    if (up_down) {
-        ctrl_e_hint_dlg->update_btn_label(_L("Confirm"), _L("Still unload"));
-        ctrl_e_hint_dlg->Bind(EVT_SECONDARY_CHECK_CANCEL, [this](wxCommandEvent& e) {
-            obj->command_axis_control("E", 1.0, -10.0f, 900);
-            });
-    }
-    else {
-        ctrl_e_hint_dlg->update_btn_label(_L("Confirm"), _L("Still load"));
-        ctrl_e_hint_dlg->Bind(EVT_SECONDARY_CHECK_CANCEL, [this](wxCommandEvent& e) {
-            obj->command_axis_control("E", 1.0, 10.0f, 900);
-            });
-    }
-    ctrl_e_hint_dlg->on_show();
-}
-
-void PhrozenStatusPanel::on_axis_ctrl_e_up_10(wxCommandEvent &event)
-{
-    if (obj) {
-        if (obj->m_extder_data.extders[0].temp >= TEMP_THRESHOLD_ALLOW_E_CTRL || (wxGetApp().app_config->get("not_show_ectrl_hint") == "1"))
-            obj->command_axis_control("E", 1.0, -10.0f, 900);
-        else
-            axis_ctrl_e_hint(true);
-    }
-}
-
-void PhrozenStatusPanel::on_axis_ctrl_e_down_10(wxCommandEvent &event)
-{
-    if (obj) {
-        if (obj->m_extder_data.extders[0].temp >= TEMP_THRESHOLD_ALLOW_E_CTRL || (wxGetApp().app_config->get("not_show_ectrl_hint") == "1"))
-            obj->command_axis_control("E", 1.0, 10.0f, 900);
-        else
-            axis_ctrl_e_hint(false);
-    }
-}
-
-void PhrozenStatusPanel::on_start_unload(wxCommandEvent &event)
-{
-    if (obj) obj->command_ams_change_filament(false, "255", "255");
-}
-
-void PhrozenStatusPanel::on_set_chamber_temp()
-{
-    wxString str = m_tempCtrl_chamber->GetTextCtrl()->GetValue();
-    try {
-        long chamber_temp;
-        if (str.ToLong(&chamber_temp) && obj) {
-            set_hold_count(m_temp_chamber_timeout);
-            if (chamber_temp > m_tempCtrl_chamber->get_max_temp()) {
-                chamber_temp = m_tempCtrl_chamber->get_max_temp();
-                m_tempCtrl_chamber->SetTagTemp(wxString::Format("%d", chamber_temp));
-                m_tempCtrl_chamber->Warning(false);
-            }
-            obj->command_set_chamber(chamber_temp);
-        }
-    }
-    catch (...) {
-        ;
-    }
-}
-
 void PhrozenStatusPanel::on_ams_guide(wxCommandEvent& event)
 {
     //todo: direct to phrozen webside
@@ -5149,33 +4982,6 @@ void PhrozenStatusPanel::on_print_error_done(wxCommandEvent& event)
     BOOST_LOG_TRIVIAL(info) << "on_print_error_done";
     if (obj) {
         obj->command_ams_control("done");
-        if (m_print_error_dlg) {
-            m_print_error_dlg->on_hide();
-        }if (m_print_error_dlg_no_action) {
-            m_print_error_dlg_no_action->on_hide();
-        }
-    }
-}
-
-void PhrozenStatusPanel::on_fan_changed(wxCommandEvent& event)
-{
-    auto type = event.GetInt();
-    auto speed = atoi(event.GetString().c_str());
-
-    if (type == MachineObject::FanType::COOLING_FAN) {
-        set_hold_count(this->m_switch_nozzle_fan_timeout);
-        m_switch_nozzle_fan->SetValue(speed > 0 ? true : false);
-        m_switch_nozzle_fan->setFanValue(speed * 10);
-    }
-    else if (type == MachineObject::FanType::BIG_COOLING_FAN) {
-        set_hold_count(this->m_switch_printing_fan_timeout);
-        m_switch_printing_fan->SetValue(speed > 0 ? true : false);
-        m_switch_printing_fan->setFanValue(speed * 10);
-    }
-    else if (type == MachineObject::FanType::CHAMBER_FAN) {
-        set_hold_count(this->m_switch_cham_fan_timeout);
-        m_switch_cham_fan->SetValue(speed > 0 ? true : false);
-        m_switch_cham_fan->setFanValue(speed * 10);
     }
 }
 
@@ -5189,147 +4995,6 @@ void PhrozenStatusPanel::on_cham_temp_set_focus(wxFocusEvent& event)
 {
     event.Skip();
     cham_temp_input = true;
-}
-
-void PhrozenStatusPanel::on_switch_speed(wxCommandEvent &event)
-{
-    auto now = boost::posix_time::microsec_clock::universal_time();
-    if ((now - speed_dismiss_time).total_milliseconds() < 200) {
-        speed_dismiss_time = now - boost::posix_time::seconds(1);
-        return;
-    }
-#if __WXOSX__
-    // MacOS has focus problem
-    PopupWindow *popUp = new PopupWindow(nullptr);
-#else
-    PopupWindow *popUp = new PopupWindow(m_switch_speed);
-#endif
-    popUp->SetBackgroundColour(StateColor::darkModeColorFor(0xeeeeee));
-    StepCtrl *step = new StepCtrl(popUp, wxID_ANY);
-    wxSizer *sizer = new wxBoxSizer(wxHORIZONTAL);
-    sizer->Add(step, 1, wxEXPAND, 0);
-    popUp->SetSizer(sizer);
-    auto em = em_unit(this);
-    popUp->SetSize(em * 36, em * 8);
-    step->SetHint(_L("This only takes effect during printing"));
-    step->AppendItem(_L("Silent"), "");
-    step->AppendItem(_L("Standard"), "");
-    step->AppendItem(_L("Sport"), "");
-    step->AppendItem(_L("Ludicrous"), "");
-
-    // default speed lvl
-    int selected_item = 1;
-    if (obj) {
-        int speed_lvl_idx = obj->printing_speed_lvl - 1;
-        if (speed_lvl_idx >= 0 && speed_lvl_idx < 4) {
-            selected_item = speed_lvl_idx;
-        }
-    }
-    step->SelectItem(selected_item);
-
-    if (!obj->is_in_printing()) {
-        step->Bind(wxEVT_LEFT_DOWN, [](auto& e) {
-            return; });
-    }
-
-    step->Bind(EVT_STEP_CHANGED, [this](auto &e) {
-        this->speed_lvl        = e.GetInt() + 1;
-        if (obj) {
-            set_hold_count(this->speed_lvl_timeout);
-            obj->command_set_printing_speed((PrintingSpeedLevel)this->speed_lvl);
-        }
-    });
-    popUp->Bind(wxEVT_SHOW, [this, popUp](auto &e) {
-        if (!e.IsShown()) {
-            popUp->Destroy();
-            m_showing_speed_popup = false;
-            speed_dismiss_time = boost::posix_time::microsec_clock::universal_time();
-        }
-        });
-    
-    wxPoint pos = m_switch_speed->ClientToScreen(wxPoint(0, -6));
-    popUp->Position(pos, {0, m_switch_speed->GetSize().y + 12});
-    popUp->Popup();
-    m_showing_speed_popup = true;
-}
-
-void PhrozenStatusPanel::on_printing_fan_switch(wxCommandEvent &event)
-{
-   /* if (!obj) return;
-
-    bool value = m_switch_printing_fan->GetValue();
-
-    if (value) {
-        obj->command_control_fan(MachineObject::FanType::BIG_COOLING_FAN, true);
-        m_switch_printing_fan->SetValue(true);
-        set_hold_count(this->m_switch_printing_fan_timeout);
-    } else {
-        obj->command_control_fan(MachineObject::FanType::BIG_COOLING_FAN, false);
-        m_switch_printing_fan->SetValue(false);
-        set_hold_count(this->m_switch_printing_fan_timeout);
-    }*/
-}
-
-void PhrozenStatusPanel::on_nozzle_fan_switch(wxCommandEvent &event)
-{
-    m_fan_control_popup->Destroy();
-    m_fan_control_popup = nullptr;
-    m_fan_control_popup = new FanControlPopup(this);
-
-    if (obj) {
-        m_fan_control_popup->show_cham_fan(obj->is_support_chamber_fan);
-        m_fan_control_popup->show_aux_fan(obj->is_support_aux_fan);
-    }
-
-    auto pos = m_switch_nozzle_fan->GetScreenPosition();
-    pos.y = pos.y + m_switch_nozzle_fan->GetSize().y;
-
-    int display_idx = wxDisplay::GetFromWindow(this);
-    auto display = wxDisplay(display_idx).GetClientArea();
-
-
-    wxSize screenSize = wxSize(display.GetWidth(), display.GetHeight());
-    auto fan_popup_size = m_fan_control_popup->GetSize();
-
-    if (screenSize.y - fan_popup_size.y < FromDIP(300)) {
-        pos.x += FromDIP(50);
-        pos.y = (screenSize.y - fan_popup_size.y) / 2;
-    }
-    m_fan_control_popup->SetPosition(pos);
-    m_fan_control_popup->Popup();
-
-
-
-    /*if (!obj) return;
-
-    bool value = m_switch_nozzle_fan->GetValue();
-
-    if (value) {
-        obj->command_control_fan(MachineObject::FanType::COOLING_FAN, true);
-        m_switch_nozzle_fan->SetValue(true);
-        set_hold_count(this->m_switch_nozzle_fan_timeout);
-    } else {
-        obj->command_control_fan(MachineObject::FanType::COOLING_FAN, false);
-        m_switch_nozzle_fan->SetValue(false);
-        set_hold_count(this->m_switch_nozzle_fan_timeout);
-    }*/
-}
-void PhrozenStatusPanel::on_lamp_switch(wxCommandEvent &event)
-{
-    if (!obj) return;
-
-    bool value = m_switch_lamp->GetValue();
-
-    if (value) {
-        m_switch_lamp->SetValue(true);
-        // do not update when timeout > 0
-        set_hold_count(this->m_switch_lamp_timeout);
-        obj->command_set_chamber_light(MachineObject::LIGHT_EFFECT::LIGHT_EFFECT_ON);
-    } else {
-        m_switch_lamp->SetValue(false);
-        set_hold_count(this->m_switch_lamp_timeout);
-        obj->command_set_chamber_light(MachineObject::LIGHT_EFFECT::LIGHT_EFFECT_OFF);
-    }
 }
 
 void PhrozenStatusPanel::on_switch_vcamera(wxMouseEvent &event)
@@ -5533,7 +5198,6 @@ void PhrozenStatusPanel::on_sys_color_changed()
     m_bitmap_speed_active.msw_rescale();
     m_switch_speed->SetImages(m_bitmap_speed, m_bitmap_speed);
     m_pFilamentControlPanel->msw_rescale();
-    if (m_print_error_dlg) { m_print_error_dlg->msw_rescale(); }
     rescale_camera_icons();
 }
 

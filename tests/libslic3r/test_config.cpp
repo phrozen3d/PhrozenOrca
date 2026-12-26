@@ -1557,6 +1557,20 @@ TEST_CASE("normalize_fdm leaves feature filaments on Default", "[Config]") {
     CHECK_FALSE(config.has("bottom_surface_filament_id"));
 }
 
+// PhrozenOrca 1.2.x stored this option as one value. It is a list with one entry per extruder now.
+TEST_CASE("overhang_0_4_speed of a PhrozenOrca 1.2 profile loads as a one-entry list", "[Config][Phrozen]") {
+    const auto [text, value, percent] = GENERATE(table<std::string, double, bool>({{"60", 60., false}, {"50%", 50., true}}));
+
+    DynamicPrintConfig config;
+    config.set_deserialize_strict("overhang_0_4_speed", text);
+
+    const auto* option = dynamic_cast<const ConfigOptionFloatsOrPercentsNullable*>(config.option("overhang_0_4_speed"));
+    REQUIRE(option != nullptr);
+    REQUIRE(option->values.size() == 1);
+    CHECK(option->values.front().value == value);
+    CHECK(option->values.front().percent == percent);
+}
+
 TEST_CASE("silent_mode is no longer saved and is dropped on load", "[Config]") {
     DynamicPrintConfig full;
     full.apply(FullPrintConfig::defaults());

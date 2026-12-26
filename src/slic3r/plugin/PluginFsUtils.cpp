@@ -957,7 +957,7 @@ InstallStateReadStatus read_install_state_status(const boost::filesystem::path& 
 
             // Full access is a boolean grant. Only an explicit JSON boolean enables it: a missing
             // key, a "true" string, a number or any other type leaves it off.
-            if (permissions.contains("full_access") && permissions["full_access"].is_boolean())
+            if (PLUGIN_FULL_ACCESS_ALLOWED && permissions.contains("full_access") && permissions["full_access"].is_boolean())
                 parsed.permissions.full_access = permissions["full_access"].get<bool>();
         }
 
@@ -1113,7 +1113,7 @@ bool write_install_state(const boost::filesystem::path& plugin_dir, const Plugin
         {"process", state.permissions.process},
         {"threading", state.permissions.threading},
         {"events", state.permissions.events},
-        {"full_access", state.permissions.full_access},
+        {"full_access", PLUGIN_FULL_ACCESS_ALLOWED && state.permissions.full_access},
     };
 
     nlohmann::json capabilities = nlohmann::json::array();

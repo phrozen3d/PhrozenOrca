@@ -1646,25 +1646,25 @@ wxString permission_denied_message(AuditEventCategory category, const wxString& 
     if (target_list.IsEmpty())
         return wxString::Format(
             _L("Plugin \"%s\" tried to perform a file operation that requires permission.\n\n"
-               "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."),
+               "The operation was denied. Use an allowed location."),
             plugin_name);
 
     switch (category) {
     case AuditEventCategory::FsCreate:
         return wxString::Format(_L_PLURAL("Plugin \"%s\" tried to create the following file:\n%s\n\n"
-                                          "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it.",
+                                          "The operation was denied. Use an allowed location.",
                                           "Plugin \"%s\" tried to create the following files:\n%s\n\n"
-                                          "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it.", target_count),
+                                          "The operation was denied. Use an allowed location.", target_count),
                                 plugin_name, target_list);
     case AuditEventCategory::FsDelete:
         return wxString::Format(_L_PLURAL("Plugin \"%s\" tried to delete the following file:\n%s\n\n"
-                                          "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it.",
+                                          "The operation was denied. Use an allowed location.",
                                           "Plugin \"%s\" tried to delete the following files:\n%s\n\n"
-                                          "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it.", target_count),
+                                          "The operation was denied. Use an allowed location.", target_count),
                                 plugin_name, target_list);
     default:
         return wxString::Format(_L("Plugin \"%s\" tried to perform a file operation that requires permission.\n\n"
-                                   "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."),
+                                   "The operation was denied. Use an allowed location."),
                                 plugin_name);
     }
 }

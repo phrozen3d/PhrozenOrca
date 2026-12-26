@@ -684,7 +684,7 @@ PublishSettingsDialog::PublishSettingsDialog(wxWindow* parent,
     m_fb_sizer      = new wxBoxSizer(wxHORIZONTAL);
     auto create_btn = [this, f_bar](wxString title, bool select) {
         auto btn = new wxStaticText(f_bar, wxID_ANY, title);
-        btn->SetForegroundColour("#009687");
+        btn->SetForegroundColour("#FF7C3F");
         btn->SetCursor(wxCURSOR_HAND);
         btn->SetFont(Label::Body_13);
         btn->Bind(wxEVT_LEFT_DOWN, [this, select](wxMouseEvent&) { select_all(select); });
@@ -698,7 +698,7 @@ PublishSettingsDialog::PublishSettingsDialog(wxWindow* parent,
     // Labels reuse the menu entries (no new strings); clicking the chip returns to text
     // filtering, keeping the search box contents.
     m_pseudo_chip = new wxStaticText(f_bar, wxID_ANY, "");
-    m_pseudo_chip->SetForegroundColour("#009687");
+    m_pseudo_chip->SetForegroundColour("#FF7C3F");
     m_pseudo_chip->SetCursor(wxCURSOR_HAND);
     m_pseudo_chip->SetFont(Label::Body_13);
     m_pseudo_chip->Bind(wxEVT_LEFT_DOWN, [this](wxMouseEvent&) { apply_filter(m_filter_ctrl->GetValue()); });
@@ -762,7 +762,7 @@ PublishSettingsDialog::PublishSettingsDialog(wxWindow* parent,
     wxBoxSizer* links_sizer = new wxBoxSizer(wxHORIZONTAL);
 
     auto wiki_btn = new Button(this, "", "toolbar_wiki", 0, 15);
-    auto wiki_url = "https://www.orcaslicer.com/wiki/publishing_3mf/publish_3mf";
+    auto wiki_url = wiki_link("https://www.orcaslicer.com/wiki/publishing_3mf/publish_3mf");
     wiki_btn->SetToolTip(_L("Wiki Guide") + "\n" + wiki_url);
     wiki_btn->SetStyle(ButtonStyle::Confirm, ButtonType::Circle);
     wiki_btn->SetCanFocus(false);

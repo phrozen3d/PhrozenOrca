@@ -49,6 +49,7 @@
 #include "Polyline.hpp"
 #include "ArcFitter.hpp"
 #include <cstdio>
+#include <boost/algorithm/string/predicate.hpp>
 #include <boost/filesystem/operations.hpp>
 #include <boost/thread/lock_types.hpp>
 #include <iterator>
@@ -1845,6 +1846,19 @@ int Print::get_compatible_filament_type(const std::set<int>& filament_types)
     return HighLowCompatible;
 }
 
+// Phrozen: the upstream rule blocks PLA with PETG, which the Arco prints with its own purge. On a Phrozen
+// printer such a pair only warns, as before OrcaSlicer 2.4. A high temperature type
+// (ABS, PC, PA) with any other type stays blocked.
+static bool phrozen_allows_mixed_temperatures(const PrintConfig &config, const std::vector<std::string> &filament_types)
+{
+    if (!boost::starts_with(config.printer_model.value, "Phrozen"))
+        return false;
+    const auto high_temp = std::count_if(filament_types.begin(), filament_types.end(), [](const std::string &type) {
+        return Print::get_filament_temp_type(type) == FilamentTempType::HighTemp;
+    });
+    return high_temp == 0 || size_t(high_temp) == filament_types.size();
+}
+
 //BBS: this function is used to check whether multi filament can be printed
 StringObjectException Print::check_multi_filament_valid(const Print& print)
 {
@@ -1854,6 +1868,7 @@ StringObjectException Print::check_multi_filament_valid(const Print& print)
     const std::string incompatible_temp_msg_preferences_enable = L("If you still want to print, you can enable the option in Preferences / Control / Slicing / Remove mixed temperature restriction.");
     if(print_config.print_sequence == PrintSequence::ByObject) {// use ByObject valid under ByObject print sequence
         bool has_incompatible_object = false;
+        bool has_blocked_object = false;
         bool enable_mix_printing = !print.need_check_multi_filaments_compatibility();
         StringObjectException ret;
 
@@ -1903,11 +1918,14 @@ StringObjectException Print::check_multi_filament_valid(const Print& print)
             }
             if (compatibility != FilamentCompatibilityType::Compatible) {
                 has_incompatible_object = true;
-                break;
+                if (!phrozen_allows_mixed_temperatures(print_config, filament_types)) {
+                    has_blocked_object = true;
+                    break;
+                }
             }
         }
         if (has_incompatible_object){
-            if (enable_mix_printing) {
+            if (enable_mix_printing || !has_blocked_object) {
                 ret.string     = incompatible_temp_msg;
                 ret.is_warning = true;
             } else
@@ -1936,7 +1954,8 @@ StringObjectException Print::check_multi_filament_valid(const Print& print)
         nozzle_temperatures,
         nozzle_temperature_range_lows,
         nozzle_temperature_range_highs);
-    bool enable_mix_printing = !print.need_check_multi_filaments_compatibility();
+    bool enable_mix_printing = !print.need_check_multi_filaments_compatibility() ||
+                               phrozen_allows_mixed_temperatures(print_config, filament_types);
 
     StringObjectException ret;
 
