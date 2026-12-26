@@ -1161,7 +1161,7 @@ void NotificationManager::HintNotification::open_documentation()
 {
 	if (!m_documentation_link.empty())
 	{
-		launch_browser_if_allowed(m_documentation_link);
+		launch_browser_if_allowed(into_u8(wiki_link(from_u8(m_documentation_link))));
 	}
 }
 void NotificationManager::HintNotification::retrieve_data(bool new_hint/* = true*/)
