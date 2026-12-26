@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2236,27 +2236,6 @@ msgstr "Az OrcaSlicer kezeletlen kivételt kapott: %1%"
 msgid "Untitled"
 msgstr "Névtelen"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"A 2.4.0-s verziótól kezdve az OrcaSlicer a felhasználói profilokat a Bambu Cloud helyett az Orca Cloudon keresztül szinkronizálja.\n"
-"\n"
-"A meglévő profiljaid átviteléhez jelentkezz be az Orca Cloudba, és a rendszer automatikusan átviszi őket. Ha többet szeretnél megtudni arról, hogyan tárolja és szinkronizálja az OrcaSlicer a profiljaidat, vagy hogyan viheted át kézzel a beállításaidat, nézd meg a wikinket.\n"
-"\n"
-"Ha nem használtad a Bambu Cloudot a profilok szinkronizálásához, ez a változás nem érint, és nyugodtan figyelmen kívül hagyhatod ezt az üzenetet."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Profilszinkronizálási változás"
-
-# AI Translated
-msgid "Learn more"
-msgstr "További információ"
-
 msgid "Reloading network plug-in..."
 msgstr "Hálózati bővítmény újratöltése..."
 
@@ -2760,6 +2739,12 @@ msgstr "Válassz egy G-code fájlt:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Az URL letöltése nem indítható. A célmappa nincs beállítva. Válassz célmappát a Konfigurációs varázslóban."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Fájl importálása"
@@ -4571,8 +4556,8 @@ msgstr "Az Orca Slicer a következő licencet használja "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, 3-as verzió"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Az Orca Slicer a PrusaSlicerre és a BambuStudio-ra épül"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Könyvtárak"
@@ -4590,6 +4575,9 @@ msgstr "%s névjegye"
 msgid "Build %s"
 msgstr "Összeállítás: %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "A nyílt forráskódú szeletelés az együttműködés és a hozzárendelés hagyományán alapul. Az Alessandro Ranellucci és a RepRap közösség által létrehozott Slic3r lerakta az alapot. A Prusa Research által készített PrusaSlicer erre a munkára épült, a Bambu Studio a PrusaSlicerből született, a SuperSlicer pedig közösségvezérelt fejlesztésekkel bővítette ki. Mindegyik projekt az elődök munkáját vitte előre, elismerését fejezve ki az előbbieknek."
 
@@ -4598,10 +4586,6 @@ msgstr "Az OrcaSlicer ugyanebben a szellemben indult, a PrusaSlicer, a BambuStud
 
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Ma az OrcaSlicer a legszélesebb körben használt és legaktívabban fejlesztett nyílt forráskódú szeletelő a 3D nyomtatási közösségben. Sok újítását más szeletelők is átvették, így az egész iparág hajtóereje."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd. Minden jog fenntartva"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7418,8 +7402,8 @@ msgstr "Előkészítés"
 msgid "Preview"
 msgstr "Előnézet"
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Igen"
@@ -7484,9 +7468,6 @@ msgstr "Azoknak a filamentbeállításoknak a visszahozása, amelyeket egy profi
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "Hibaelhárító központ"
-
-msgid "Open Network Test"
-msgstr "Hálózati teszt megnyitása"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7789,18 +7770,6 @@ msgstr "Gyorsindító megnyitása"
 msgid "Preset Bundle"
 msgstr "Beállításcsomag"
 
-msgid "Sync Presets"
-msgstr "Beállítások szinkronizálása"
-
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Hívd le és alkalmazd az OrcaCloud legújabb beállításait"
-
-msgid "You must be logged in to sync presets from cloud."
-msgstr "A beállítások felhőből történő szinkronizálásához be kell jelentkezz."
-
-msgid "Syncing presets from cloud…"
-msgstr "Beállítások szinkronizálása a felhőből…"
-
 msgid "Help"
 msgstr "Segítség"
 
@@ -7822,21 +7791,6 @@ msgstr "Anyagáramlás kalibrálása"
 
 msgid "Retraction"
 msgstr "Visszahúzás"
-
-msgid "Cornering"
-msgstr "Kanyarodás"
-
-msgid "Cornering calibration"
-msgstr "Kanyarodás kalibrálás"
-
-msgid "Input Shaping Frequency"
-msgstr "Rezgéskompenzáció frekvencia"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Rezgéskompenzáció csillapítási/zéta tényező"
-
-msgid "Input Shaping"
-msgstr "Rezgéskompenzáció"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8339,6 +8293,9 @@ msgstr "Összekapcsolás PIN-kóddal"
 msgid "Bind with Access Code"
 msgstr "Összekapcsolás hozzáférési kóddal"
 
+msgid "Bind with IP"
+msgstr ""
+
 msgctxt "Quit_Switching"
 msgid "Quit"
 msgstr "Kilépés"
@@ -8840,18 +8797,6 @@ msgid "Retraction Calibration"
 msgstr "Visszahúzás kalibrálás"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Kanyarodás kalibrálás"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Rezgéskompenzáció frekvencia kalibrálás"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Rezgéskompenzáció csillapítás kalibrálás"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA kalibrálás"
 
@@ -8992,10 +8937,6 @@ msgid "Open Preset Bundle"
 msgstr "Beállításcsomag megnyitása"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Jelentkezz be a beállítások szinkronizálásához."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Az összes objektum exportálása STL-ként"
 
@@ -9030,10 +8971,6 @@ msgstr "Bővítmények megnyitása"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Bővítmények frissítése"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Bővítmény telepítése"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10271,6 +10208,9 @@ msgstr ""
 "Az alábbi problémák észlelhetők az IDEX/IQEX párhuzamos módban:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr "A hálózati bővítmény sikeresen átváltva."
 
@@ -10643,21 +10583,12 @@ msgstr "Eszköz oldal"
 msgid "Synchronize AMS Filament Information"
 msgstr "AMS filament információk szinkronizálása"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "A jelenlegi beállításhoz szükséges OrcaCloud bővítmények nincsenek telepítve:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Bővítmények telepítése"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "A jelenlegi beállításhoz szükséges helyi bővítmények hiányoznak:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Keresés az OrcaCloudon"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -10965,6 +10896,9 @@ msgstr "Letöltések mappa"
 
 msgid "Target folder for downloaded items"
 msgstr "A letöltött elemek célmappája"
+
+msgid "Project"
+msgstr "Projekt"
 
 msgid "Load All"
 msgstr "Összes betöltése"
@@ -11589,53 +11523,20 @@ msgstr "Áttetsző filamentek"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "A részben átlátszó színű filamentek szerszámútjait áttetszően rajzolja ki, ahogyan a 3D nézet az objektumaikat. Kapcsold ki, hogy minden filament átlátszatlanul jelenjen meg."
 
-msgid "Login region"
-msgstr "Régió"
-
-msgid "Stealth mode"
-msgstr "Lopakodó mód"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Ez kikapcsolja az összes felhőfunkciót, beleértve az Orca Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni.\n"
-"\n"
-"Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az Orca Cloudba."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Bejelentkezési oldalsáv elrejtése"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "Elrejti a bejelentkezési oldalsávot a kezdőlapon."
-
 msgid "Network test"
 msgstr "Hálózati teszt"
 
 msgid "Test"
 msgstr "Teszt"
 
-msgid "Cloud Providers"
-msgstr "Cloud szolgáltatók"
-
-msgid "Enable Bambu Cloud"
-msgstr "Bambu Cloud engedélyezése"
-
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "A Bambu Cloudba való bejelentkezés engedélyezése az Orca Cloud mellett. Ha engedélyezve van, egy Bambu bejelentkezési szakasz jelenik meg a kezdőlapon."
+msgid "Open Network Test"
+msgstr "Hálózati teszt megnyitása"
 
 msgid "Update & sync"
 msgstr "Frissítés és szinkronizálás"
 
 msgid "Check for stable updates only"
 msgstr "Csak stabil frissítések keresése"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Felhasználói beállítások automatikus szinkronizálása (Nyomtató/Filament/Folyamat)"
 
 msgid "Filament sync mode"
 msgstr "Filament szinkronizálási mód"
@@ -11648,15 +11549,6 @@ msgstr "Filament és szín"
 
 msgid "Color only"
 msgstr "Csak szín"
-
-msgid "Update built-in presets automatically."
-msgstr "Beépített beállítások automatikus frissítése."
-
-msgid "Use encrypted file for token storage"
-msgstr "Titkosított fájl használata token tároláshoz"
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Hitelesítési tokenek tárolása titkosított fájlban a rendszerkulcstartó helyett. (Újraindítást igényel)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -15061,6 +14953,9 @@ msgstr "IP és hozzáférési kód leellenőrizve! Bezárhatod az ablakot"
 msgid "connecting..."
 msgstr "kapcsolódás..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Kapcsolódás a nyomtatóhoz... A párbeszédablak később bezárul"
+
 msgid "Failed to connect to printer."
 msgstr "Nem sikerült csatlakozni a nyomtatóhoz."
 
@@ -15072,9 +14967,6 @@ msgstr "A nyomtató már hozzá lett rendelve."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "A nyomtató módja hibás, kérlek, állítsd LAN Only módra."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Kapcsolódás a nyomtatóhoz... A párbeszédablak később bezárul"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Sikertelen kapcsolódás, kérlek, ellenőrizd az IP-t és a hozzáférési kódot"
@@ -36453,9 +36345,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Események"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Adj meg egy abszolút elérési utat ezen a számítógépen. Add hozzá a végéhez a /* karaktereket, hogy a mappa és minden, ami alatta van, beletartozzon; más helyettesítő karakter nem fogadható el. Az olvasási/írási engedély lehetővé teszi fájlok létrehozását az open() hívással, de nem terjed ki az olyan létrehozási vagy törlési eseményekre, mint az os.mkdir és az os.remove. A \"Teljes hozzáférés\" nélkül minden ilyen eseményhez az engedélyezett mappákon kívül külön jóváhagyás szükséges, amelyet a program soha nem ment el. Ha egy bővítmény a háttérben fut, ezeket az eseményeket a program kérdés nélkül elutasítja."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36488,10 +36379,6 @@ msgstr "Adj meg egy kategóriát és egy eseményt kettősponttal elválasztva, 
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Teljes hozzáférés"
 
 # AI Translated
 msgid "File system"
@@ -36538,18 +36425,6 @@ msgstr "Fájlrendszer: olvasás"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Fájlrendszer: olvasás és írás"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "A \"Teljes hozzáférés\" megkerüli az engedélyek ellenőrzését. A bővítmény olvashatja és írhatja a legtöbb fájlt, amelyhez hozzáférsz; az indítási vagy alkalmazásfájlok módosítása lehetővé teheti, hogy kód fusson ezeken az ellenőrzéseken kívül. Az OrcaSlicer konfigurációjának, titkos adatainak, tanúsítványainak és telepítési állapotának útvonalaihoz való közvetlen Python-hozzáférés továbbra is blokkolva marad, de az alfolyamatok nincsenek korlátozva."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "Az engedélylista szerkesztése le van tiltva, amíg a \"Teljes hozzáférés\" be van kapcsolva."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "A \"Teljes hozzáférés\" állapota nem érhető el."
 
 # AI Translated
 msgid "No values added."
@@ -36709,22 +36584,6 @@ msgid "Refreshing plugins data"
 msgstr "Bővítményadatok frissítése"
 
 # AI Translated
-# Needs human review: "Sandbox" is rendered as "homokozó", the Windows term, with no earlier use in this catalog. Check it reads as a clear security statement.
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"Bekapcsolod a \"Teljes hozzáférés\" beállítást a(z) \"%s\" bővítményhez?\n"
-"\n"
-"A \"Teljes hozzáférés\" kikapcsolja ennek a bővítménynek az engedélyauditálását: a fájlrendszer-, hálózati, folyamat-, szál- és eseményengedélyeit a program többé nem ellenőrzi. A bővítmény olvashatja és írhatja a legtöbb fájlt, amelyhez a felhasználói fiókod hozzáfér, beleértve az indítási szkripteket, az SSH-kulcsokat és az írható OrcaSlicer-telepítést. Az indítási vagy alkalmazásfájlok módosítása lehetővé teheti, hogy kód fusson ezeken az ellenőrzéseken kívül. Az OrcaSlicer konfigurációjának, titkos adatainak, tanúsítványainak és telepítési állapotának útvonalaihoz való közvetlen Python-hozzáférés továbbra is blokkolva marad, de az alfolyamatok nincsenek korlátozva. A \"Teljes hozzáférés\" nem homokozó.\n"
-"\n"
-"Csak olyan bővítményhez kapcsold be, amelyben megbízol."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Érvénytelen engedélymentési kérés."
 
@@ -36763,6 +36622,19 @@ msgstr "A bővítményjegyzék (manifest) nem található."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "\"%s\" aktiválása..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -37769,62 +37641,40 @@ msgstr "Bővítmény engedélykérése"
 msgid "Plugin permissions"
 msgstr "Bővítményengedélyek"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"A(z) \"%s\" bővítmény engedélyt igénylő fájlműveletet próbált végrehajtani.\n"
-"\n"
-"A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"A(z) \"%s\" bővítmény megpróbálta létrehozni a következő fájlt:\n"
-"%s\n"
-"\n"
-"A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 msgstr[1] ""
-"A(z) \"%s\" bővítmény megpróbálta létrehozni a következő fájlokat:\n"
-"%s\n"
-"\n"
-"A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"A(z) \"%s\" bővítmény megpróbálta törölni a következő fájlt:\n"
-"%s\n"
-"\n"
-"A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 msgstr[1] ""
-"A(z) \"%s\" bővítmény megpróbálta törölni a következő fájlokat:\n"
-"%s\n"
-"\n"
-"A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -38704,6 +38554,242 @@ msgstr "Becsült idő:"
 msgid "Remaining time:"
 msgstr "Hátralévő idő:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Nyomtatás folyamata"
+
+msgid "Total："
+msgstr "Összesen:"
+
+msgid "Start："
+msgstr "Indítás:"
+
+msgid "Estimated："
+msgstr "Becsült:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr ""
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Kézi beállítás"
+
+msgid "Z-Offset"
+msgstr "Z-eltolás"
+
+msgid "Cham"
+msgstr "Cham"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Kérjük, helyezze be a filament szálat a nyílásba, és várja meg, amíg készenléti állapotba kerül"
+
+msgid "Heated Bed"
+msgstr "Fűtött tárgyasztal"
+
+msgid "Print"
+msgstr "Nyomtatás"
+
+msgid "Quiet"
+msgstr "Csendes"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Védelem"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "In Cloud Slicing Queue, there are %s tasks ahead of you."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Orsó\nTartó"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Nyomtatási feladat küldése"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "küldés befejezve"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "Nincs bejelentkezési fiók, csak a LAN módban lévő nyomtatók jelennek meg"
+
+msgid "Connecting to server"
+msgstr "Csatlakozás a szerverhez"
+
+msgid "Synchronizing device information"
+msgstr "Eszközinformációk szinkronizálása"
+
+msgid "Synchronizing device information time out"
+msgstr "Eszközinformációk szinkronizálása túllépte az időkorlátot"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Nem küldhetsz nyomtatási feladatot a nyomtatóra, amíg az firmware frissítést végez."
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "A nyomtató elfoglalt. Kérjük, indítsd újra a nyomtatást a nyomtatás befejezése után"
+
+msgid "The printer is busy on other print job"
+msgstr "A nyomtató egy másik nyomtatási feladattal van elfoglalva."
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "%s filament nem fér el a rendelkezésre álló AMS-férőhelyben. Kérjük, frissítsd a nyomtató szoftverét az AMS-kiosztás támogatásához."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "A filament nem fér el a rendelkezésre álló AMS-férőhelyben. Kérjük, frissítsd a nyomtató szoftverét az AMS-kiosztás támogatásához."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "Megtörtént a filamentek AMS férőhelyekhez való kiosztása. Kattints egy fenti filamentre az AMS kiosztás megváltoztatásához"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Kérjük, a nyomtatás megkezdése előtt kattints a fenti filamentekre, hogy megadd a hozzájuk tartozó AMS férőhelyet"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "A LAN-on keresztüli nyomtatáshoz helyezz be egy SD kártyát."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "A nyomtató firmware-je csak a szekvenciális filamentkiosztást támogatja = > AMS férőhely"
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Nyomtatás előtt be kell helyezned egy microSD kártyát."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "A timelapse rögzítéséhez egy microSD kártyára van szükség."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Nem küldhetsz nyomtatási feladatot a nyomtatóra, mert annak firmware-jét frissíteni kell."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Nem küldhetsz nyomtatási feladatot egy üres tálcával."
+
+msgid "This printer does not support printing all plates"
+msgstr "Ez a nyomtató nem támogatja az összes tálcára való nyomtatást"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "When spiral vase mode is enabled, machines with I3 structure will not generate timelapse videos."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "A név mező nem lehet üres."
+
+msgid "The name is not allowed to start with space character."
+msgstr "A név nem kezdődhet szóközzel."
+
+msgid "The name is not allowed to end with space character."
+msgstr "A név nem végződhet szóközzel."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr ""
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Csatlakozás a nyomtatóhoz"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39005,6 +39091,231 @@ msgid ""
 msgstr ""
 "Kunkorodás elkerülése\n"
 "Tudtad, hogy a kunkorodásra hajlamos anyagok (például ABS) nyomtatásakor az asztal hőmérsékletének növelése csökkentheti a kunkorodás valószínűségét?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "A 2.4.0-s verziótól kezdve az OrcaSlicer a felhasználói profilokat a Bambu Cloud helyett az Orca Cloudon keresztül szinkronizálja.\n"
+#~ "\n"
+#~ "A meglévő profiljaid átviteléhez jelentkezz be az Orca Cloudba, és a rendszer automatikusan átviszi őket. Ha többet szeretnél megtudni arról, hogyan tárolja és szinkronizálja az OrcaSlicer a profiljaidat, vagy hogyan viheted át kézzel a beállításaidat, nézd meg a wikinket.\n"
+#~ "\n"
+#~ "Ha nem használtad a Bambu Cloudot a profilok szinkronizálásához, ez a változás nem érint, és nyugodtan figyelmen kívül hagyhatod ezt az üzenetet."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Profilszinkronizálási változás"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "További információ"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Az Orca Slicer a PrusaSlicerre és a BambuStudio-ra épül"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd. Minden jog fenntartva"
+
+#~ msgid "Sync Presets"
+#~ msgstr "Beállítások szinkronizálása"
+
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Hívd le és alkalmazd az OrcaCloud legújabb beállításait"
+
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "A beállítások felhőből történő szinkronizálásához be kell jelentkezz."
+
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Beállítások szinkronizálása a felhőből…"
+
+#~ msgid "Cornering"
+#~ msgstr "Kanyarodás"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "Kanyarodás kalibrálás"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Rezgéskompenzáció frekvencia"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Rezgéskompenzáció csillapítási/zéta tényező"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Rezgéskompenzáció"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Kanyarodás kalibrálás"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Rezgéskompenzáció frekvencia kalibrálás"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Rezgéskompenzáció csillapítás kalibrálás"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Jelentkezz be a beállítások szinkronizálásához."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Bővítmény telepítése"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "A jelenlegi beállításhoz szükséges OrcaCloud bővítmények nincsenek telepítve:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Bővítmények telepítése"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Keresés az OrcaCloudon"
+
+#~ msgid "Login region"
+#~ msgstr "Régió"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Lopakodó mód"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Ez kikapcsolja az összes felhőfunkciót, beleértve az Orca Cloud profilszinkronizálást is. Azok a felhasználók kapcsolhatják be, akik teljesen offline szeretnének dolgozni.\n"
+#~ "\n"
+#~ "Megjegyzés: ha a lopakodó mód be van kapcsolva, a felhasználói profiljaidról nem készül biztonsági mentés az Orca Cloudba."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Bejelentkezési oldalsáv elrejtése"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Elrejti a bejelentkezési oldalsávot a kezdőlapon."
+
+#~ msgid "Cloud Providers"
+#~ msgstr "Cloud szolgáltatók"
+
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Bambu Cloud engedélyezése"
+
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "A Bambu Cloudba való bejelentkezés engedélyezése az Orca Cloud mellett. Ha engedélyezve van, egy Bambu bejelentkezési szakasz jelenik meg a kezdőlapon."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Felhasználói beállítások automatikus szinkronizálása (Nyomtató/Filament/Folyamat)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Beépített beállítások automatikus frissítése."
+
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Titkosított fájl használata token tároláshoz"
+
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Hitelesítési tokenek tárolása titkosított fájlban a rendszerkulcstartó helyett. (Újraindítást igényel)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Adj meg egy abszolút elérési utat ezen a számítógépen. Add hozzá a végéhez a /* karaktereket, hogy a mappa és minden, ami alatta van, beletartozzon; más helyettesítő karakter nem fogadható el. Az olvasási/írási engedély lehetővé teszi fájlok létrehozását az open() hívással, de nem terjed ki az olyan létrehozási vagy törlési eseményekre, mint az os.mkdir és az os.remove. A \"Teljes hozzáférés\" nélkül minden ilyen eseményhez az engedélyezett mappákon kívül külön jóváhagyás szükséges, amelyet a program soha nem ment el. Ha egy bővítmény a háttérben fut, ezeket az eseményeket a program kérdés nélkül elutasítja."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Teljes hozzáférés"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "A \"Teljes hozzáférés\" megkerüli az engedélyek ellenőrzését. A bővítmény olvashatja és írhatja a legtöbb fájlt, amelyhez hozzáférsz; az indítási vagy alkalmazásfájlok módosítása lehetővé teheti, hogy kód fusson ezeken az ellenőrzéseken kívül. Az OrcaSlicer konfigurációjának, titkos adatainak, tanúsítványainak és telepítési állapotának útvonalaihoz való közvetlen Python-hozzáférés továbbra is blokkolva marad, de az alfolyamatok nincsenek korlátozva."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "Az engedélylista szerkesztése le van tiltva, amíg a \"Teljes hozzáférés\" be van kapcsolva."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "A \"Teljes hozzáférés\" állapota nem érhető el."
+
+# AI Translated
+# Needs human review: "Sandbox" is rendered as "homokozó", the Windows term, with no earlier use in this catalog. Check it reads as a clear security statement.
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "Bekapcsolod a \"Teljes hozzáférés\" beállítást a(z) \"%s\" bővítményhez?\n"
+#~ "\n"
+#~ "A \"Teljes hozzáférés\" kikapcsolja ennek a bővítménynek az engedélyauditálását: a fájlrendszer-, hálózati, folyamat-, szál- és eseményengedélyeit a program többé nem ellenőrzi. A bővítmény olvashatja és írhatja a legtöbb fájlt, amelyhez a felhasználói fiókod hozzáfér, beleértve az indítási szkripteket, az SSH-kulcsokat és az írható OrcaSlicer-telepítést. Az indítási vagy alkalmazásfájlok módosítása lehetővé teheti, hogy kód fusson ezeken az ellenőrzéseken kívül. Az OrcaSlicer konfigurációjának, titkos adatainak, tanúsítványainak és telepítési állapotának útvonalaihoz való közvetlen Python-hozzáférés továbbra is blokkolva marad, de az alfolyamatok nincsenek korlátozva. A \"Teljes hozzáférés\" nem homokozó.\n"
+#~ "\n"
+#~ "Csak olyan bővítményhez kapcsold be, amelyben megbízol."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "A(z) \"%s\" bővítmény engedélyt igénylő fájlműveletet próbált végrehajtani.\n"
+#~ "\n"
+#~ "A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "A(z) \"%s\" bővítmény megpróbálta létrehozni a következő fájlt:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
+#~ msgstr[1] ""
+#~ "A(z) \"%s\" bővítmény megpróbálta létrehozni a következő fájlokat:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "A(z) \"%s\" bővítmény megpróbálta törölni a következő fájlt:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
+#~ msgstr[1] ""
+#~ "A(z) \"%s\" bővítmény megpróbálta törölni a következő fájlokat:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "A műveletet a program elutasította. Használj engedélyezett helyet, vagy kapcsold be a \"Teljes hozzáférés\" beállítást ehhez a bővítményhez, ha megbízol benne."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

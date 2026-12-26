@@ -38,7 +38,7 @@
   --plugin-status-warn-bg: rgba(199, 122, 22, 0.12);
   --plugin-status-inactive-bg: #edf1f5;
   --plugin-status-inactive-text: #44505c;
-  --plugin-source-mine-bg: rgba(0, 137, 123, 0.12);
+  --plugin-source-mine-bg: rgba(255, 124, 63, 0.12);
   --plugin-source-mine-text: #00897b;
   --plugin-source-neutral-bg: #edf1f5;
   --plugin-source-neutral-text: #44505c;
@@ -83,7 +83,7 @@
   --plugin-status-warn-bg: rgba(240, 180, 90, 0.18);
   --plugin-status-inactive-bg: #36363b;
   --plugin-status-inactive-text: #c7ccd2;
-  --plugin-source-mine-bg: rgba(0, 150, 136, 0.18);
+  --plugin-source-mine-bg: rgba(255, 124, 63, 0.18);
   --plugin-source-mine-text: #8de5d6;
   --plugin-source-neutral-bg: #36363b;
   --plugin-source-neutral-text: #c7ccd2;

@@ -52,7 +52,7 @@ jobs:
 
       - uses: lukka/get-cmake@latest
         with:
-          cmakeVersion: "~3.28.0"  # use most recent 3.28.x version
+          cmakeVersion: "~4.3.0"  # use most recent 4.3.x version
           
       - name: Get the version and date on Ubuntu and macOS
         if: "!startsWith(inputs.os, 'windows')"
@@ -115,7 +115,7 @@ jobs:
         if: startsWith(inputs.os, 'macos')
         working-directory: ${{ github.workspace }}
         run: |
-          ./build_release_macos.sh -s -n -x -a universal -t 10.15 -1
+          ./build_release_macos.sh -s -n -x -a universal -t 12.0
 
  # Thanks to RaySajuuk, it's working now
       - name: Sign app and notary
@@ -127,6 +127,8 @@ jobs:
           KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
           CERTIFICATE_ID: ${{ secrets.MAC_CERTIFICATE_NAME }}
         run: |
+          source ${{ github.workspace }}/scripts/retry.sh
+          source ${{ github.workspace }}/scripts/create_dmg.sh
           CERTIFICATE_PATH=$RUNNER_TEMP/build_certificate.p12
           KEYCHAIN_PATH=$RUNNER_TEMP/app-signing.keychain-db
           echo -n "$MAC_CERTIFICATE_P12" | base64 --decode --output $CERTIFICATE_PATH
@@ -136,20 +138,52 @@ jobs:
           security import $CERTIFICATE_PATH -P $MAC_CERTIFICATE_PASSWORD -A -t cert -f pkcs12 -k $KEYCHAIN_PATH
           security list-keychain -d user -s $KEYCHAIN_PATH
           security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k $KEYCHAIN_PASSWORD $KEYCHAIN_PATH
-          codesign --deep --force --verbose --options runtime --timestamp --entitlements ${{ github.workspace }}/scripts/disable_validation.entitlements --sign "$CERTIFICATE_ID" ${{ github.workspace }}/build/universal/PhrozenOrca/PhrozenOrca.app
-          ln -s /Applications ${{ github.workspace }}/build/universal/PhrozenOrca/Applications
-          hdiutil create -volname "PhrozenOrca" -srcfolder ${{ github.workspace }}/build/universal/PhrozenOrca -ov -format UDZO PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
-          codesign --deep --force --verbose --options runtime --timestamp --entitlements ${{ github.workspace }}/scripts/disable_validation.entitlements --sign "$CERTIFICATE_ID" PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
+          # codesign --deep cannot sign the bundled Python runtime. Sign every nested Mach-O file,
+          # because notarization requires it, then the bundle itself. The check fails here instead of
+          # at notarization when a file is missed.
+          ENTITLEMENTS=${{ github.workspace }}/scripts/disable_validation.entitlements
+          APP=${{ github.workspace }}/build/universal/PhrozenOrca/PhrozenOrca.app
+          sign() {
+            codesign --force --options runtime --timestamp --entitlements "$ENTITLEMENTS" --sign "$CERTIFICATE_ID" "$@"
+          }
+          machos=()
+          while IFS= read -r f; do machos+=("$f"); done < <(
+            find "$APP" -type f -print0 |
+              xargs -0 file --no-pad --mime-type -- |
+              grep -v ' (for architecture ' |
+              grep ': application/x-mach-binary$' |
+              sed 's|: application/x-mach-binary$||'
+          )
+          if [ "${#machos[@]}" -eq 0 ]; then
+            echo "ERROR: no Mach-O files found in $APP" >&2
+            exit 1
+          fi
+          sign "${machos[@]}"
+          sign --verbose "$APP"
+          codesign --verify --deep --strict --verbose=2 "$APP"
+          # The build folder can also hold the profile validator. Ship the application only.
+          DMG_DIR=${{ github.workspace }}/build/universal/PhrozenOrca_dmg
+          mkdir -p "$DMG_DIR"
+          cp -R ${{ github.workspace }}/build/universal/PhrozenOrca/PhrozenOrca.app "$DMG_DIR/"
+          ln -sfn /Applications "$DMG_DIR/Applications"
+          create_dmg "PhrozenOrca" "$DMG_DIR" PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
+          sign PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
           xcrun notarytool store-credentials "notarytool-profile" --apple-id "${{ secrets.APPLE_ID }}" --team-id "${{ secrets.TEAM_ID }}" --password "${{ secrets.APPLE_APP_PASSWORD }}"
           xcrun notarytool submit "PhrozenOrca_Mac_universal_${{ env.ver }}.dmg" --keychain-profile "notarytool-profile" --wait
-          xcrun stapler staple PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
+          retry xcrun stapler staple PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
 
       - name: Create DMG without notary
         if: (inputs.sign-and-notarize != true) && startsWith(inputs.os, 'macos')
         working-directory: ${{ github.workspace }}
         run: |
-          ln -s /Applications ${{ github.workspace }}/build/universal/PhrozenOrca/Applications
-          hdiutil create -volname "PhrozenOrca" -srcfolder ${{ github.workspace }}/build/universal/PhrozenOrca -ov -format UDZO PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
+          source ${{ github.workspace }}/scripts/retry.sh
+          source ${{ github.workspace }}/scripts/create_dmg.sh
+          # The build folder can also hold the profile validator. Ship the application only.
+          DMG_DIR=${{ github.workspace }}/build/universal/PhrozenOrca_dmg
+          mkdir -p "$DMG_DIR"
+          cp -R ${{ github.workspace }}/build/universal/PhrozenOrca/PhrozenOrca.app "$DMG_DIR/"
+          ln -sfn /Applications "$DMG_DIR/Applications"
+          create_dmg "PhrozenOrca" "$DMG_DIR" PhrozenOrca_Mac_universal_${{ env.ver }}.dmg
 
       - name: Upload artifacts mac
         if: startsWith(inputs.os, 'macos')
@@ -170,7 +204,7 @@ jobs:
         env:
           WindowsSdkDir: 'C:\Program Files (x86)\Windows Kits\10\'
           WindowsSDKVersion: '10.0.26100.0\'
-        run: .\build_release_vs2022.bat slicer
+        run: .\build_win.bat -s --tests -i --msvc --msbuild
 
       # Windows packaging is delegated to composite actions based on package_style
       - name: Pack Windows (release)
@@ -188,3 +222,10 @@ jobs:
           version: ${{ env.ver }}
           date: ${{ env.date }}
           sha: ${{ github.sha }}
+
+      # After the upload, so a failed test does not hide the package.
+      - name: Run unit tests Win
+        if: startsWith(inputs.os, 'windows')
+        shell: bash
+        timeout-minutes: 30
+        run: scripts/run_unit_tests.sh build/tests Release

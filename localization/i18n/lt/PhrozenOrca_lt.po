@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2026-07-02 14:13+0300\n"
 "Last-Translator: Gintaras Kučinskas <sharanchius@gmail.com>\n"
 "Language-Team: \n"
@@ -2244,25 +2244,6 @@ msgstr "„OrcaSlicer“ gavo neapdorotą išimtį: %1%"
 msgid "Untitled"
 msgstr "Be pavadinimo"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"Nuo 2.4.0 versijos OrcaSlicer sinchronizuoja naudotojo profilius per Orca Cloud, o ne Bambu Cloud.\n"
-"\n"
-"Norėdami perkelti esamus profilius, prisijunkite prie Orca Cloud ir jie bus perkelti automatiškai. Norėdami sužinoti daugiau apie tai, kaip OrcaSlicer saugo ir sinchronizuoja jūsų profilius, arba norėdami perkelti profilius rankiniu būdu, apsilankykite mūsų wiki.\n"
-"\n"
-"Jei profiliams sinchronizuoti nenaudojote Bambu Cloud, šis pakeitimas jums neaktualus ir šį pranešimą galite ignoruoti."
-
-msgid "Profile syncing change"
-msgstr "Profilio sinchronizavimo pakeitimas"
-
-msgid "Learn more"
-msgstr "Sužinokite daugiau"
-
 msgid "Reloading network plug-in..."
 msgstr "Tinklo papildinys įkeliamas iš naujo..."
 
@@ -2752,6 +2733,12 @@ msgstr "Pasirinkite G-code failą:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Nepavyko pradėti atsisiuntimo iš interneto adreso. Nėra nurodytas paskirties aplankas. Pasirinkite paskirties aplanką konfigūracijos vedlyje."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Importuoti failą"
@@ -4565,8 +4552,8 @@ msgstr "Orca Slicer yra licencijuojama pagal "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero bendroji viešoji licencija, 3 versija"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer sukurtas remiantis PrusaSlicer ir BambuStudio"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Bibliotekos"
@@ -4584,6 +4571,9 @@ msgstr "Apie %s"
 msgid "Build %s"
 msgstr "Kompiliacija %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "Atvirojo kodo paruošimas spausdinimui (slicing) remiasi bendradarbiavimo ir autorystės pripažinimo tradicija. Pagrindą padėjo „Slic3r“, kurį sukūrė Alessandro Ranellucci ir „RepRap“ bendruomenė. „Prusa Research“ sukurta „PrusaSlicer“ programa buvo pagrįsta šiuo darbu, „Bambu Studio“ atsiskyrė nuo „PrusaSlicer“, o „SuperSlicer“ ją išplėtė, įtraukdama bendruomenės siūlomus patobulinimus. Kiekvienas projektas tęsė savo pirmtakų darbą, nurodydamas ankstesnių kūrėjų indėlį."
 
@@ -4592,10 +4582,6 @@ msgstr "„OrcaSlicer“ buvo sukurtas vadovaujantis ta pačia dvasia, remiantis
 
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Šiandien „OrcaSlicer“ yra plačiausiai naudojama ir aktyviausiai tobulinama atvirojo kodo paruošimo spausdinimui (slicer) programa 3D spausdinimo bendruomenėje.. Daugelis jos naujovių buvo perimtos kitų pjaustymo programų, todėl ji tapo visos pramonės varomąja jėga."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Autorių teisės (C) 2026 OrcaSlicer Pte Ltd. Visos teisės saugomos"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7433,8 +7419,8 @@ msgstr "Paruošimas"
 msgid "Preview"
 msgstr "Peržiūra"
 
-msgid "Project"
-msgstr "Projektas"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Taip"
@@ -7498,9 +7484,6 @@ msgstr "Grąžinti gijų profilius, kuriuos profilių atnaujinimas pašalino iš
 
 msgid "Troubleshoot Center"
 msgstr "Pagalbos centras"
-
-msgid "Open Network Test"
-msgstr "Atidaryti tinklo testą"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7803,18 +7786,6 @@ msgstr "Atidaryti greituosius veiksmus"
 msgid "Preset Bundle"
 msgstr "Profilių rinkinys"
 
-msgid "Sync Presets"
-msgstr "Sinchronizuoti profilius"
-
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Atsisiųsti ir pritaikyti naujausius profilius iš „OrcaCloud“"
-
-msgid "You must be logged in to sync presets from cloud."
-msgstr "Norėdami sinchronizuoti profilius iš debesies, turite būti prisijungę."
-
-msgid "Syncing presets from cloud…"
-msgstr "Sinchronizuojami profiliai iš debesies…"
-
 msgid "Help"
 msgstr "Pagalba"
 
@@ -7836,21 +7807,6 @@ msgstr "Tūrinio srauto kalibravimas"
 
 msgid "Retraction"
 msgstr "Atitraukimas (Retraction)"
-
-msgid "Cornering"
-msgstr "Posūkiai"
-
-msgid "Cornering calibration"
-msgstr "Posūkių (greičio valdymo) kalibravimas"
-
-msgid "Input Shaping Frequency"
-msgstr "Įvesties formavimo dažnis"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Įvesties formavimo slopinimo (zeta) koeficientas"
-
-msgid "Input Shaping"
-msgstr "Įvesties formavimas"
 
 msgid "VFA"
 msgstr "VFA (smulkūs vertikalūs artefaktai)"
@@ -8351,6 +8307,9 @@ msgstr "Susieti su PIN kodu"
 
 msgid "Bind with Access Code"
 msgstr "Susieti su prieigos kodu"
+
+msgid "Bind with IP"
+msgstr ""
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -8853,18 +8812,6 @@ msgid "Retraction Calibration"
 msgstr "Atitraukimo kalibravimas"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Posūkių kalibravimas"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Įvesties formavimo dažnio kalibravimas"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Įvesties formavimo slopinimo kalibravimas"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA kalibravimas"
 
@@ -9005,10 +8952,6 @@ msgid "Open Preset Bundle"
 msgstr "Atidaryti profilių rinkinį"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Prisijunkite, kad sinchronizuotumėte profilius."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Eksportuoti visus objektus kaip STL failus"
 
@@ -9043,10 +8986,6 @@ msgstr "Atidaryti papildinius"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Atnaujinti papildinius"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Įdiegti papildinį"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10283,6 +10222,9 @@ msgstr ""
 "Aptiktos šios IDEX/IQEX lygiagretaus režimo problemos:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr "Tinklo įskiepis sėkmingai pakeistas."
 
@@ -10654,21 +10596,12 @@ msgstr "Įrenginio puslapis"
 msgid "Synchronize AMS Filament Information"
 msgstr "Sinchronizuoti AMS gijų informaciją"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Neįdiegti dabartiniam profiliui reikalingi OrcaCloud papildiniai:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Įdiegti papildinius"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "Trūksta dabartiniam profiliui reikalingų vietinių papildinių:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Rasti OrcaCloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -10976,6 +10909,9 @@ msgstr "Atsisiuntimų aplankas"
 
 msgid "Target folder for downloaded items"
 msgstr "Atsisiunčiamų failų paskirties aplankas"
+
+msgid "Project"
+msgstr "Projektas"
 
 msgid "Load All"
 msgstr "Įkelti viską"
@@ -11586,50 +11522,20 @@ msgstr "Peršviečiamos gijos"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "Gijų, kurių spalva iš dalies skaidri, įrankių trajektorijos piešiamos peršviečiamos, kaip 3D vaizde piešiami jų objektai. Išjunkite, kad visos gijos būtų piešiamos nepermatomos."
 
-msgid "Login region"
-msgstr "Prisijungimo regionas"
-
-msgid "Stealth mode"
-msgstr "Slaptas režimas"
-
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Išjungia visas debesijos funkcijas, įskaitant „Orca Cloud“ profilių sinchronizavimą. Naudotojai, kurie nori dirbti visiškai neprisijungę prie tinklo, gali įjungti šią parinktį.\n"
-"\n"
-"Pastaba: kai įjungtas slaptas režimas, jūsų naudotojo profilių atsarginės kopijos nebus kuriamos „Orca Cloud“ debesyje."
-
-msgid "Hide login side panel"
-msgstr "Slėpti prisijungimo šoninį skydelį"
-
-msgid "Hide the login side panel on the home page."
-msgstr "Slėpti prisijungimo šoninį skydelį pradžios puslapyje."
-
 msgid "Network test"
 msgstr "Tinklo testas"
 
 msgid "Test"
 msgstr "Testas"
 
-msgid "Cloud Providers"
-msgstr "Debesijos paslaugų teikėjai"
-
-msgid "Enable Bambu Cloud"
-msgstr "Įjungti „Bambu Cloud“"
-
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Leisti prisijungti prie „Bambu Cloud“ kartu su „Orca Cloud“. Kai įjungta, pradžios puslapyje rodoma „Bambu“ prisijungimo skiltis."
+msgid "Open Network Test"
+msgstr "Atidaryti tinklo testą"
 
 msgid "Update & sync"
 msgstr "Atnaujinimas ir sinchronizavimas"
 
 msgid "Check for stable updates only"
 msgstr "Tikrinti tik stabilius atnaujinimus"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Automatiškai sinchronizuoti naudotojo profilius (spausdintuvas / gija / procesas)"
 
 msgid "Filament sync mode"
 msgstr "Gijų sinchronizavimo režimas"
@@ -11642,15 +11548,6 @@ msgstr "Gija ir spalva"
 
 msgid "Color only"
 msgstr "Tik spalva"
-
-msgid "Update built-in presets automatically."
-msgstr "Automatiškai atnaujinti gamyklinius (įmontuotus) profilius."
-
-msgid "Use encrypted file for token storage"
-msgstr "Naudoti šifruotą failą prieigos raktų laikmenai"
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Saugoti autentifikavimo raktus šifruotame faile, o ne sistemos slaptažodžių saugykloje (keychain). (Reikia paleisti iš naujo)"
 
 msgid "Bambu network plug-in"
 msgstr "„Bambu“ tinklo papildinys"
@@ -15014,6 +14911,9 @@ msgstr "Patikrintas IP ir prieigos kodas! Galite uždaryti langą"
 msgid "connecting..."
 msgstr "jungiamasi..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Jungiamasi prie spausdintuvo... Šis langas netrukus užsidarys"
+
 msgid "Failed to connect to printer."
 msgstr "Nepavyko prisijungti prie spausdintuvo."
 
@@ -15025,9 +14925,6 @@ msgstr "Spausdintuvas jau yra susietas."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "Neteisingas spausdintuvo režimas, perjunkite į „Tik vietinis tinklas“ (LAN Only)."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Jungiamasi prie spausdintuvo... Šis langas netrukus užsidarys"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Nepavyko prisijungti, dar kartą patikrinkite IP adresą ir prieigos kodą"
@@ -36269,9 +36166,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Įvykiai"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Įveskite absoliutų kelią šiame kompiuteryje. Pabaigoje pridėkite /*, kad būtų įtrauktas aplankas ir viskas, kas jame yra; kiti pakaitos simboliai nepriimami. Skaitymo ir rašymo leidimas leidžia kurti failus per open(), bet neapima kūrimo ar trynimo įvykių, tokių kaip os.mkdir ir os.remove. Jei „Visiška prieiga“ neįjungta, kiekvienam tokiam įvykiui už leidžiamų aplankų ribų reikia atskiro leidimo, kuris niekada neišsaugomas. Kai papildinys veikia fone, šie įvykiai atmetami neklausiant."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36304,10 +36200,6 @@ msgstr "Įveskite kategoriją ir įvykį, atskirtus dvitaškiu, pavyzdžiui, Soc
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Visiška prieiga"
 
 # AI Translated
 msgid "File system"
@@ -36354,18 +36246,6 @@ msgstr "Failų sistema: skaitymas"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Failų sistema: skaitymas ir rašymas"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "„Visiška prieiga“ apeina leidimų patikras. Papildinys gali skaityti ir rašyti daugumą jums prieinamų failų; pakeitus paleisties arba programų failus, kodas gali būti vykdomas už šių patikrų ribų. Tiesioginė prieiga iš Python prie OrcaSlicer konfigūracijos, paslapčių, sertifikatų ir diegimo būsenos kelių lieka užblokuota, tačiau antriniai procesai neribojami."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "Leidimų sąrašo redagavimas išjungtas, kol įjungta „Visiška prieiga“."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "Parinkties „Visiška prieiga“ būsena nepasiekiama."
 
 # AI Translated
 msgid "No values added."
@@ -36525,21 +36405,6 @@ msgid "Refreshing plugins data"
 msgstr "Atnaujinami papildinių duomenys"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"Įjungti parinktį „Visiška prieiga“ papildiniui „%s“?\n"
-"\n"
-"„Visiška prieiga“ išjungia šio papildinio leidimų auditą: jo failų sistemos, tinklo, procesų, vykdymo gijų ir įvykių leidimai nebetikrinami. Papildinys gali skaityti ir rašyti daugumą failų, prieinamų jūsų naudotojo paskyrai, įskaitant paleisties scenarijus, SSH raktus ir OrcaSlicer diegimą, į kurį galima rašyti. Pakeitus paleisties arba programų failus, kodas gali būti vykdomas už šių patikrų ribų. Tiesioginė prieiga iš Python prie OrcaSlicer konfigūracijos, paslapčių, sertifikatų ir diegimo būsenos kelių lieka užblokuota, tačiau antriniai procesai neribojami. „Visiška prieiga“ nėra izoliuota aplinka.\n"
-"\n"
-"Įjunkite tai tik papildiniui, kuriuo pasitikite."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Netinkama leidimų išsaugojimo užklausa."
 
@@ -36578,6 +36443,19 @@ msgstr "Papildinio manifestas nerastas."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "Aktyvuojama: „%s“..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -37593,72 +37471,42 @@ msgstr "Papildinio leidimo užklausa"
 msgid "Plugin permissions"
 msgstr "Papildinio leidimai"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"Papildinys „%s“ bandė atlikti failo operaciją, kuriai reikia leidimo.\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Papildinys „%s“ bandė sukurti šį failą:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 msgstr[1] ""
-"Papildinys „%s“ bandė sukurti šiuos failus:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 msgstr[2] ""
-"Papildinys „%s“ bandė sukurti šiuos failus:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Papildinys „%s“ bandė ištrinti šį failą:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 msgstr[1] ""
-"Papildinys „%s“ bandė ištrinti šiuos failus:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 msgstr[2] ""
-"Papildinys „%s“ bandė ištrinti šiuos failus:\n"
-"%s\n"
-"\n"
-"Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -38541,6 +38389,242 @@ msgstr "Numatomas laikas:"
 msgid "Remaining time:"
 msgstr "Liko laiko:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Spausdinimo eiga"
+
+msgid "Total："
+msgstr "Iš viso:"
+
+msgid "Start："
+msgstr "Pradėti:"
+
+msgid "Estimated："
+msgstr "Įvertinta:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "Sėkmingai išspausdinote mažą modelį, tačiau \nįvertinimo informacijos sinchronizavimas nepavyko."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Rankinis reguliavimas"
+
+msgid "Z-Offset"
+msgstr "Z poslinkis"
+
+msgid "Cham"
+msgstr "Kam"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Įdėkite filamento vielą į angą ir palaukite, kol ji bus budėjimo režime"
+
+msgid "Heated Bed"
+msgstr "Šildomasis stalas"
+
+msgid "Print"
+msgstr "Spausdinti"
+
+msgid "Quiet"
+msgstr "Tylus"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Skydelis"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "Debesies sluoksniavimo eilėje yra dar %s užduotys priekyje."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Ritės\nLaikiklis"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Siųsti spausdinti į"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "siuntimas baigtas"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "Nėra prisijungimo paskyros, rodomi tik vietiniame tinkle esantys spausdintuvai"
+
+msgid "Connecting to server"
+msgstr "Jungiamasi prie serverio"
+
+msgid "Synchronizing device information"
+msgstr "Sinchronizuojama įrenginio informacija"
+
+msgid "Synchronizing device information time out"
+msgstr "Baigėsi įrenginio informacijos sinchronizavimo laikas"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Spausdinimo užduoties negalima išsiųsti, kai spausdintuvo programinė įranga atnaujinama"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "Spausdintuvas vykdo instrukcijas. Kai jis baigs, prašome paleisti spausdinimą iš naujo"
+
+msgid "The printer is busy on other print job"
+msgstr "Spausdintuvas užimtas kitu spausdinimo darbu"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Gija %s viršija gijų rūšių skaičių, lyginant su AMS lizdų skaičiumi. Atnaujinkite spausdintuvo programinę įrangą, kad galėtumėte priskirti lizdus AMS."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Įdėta daugiau gijų rūšių, nei turite AMS lizdų. Atnaujinkite spausdintuvo programinę įrangą, kad galėtumėte priskirti lizdus AMS."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "Gijų priskyrimas AMS lizdams atliktas. Norėdami pakeisti AMS lizdą, spustelėkite giją viršuje"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Prieš siųsdami spausdinimo užduotį, spustelėkite kiekvieną giją viršuje, kad nurodytumėte jos priskyrimą AMS lizdui"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "Prieš spausdinant per vietinį tinklą, reikia įdėti SD kortelę."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "Spausdintuvo programinė įranga palaiko tik nuoseklų gijų ir AMS lizdų susiejimą."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Prieš spausdinant reikia įdėti SD kortelę."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "Norint įrašinėti pakadrinius video, reikia įdėti SD kortelę."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Neįmanoma išsiųsti spausdinimo užduoties spausdintuvui, kurio programinę įrangą reikia atnaujinti."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Negalima siųsti spausdinimo užduoties tuščiai plokštei"
+
+msgid "This printer does not support printing all plates"
+msgstr "Spausdintuvas nepalaiko visų plokščių spausdinimo"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "Įjungus spiralės vazos režimą, I3 struktūros spausdintuvai negeneruos pakadrinių vaizdo įrašų."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "Neleidžiama, kad pavadinimas būtų tuščias."
+
+msgid "The name is not allowed to start with space character."
+msgstr "Neleidžiama, kad pavadinimas prasidėtų tarpo simboliu."
+
+msgid "The name is not allowed to end with space character."
+msgstr "Neleidžiama, kad pavadinimas baigtųsi tarpo simboliu."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr "1 žingsnis. Patikrinkite, ar „Orca Slicer“ ir spausdintuvas yra tame pačiame tinkle."
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Jungiamasi prie spausdintuvo"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -38842,6 +38926,235 @@ msgid ""
 msgstr ""
 "Venkite deformacijų (warping)\n"
 "Ar žinojote, kad spausdinant medžiagas, kurios yra linkusios trauktis ir riestis (pvz., ABS), tinkamas kaitinamojo pagrindo temperatūros padidinimas gali sumažinti deformacijų (warping) tikimybę?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "Nuo 2.4.0 versijos OrcaSlicer sinchronizuoja naudotojo profilius per Orca Cloud, o ne Bambu Cloud.\n"
+#~ "\n"
+#~ "Norėdami perkelti esamus profilius, prisijunkite prie Orca Cloud ir jie bus perkelti automatiškai. Norėdami sužinoti daugiau apie tai, kaip OrcaSlicer saugo ir sinchronizuoja jūsų profilius, arba norėdami perkelti profilius rankiniu būdu, apsilankykite mūsų wiki.\n"
+#~ "\n"
+#~ "Jei profiliams sinchronizuoti nenaudojote Bambu Cloud, šis pakeitimas jums neaktualus ir šį pranešimą galite ignoruoti."
+
+#~ msgid "Profile syncing change"
+#~ msgstr "Profilio sinchronizavimo pakeitimas"
+
+#~ msgid "Learn more"
+#~ msgstr "Sužinokite daugiau"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer sukurtas remiantis PrusaSlicer ir BambuStudio"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Autorių teisės (C) 2026 OrcaSlicer Pte Ltd. Visos teisės saugomos"
+
+#~ msgid "Sync Presets"
+#~ msgstr "Sinchronizuoti profilius"
+
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Atsisiųsti ir pritaikyti naujausius profilius iš „OrcaCloud“"
+
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "Norėdami sinchronizuoti profilius iš debesies, turite būti prisijungę."
+
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Sinchronizuojami profiliai iš debesies…"
+
+#~ msgid "Cornering"
+#~ msgstr "Posūkiai"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "Posūkių (greičio valdymo) kalibravimas"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Įvesties formavimo dažnis"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Įvesties formavimo slopinimo (zeta) koeficientas"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Įvesties formavimas"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Posūkių kalibravimas"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Įvesties formavimo dažnio kalibravimas"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Įvesties formavimo slopinimo kalibravimas"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Prisijunkite, kad sinchronizuotumėte profilius."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Įdiegti papildinį"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "Neįdiegti dabartiniam profiliui reikalingi OrcaCloud papildiniai:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Įdiegti papildinius"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Rasti OrcaCloud"
+
+#~ msgid "Login region"
+#~ msgstr "Prisijungimo regionas"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Slaptas režimas"
+
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Išjungia visas debesijos funkcijas, įskaitant „Orca Cloud“ profilių sinchronizavimą. Naudotojai, kurie nori dirbti visiškai neprisijungę prie tinklo, gali įjungti šią parinktį.\n"
+#~ "\n"
+#~ "Pastaba: kai įjungtas slaptas režimas, jūsų naudotojo profilių atsarginės kopijos nebus kuriamos „Orca Cloud“ debesyje."
+
+#~ msgid "Hide login side panel"
+#~ msgstr "Slėpti prisijungimo šoninį skydelį"
+
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Slėpti prisijungimo šoninį skydelį pradžios puslapyje."
+
+#~ msgid "Cloud Providers"
+#~ msgstr "Debesijos paslaugų teikėjai"
+
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Įjungti „Bambu Cloud“"
+
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Leisti prisijungti prie „Bambu Cloud“ kartu su „Orca Cloud“. Kai įjungta, pradžios puslapyje rodoma „Bambu“ prisijungimo skiltis."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Automatiškai sinchronizuoti naudotojo profilius (spausdintuvas / gija / procesas)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Automatiškai atnaujinti gamyklinius (įmontuotus) profilius."
+
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Naudoti šifruotą failą prieigos raktų laikmenai"
+
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Saugoti autentifikavimo raktus šifruotame faile, o ne sistemos slaptažodžių saugykloje (keychain). (Reikia paleisti iš naujo)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Įveskite absoliutų kelią šiame kompiuteryje. Pabaigoje pridėkite /*, kad būtų įtrauktas aplankas ir viskas, kas jame yra; kiti pakaitos simboliai nepriimami. Skaitymo ir rašymo leidimas leidžia kurti failus per open(), bet neapima kūrimo ar trynimo įvykių, tokių kaip os.mkdir ir os.remove. Jei „Visiška prieiga“ neįjungta, kiekvienam tokiam įvykiui už leidžiamų aplankų ribų reikia atskiro leidimo, kuris niekada neišsaugomas. Kai papildinys veikia fone, šie įvykiai atmetami neklausiant."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Visiška prieiga"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "„Visiška prieiga“ apeina leidimų patikras. Papildinys gali skaityti ir rašyti daugumą jums prieinamų failų; pakeitus paleisties arba programų failus, kodas gali būti vykdomas už šių patikrų ribų. Tiesioginė prieiga iš Python prie OrcaSlicer konfigūracijos, paslapčių, sertifikatų ir diegimo būsenos kelių lieka užblokuota, tačiau antriniai procesai neribojami."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "Leidimų sąrašo redagavimas išjungtas, kol įjungta „Visiška prieiga“."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "Parinkties „Visiška prieiga“ būsena nepasiekiama."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "Įjungti parinktį „Visiška prieiga“ papildiniui „%s“?\n"
+#~ "\n"
+#~ "„Visiška prieiga“ išjungia šio papildinio leidimų auditą: jo failų sistemos, tinklo, procesų, vykdymo gijų ir įvykių leidimai nebetikrinami. Papildinys gali skaityti ir rašyti daugumą failų, prieinamų jūsų naudotojo paskyrai, įskaitant paleisties scenarijus, SSH raktus ir OrcaSlicer diegimą, į kurį galima rašyti. Pakeitus paleisties arba programų failus, kodas gali būti vykdomas už šių patikrų ribų. Tiesioginė prieiga iš Python prie OrcaSlicer konfigūracijos, paslapčių, sertifikatų ir diegimo būsenos kelių lieka užblokuota, tačiau antriniai procesai neribojami. „Visiška prieiga“ nėra izoliuota aplinka.\n"
+#~ "\n"
+#~ "Įjunkite tai tik papildiniui, kuriuo pasitikite."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "Papildinys „%s“ bandė atlikti failo operaciją, kuriai reikia leidimo.\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Papildinys „%s“ bandė sukurti šį failą:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+#~ msgstr[1] ""
+#~ "Papildinys „%s“ bandė sukurti šiuos failus:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+#~ msgstr[2] ""
+#~ "Papildinys „%s“ bandė sukurti šiuos failus:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Papildinys „%s“ bandė ištrinti šį failą:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+#~ msgstr[1] ""
+#~ "Papildinys „%s“ bandė ištrinti šiuos failus:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
+#~ msgstr[2] ""
+#~ "Papildinys „%s“ bandė ištrinti šiuos failus:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operacija atmesta. Naudokite leidžiamą vietą arba, jei pasitikite šiuo papildiniu, įjunkite jam parinktį „Visiška prieiga“."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

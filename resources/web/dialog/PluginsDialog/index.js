@@ -1,9 +1,5 @@
 const pluginsById = new Map();
 const pluginInstallActions = {
-  "explore": {
-    label: T("install_plugin", "Install plugin"),
-    command: "open_plugin_hub"
-  },
   "install-local": {
     label: T("install_local_plugin", "Install local plugin"),
     command: "install_local_plugin"
@@ -18,7 +14,7 @@ let searchExpandOverride = new Map();
 let selectedPluginId = "";
 let contextPluginId = "";
 let activeDetailTab = "plugin-info";
-let selectedInstallAction = "explore";
+let selectedInstallAction = "install-local";
 const fullAccessRequestPrefix = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
 let fullAccessRequestNumber = 0;
 let renderedPermissionsSignature = null;
@@ -202,7 +198,7 @@ function StoreSplitRatio(ratio) {
 
 function NormalizeInstallAction(action) {
   const normalized = String(action || "");
-  return pluginInstallActions[normalized] ? normalized : "explore";
+  return pluginInstallActions[normalized] ? normalized : "install-local";
 }
 
 function SetSelectedInstallAction(action, notifyNative = false) {
@@ -1041,82 +1037,31 @@ function RenderPermissions(plugin) {
     ["events", "permissions_events", "Events"]
   ];
   const categoryGuidance = {
-    fs_read: [T("permissions_filesystem_help", "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."), T("permissions_filesystem_placeholder", "/path/to/directory/*")],
-    fs_readwrite: [T("permissions_filesystem_help", "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."), T("permissions_filesystem_placeholder", "/path/to/directory/*")],
+    fs_read: [T("permissions_filesystem_help", "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."), T("permissions_filesystem_placeholder", "/path/to/directory/*")],
+    fs_readwrite: [T("permissions_filesystem_help", "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."), T("permissions_filesystem_placeholder", "/path/to/directory/*")],
     network_http: [null, "https://example.com"],
     network_socket: [null, "https://example.com"],
     process: [T("permissions_process_help", "Enter the exact value recorded by the audit. It may be a Python representation of the command."), T("permissions_process_placeholder", "Exact audited value")],
     threading: [T("permissions_threading_help_short", "Allow this plugin to create threads."), ""],
     events: [T("permissions_events_help", "Enter a category and event separated by a colon, such as Socket:socket.__new__."), T("permissions_events_placeholder", "Socket:socket.__new__")]
   };
-  const placeholder = document.createElement("label");
-  placeholder.className = "permission-placeholder";
-  const checkbox = document.createElement("input");
-  checkbox.type = "checkbox";
-  checkbox.id = "permissionFullAccess";
-  checkbox.setAttribute("role", "switch");
-  const fullAccessAvailable = typeof plugin.permissions?.full_access === "boolean";
-  const fullAccess = plugin.permissions?.full_access === true;
+  // Phrozen: full access is not available, so there is no switch for it.
+  const permissionsAvailable = !!plugin.permissions;
   const installed = IsPluginInstalled(plugin) && !!pluginKey;
-  checkbox.checked = fullAccess;
-  const fullAccessLocked = !fullAccessAvailable || !installed || !!pendingPermissionSave;
-  checkbox.disabled = fullAccessLocked;
-  const checkboxInset = document.createElement("span");
-  checkboxInset.className = "permission-checkbox-inset";
-  const checkboxTrack = document.createElement("span");
-  checkboxTrack.className = "permission-switch-track";
-  checkboxTrack.setAttribute("aria-hidden", "true");
-  checkboxInset.append(checkbox, checkboxTrack);
-  const placeholderText = document.createElement("span");
-  placeholderText.textContent = T("permissions_full_access_label", "Full access");
-  placeholder.append(placeholderText, checkboxInset);
   const overview = document.createElement("div");
   overview.className = "permission-overview";
   content.appendChild(overview);
 
-  const accessCard = document.createElement("div");
-  accessCard.className = "permission-access-card";
-  if (fullAccess)
-    accessCard.classList.add("is-active");
-  if (fullAccessLocked)
-    accessCard.classList.add("is-disabled");
-  accessCard.appendChild(placeholder);
-  overview.appendChild(accessCard);
-  const fullAccessHelp = document.createElement("p");
-  fullAccessHelp.id = "permissionFullAccessHelp";
-  fullAccessHelp.className = "permission-full-access-help";
-  fullAccessHelp.textContent = T("permissions_full_access_help", "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted.");
-  accessCard.appendChild(fullAccessHelp);
-  checkbox.setAttribute("aria-describedby", fullAccessHelp.id);
-  if (!fullAccessAvailable) {
-    const status = document.createElement("p");
-    status.className = "permission-full-access-help";
-    status.setAttribute("role", "status");
-    status.textContent = T("permissions_full_access_unavailable", "Full access status is unavailable.");
-    overview.insertBefore(status, accessCard);
-  }
-
   const editor = document.createElement("fieldset");
   editor.className = "permission-editor";
-  editor.disabled = !installed || !fullAccessAvailable || fullAccess || !!pendingPermissionSave;
-  checkbox.addEventListener("change", () => {
-    const enabled = checkbox.checked;
-    checkbox.checked = fullAccess;
-    CommitPermission(pluginKey, { operation: "set", category: "full_access", value: enabled });
-  });
-  if (fullAccess) {
-    const notice = document.createElement("p");
-    notice.className = "permission-access-notice";
-    notice.textContent = T("permissions_full_access_editor_disabled", "Permission list editing is disabled while full access is on.");
-    overview.insertBefore(notice, accessCard);
-  }
+  editor.disabled = !installed || !permissionsAvailable || !!pendingPermissionSave;
   content.appendChild(editor);
 
   if (!installed) {
     const notice = document.createElement("p");
     notice.className = "permission-notice";
     notice.textContent = T("permissions_install_to_edit", "Install this plugin to edit its permissions.");
-    overview.insertBefore(notice, accessCard);
+    overview.appendChild(notice);
   }
 
   const rows = document.createElement("div");

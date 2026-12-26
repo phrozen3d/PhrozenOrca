@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Slic3rPE\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2026-06-11 12:37-0300\n"
 "Last-Translator: Handle <mail@bysb.net>\n"
 "Language-Team: \n"
@@ -2242,25 +2242,6 @@ msgstr "OrcaSlicer 捕捉到一个未处理的异常：%1%"
 msgid "Untitled"
 msgstr "未命名"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"自 2.4.0 版本起，OrcaSlicer 通过 Orca Cloud（而非 Bambu Cloud）同步用户配置文件。\n"
-"\n"
-"要迁移您现有的配置文件，请登录 Orca Cloud，配置文件将被自动转移。若要进一步了解 OrcaSlicer 如何存储和同步您的配置文件，或手动迁移您的预设，请查看我们的 Wiki。\n"
-"\n"
-"如果您此前未使用 Bambu Cloud 同步配置文件，则此变更不会影响您，您可以放心忽略此消息。"
-
-msgid "Profile syncing change"
-msgstr "配置文件同步方式变更"
-
-msgid "Learn more"
-msgstr "了解更多"
-
 msgid "Reloading network plug-in..."
 msgstr "正在重新加载网络插件..."
 
@@ -2753,6 +2734,12 @@ msgstr "选择一个G-code文件："
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "无法启动URL下载。目标文件夹没有设置。请在配置向导中选择目标文件夹。"
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr "内存不足，网络代理初始化失败"
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr "内存不足，机器管理器初始化失败"
 
 msgid "Import File"
 msgstr "导入文件"
@@ -4583,8 +4570,8 @@ msgstr "Orca Slicer 的授权许可证为 "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero 通用公共许可证第 3 版"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer 基于 PrusaSlicer 以及 BambuStudio 开发"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr "Orca Slicer 基于 Orca Slicer"
 
 msgid "Libraries"
 msgstr "库"
@@ -4602,6 +4589,9 @@ msgstr "关于 %s"
 msgid "Build %s"
 msgstr "构建 %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr "Orca Slicer 基于 OrcaSlicer。"
+
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "开源切片建立在协作与署名的传统之上。由 Alessandro Ranellucci 和 RepRap 社区创建的 Slic3r 奠定了基础。Prusa Research 的 PrusaSlicer 在此基础上发展，Bambu Studio 从 PrusaSlicer 分支而来，SuperSlicer 则通过社区驱动的改进对其进行了扩展。每个项目都将前人的工作向前推进，并向先行者致谢。"
 
@@ -4610,10 +4600,6 @@ msgstr "OrcaSlicer 也始于同样的精神，汲取了 PrusaSlicer、BambuStudi
 
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "如今，OrcaSlicer 是 3D 打印社区中使用最广泛、开发最活跃的开源切片软件。它的许多创新已被其他切片软件采用，成为推动整个行业发展的力量。"
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "版权所有 (C) 2026 OrcaSlicer Pte Ltd 保留所有权利"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7538,8 +7524,8 @@ msgstr "准备"
 msgid "Preview"
 msgstr "预览"
 
-msgid "Project"
-msgstr "项目"
+msgid "Device_Console"
+msgstr "设备控制台"
 
 msgid "Yes"
 msgstr "是"
@@ -7602,9 +7588,6 @@ msgstr "恢复因配置文件更新而从其原本适用的打印机上移除的
 
 msgid "Troubleshoot Center"
 msgstr "故障排查中心"
-
-msgid "Open Network Test"
-msgstr "打开网络测试"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7918,18 +7901,6 @@ msgstr "打开快捷面板"
 msgid "Preset Bundle"
 msgstr "预设包"
 
-msgid "Sync Presets"
-msgstr "同步预设"
-
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "从 OrcaCloud 拉取并应用最新的预设"
-
-msgid "You must be logged in to sync presets from cloud."
-msgstr "您必须登录后才能从云端同步预设。"
-
-msgid "Syncing presets from cloud…"
-msgstr "正在从云端同步预设…"
-
 msgid "Help"
 msgstr "帮助"
 
@@ -7952,21 +7923,6 @@ msgstr "流量比例校准"
 
 msgid "Retraction"
 msgstr "回抽"
-
-msgid "Cornering"
-msgstr "转弯"
-
-msgid "Cornering calibration"
-msgstr "转弯校准"
-
-msgid "Input Shaping Frequency"
-msgstr "输入整形频率"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "输入整形阻尼/阻尼系数"
-
-msgid "Input Shaping"
-msgstr "输入整形"
 
 msgid "VFA"
 msgstr "VFA(Vertical Fine Artifacts垂直振纹)"
@@ -8473,6 +8429,9 @@ msgstr "通过Pin码绑定"
 
 msgid "Bind with Access Code"
 msgstr "使用访问码绑定"
+
+msgid "Bind with IP"
+msgstr "绑定IP"
 
 # AI Translated
 msgctxt "Quit_Switching"
@@ -8996,18 +8955,6 @@ msgid "Retraction Calibration"
 msgstr "回抽校准"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "转弯校准"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "输入整形频率校准"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "输入整形阻尼校准"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA 校准"
 
@@ -9146,10 +9093,6 @@ msgid "Open Preset Bundle"
 msgstr "打开预设包"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "登录以同步预设。"
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "将所有对象导出为多个 STL"
 
@@ -9184,10 +9127,6 @@ msgstr "打开插件"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "刷新插件"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "安装插件"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10439,6 +10378,10 @@ msgstr ""
 "检测到以下 IDEX/IQEX 并行模式问题：\n"
 "\n"
 
+# AI Translated
+msgid "Phrozen Orca does not support this action."
+msgstr "Phrozen Orca 不支持此操作。"
+
 msgid "Network plug-in switched successfully."
 msgstr "网络插件切换成功。"
 
@@ -10816,20 +10759,12 @@ msgid "Synchronize AMS Filament Information"
 msgstr "同步 AMS 耗材丝信息"
 
 # AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "当前预设所需的 OrcaCloud 插件尚未安装："
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "安装插件"
+msgid "Plugins required by the current preset are missing:"
+msgstr "缺少当前预设需要的插件："
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "当前预设所需的本地插件缺失："
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "在 OrcaCloud 上查找"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -10904,10 +10839,11 @@ msgstr "三角形：%1%\n"
 msgid "Use \"Fix Model\" to repair the mesh."
 msgstr "使用“修复模型”来修复网格。"
 
+# AI Translated
 #. TRN %1%: plate number, %2%: filament number, %3%: filament preset name, %4%: build plate type, such as "Textured PEI Plate"
 #, boost-format
 msgid "Plate %1%: filament %2% (%3%) has a bed temperature of 0 on the %4%. Filament presets use 0 for plates that do not suit the filament; if you did not set it on purpose, choose another plate."
-msgstr ""
+msgstr "盘 %1%：耗材丝 %2%（%3%）在 %4% 上的床温为 0。耗材丝预设以 0 表示该打印板不适合此耗材丝；如果这不是您特意设置的，请选择其他打印板。"
 
 # AI Translated
 #, c-format, boost-format
@@ -11159,6 +11095,9 @@ msgstr "下载文件夹"
 
 msgid "Target folder for downloaded items"
 msgstr "下载项目的目标文件夹"
+
+msgid "Project"
+msgstr "项目"
 
 msgid "Load All"
 msgstr "加载全部"
@@ -11797,53 +11736,20 @@ msgstr "半透明耗材丝"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "将颜色部分透明的耗材丝的工具路径绘制为半透明，与 3D 视图绘制其对象的方式一致。关闭后，所有耗材丝均按不透明绘制。"
 
-msgid "Login region"
-msgstr "登录区域"
-
-# AI Translated
-msgid "Stealth mode"
-msgstr "隐身模式"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"这将禁用所有云功能，包括 Orca Cloud 配置文件同步。希望完全离线工作的用户可以启用此选项。\n"
-"\n"
-"注意：启用隐身模式后，您的用户配置文件将不会备份到 Orca Cloud。"
-
-msgid "Hide login side panel"
-msgstr "隐藏登录侧边栏"
-
-msgid "Hide the login side panel on the home page."
-msgstr "在主页上隐藏登录侧边栏。"
-
 msgid "Network test"
 msgstr "网络测试"
 
 msgid "Test"
 msgstr "测试"
 
-msgid "Cloud Providers"
-msgstr "云服务提供商"
-
-msgid "Enable Bambu Cloud"
-msgstr "启用 Bambu Cloud"
-
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "允许在登录 Orca Cloud 的同时登录 Bambu Cloud。启用后，主页上会出现 Bambu 登录区域。"
+msgid "Open Network Test"
+msgstr "打开网络测试"
 
 msgid "Update & sync"
 msgstr "更新和同步"
 
 msgid "Check for stable updates only"
 msgstr "仅检测正式版的更新"
-
-# AI Translated
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "自动同步用户预设（打印机/耗材丝/工艺）"
 
 msgid "Filament sync mode"
 msgstr "耗材丝同步模式"
@@ -11856,17 +11762,6 @@ msgstr "耗材丝及颜色"
 
 msgid "Color only"
 msgstr "仅颜色"
-
-msgid "Update built-in presets automatically."
-msgstr "自动更新系统预设。"
-
-# AI Translated
-msgid "Use encrypted file for token storage"
-msgstr "使用加密文件存储令牌"
-
-# AI Translated
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "将身份验证令牌存储在加密文件中，而不是系统钥匙串中。（需要重启）"
 
 msgid "Bambu network plug-in"
 msgstr "Bambu网络插件"
@@ -15333,6 +15228,9 @@ msgstr "IP 和访问码已验证！您可以关闭窗口"
 msgid "connecting..."
 msgstr "连接中..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "连接打印机中… 对话框稍后将自动关闭"
+
 msgid "Failed to connect to printer."
 msgstr "无法连接到打印机。"
 
@@ -15345,9 +15243,6 @@ msgstr "打印机已绑定。"
 # AI Translated
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "打印机模式不正确，请切换到仅局域网模式。"
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "连接打印机中… 对话框稍后将自动关闭"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "连接失败，请再次检查IP地址和访问码"
@@ -37135,8 +37030,8 @@ msgid "Events"
 msgstr "事件"
 
 # AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "请输入此计算机上的绝对路径。在末尾添加 /* 可包含该文件夹及其下的所有内容；不接受其他通配符。读写授权可以通过 open() 创建文件，但不涵盖 os.mkdir 和 os.remove 等创建或删除事件。未启用完全访问时，允许的文件夹之外的每个此类事件都需要单独批准，且批准不会保存。插件在后台运行时，这些事件会被直接拒绝，不会询问。"
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr "请输入这台电脑上的绝对路径。在结尾加上 /* 可包含该文件夹及其下的所有内容；不接受其他通配符。读写授权可通过 open() 创建文件，但不涵盖 os.mkdir 和 os.remove 等创建或删除事件。允许的文件夹以外的每个此类事件都需要单独批准，且批准不会保存。插件在后台运行时，这些事件会直接被拒绝，不会询问。"
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -37169,10 +37064,6 @@ msgstr "请输入以冒号分隔的类别和事件，例如 Socket:socket.__new_
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "完全访问"
 
 # AI Translated
 msgid "File system"
@@ -37219,18 +37110,6 @@ msgstr "文件系统：读取"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "文件系统：读写"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "完全访问会绕过权限检查。插件可以读写您能访问的大多数文件；修改启动文件或应用程序文件可能使代码在这些检查之外运行。Python 对 OrcaSlicer 配置、密钥、证书和安装状态路径的直接访问仍会被阻止，但子进程不受限制。"
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "启用完全访问时，无法编辑权限列表。"
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "完全访问状态不可用。"
 
 # AI Translated
 msgid "No values added."
@@ -37390,21 +37269,6 @@ msgid "Refreshing plugins data"
 msgstr "正在刷新插件数据"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"为“%s”启用完全访问？\n"
-"\n"
-"完全访问会关闭此插件的权限审计：不再检查其文件系统、网络、进程、线程和事件权限。插件可以读写您的用户账户能访问的大多数文件，包括启动脚本、SSH 密钥以及可写入的 OrcaSlicer 安装目录。修改启动文件或应用程序文件可能使代码在这些检查之外运行。Python 对 OrcaSlicer 配置、密钥、证书和安装状态路径的直接访问仍会被阻止，但子进程不受限制。完全访问并不是沙盒。\n"
-"\n"
-"请仅为您信任的插件启用此功能。"
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "无效的权限保存请求。"
 
@@ -37443,6 +37307,21 @@ msgstr "未找到插件清单。"
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "正在激活“%s”..."
+
+# AI Translated
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr "插件“%2%”的“%1%”可以改变切片结果和 G-code。\n\n导出时对 G-code 所做的修改不会显示在预览中。错误的修改可能造成打印失败或损坏打印机。\n\n请仅在您信任此插件时启用。要启用吗？"
+
+# AI Translated
+msgid "This plugin can change your prints"
+msgstr "此插件会改变您的打印结果"
 
 # AI Translated
 #, c-format, boost-format
@@ -38412,11 +38291,8 @@ msgstr "插件权限"
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
-msgstr ""
-"插件“%s”尝试执行需要权限的文件操作。\n"
-"\n"
-"该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
+"The operation was denied. Use an allowed location."
+msgstr "插件“%s”尝试执行需要权限的文件操作。\n\n此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38424,17 +38300,13 @@ msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
-msgstr[0] ""
-"插件“%s”尝试创建以下文件：\n"
-"%s\n"
-"\n"
-"该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
+"The operation was denied. Use an allowed location."
+msgstr[0] "插件“%s”尝试创建以下文件：\n%s\n\n此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 #, c-format, boost-format
@@ -38442,17 +38314,13 @@ msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
-msgstr[0] ""
-"插件“%s”尝试删除以下文件：\n"
-"%s\n"
-"\n"
-"该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
+"The operation was denied. Use an allowed location."
+msgstr[0] "插件“%s”尝试删除以下文件：\n%s\n\n此操作已被拒绝。请使用允许的位置。"
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -39333,6 +39201,254 @@ msgstr "预计时间："
 msgid "Remaining time:"
 msgstr "剩余时间："
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr "与PhrozenConnect的连接工作正常。"
+
+msgid "Could not connect to PhrozenConnect"
+msgstr "无法连接到PhrozenConnect"
+
+msgid "Printing Progress"
+msgstr "打印进度"
+
+msgid "Total："
+msgstr "总计："
+
+msgid "Start："
+msgstr "开始："
+
+msgid "Estimated："
+msgstr "预估："
+
+# AI Translated
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "您已完成打印商城模型，\n但评分信息同步失败。"
+
+# AI Translated
+msgid "Console Page"
+msgstr "控制台页面"
+
+msgid "Turn On/Off Camera"
+msgstr "打开/关闭相机"
+
+msgid "Turn On/Off Light"
+msgstr "打开/关闭灯光"
+
+msgid "Manual Adjustment"
+msgstr "手动调整"
+
+msgid "Z-Offset"
+msgstr "Z 偏移"
+
+msgid "Cham"
+msgstr "机箱"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "请将耗材丝插入槽中，并等待其进入待机状态"
+
+msgid "Heated Bed"
+msgstr "热床"
+
+msgid "Print"
+msgstr "打印"
+
+msgid "Quiet"
+msgstr "安静"
+
+msgid "Turbo"
+msgstr "极速"
+
+msgid "Shield"
+msgstr "护罩"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "前面还有%s个任务在云端切片队列中"
+
+msgid "Printing..."
+msgstr "打印中..."
+
+msgid "Paused"
+msgstr "已暂停"
+
+msgid "Print Complete"
+msgstr "打印完成"
+
+msgid "Print Cancelled"
+msgstr "打印已取消"
+
+msgid "Print Error"
+msgstr "打印错误"
+
+msgid "Standby"
+msgstr "待机"
+
+msgid "Waiting..."
+msgstr "等待中..."
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr "自动检查您的3D打印机状况并检测\n任何错误以保持其最佳性能。"
+
+msgid "Auto-Leveling"
+msgstr "自动调平"
+
+msgid "Not supported operator!!!"
+msgstr "不支持的操作符！！！"
+
+msgid "Please connect to a Phrozen printer first."
+msgstr "请先连接到Phrozen打印机。"
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr "校准启动失败。请检查连接后重试。"
+
+# AI Translated
+msgid "Firmware restarting..."
+msgstr "固件正在重新启动..."
+
+# AI Translated
+msgid "Firmware restart complete."
+msgstr "固件重新启动完成。"
+
+# AI Translated
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr "固件重新启动失败。请关闭打印机电源后再打开。"
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "料盘\n支架"
+
+msgid "Unload All Slots"
+msgstr "卸载所有插槽"
+
+msgid "Send print job to"
+msgstr "发送打印任务至"
+
+# AI Translated
+msgid "Key In"
+msgstr "输入"
+
+msgid "Auto Leveling"
+msgstr "自动调平"
+
+msgid "Chroma Kit"
+msgstr "色度套件"
+
+msgid "send completed"
+msgstr "发送完成"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "未登录账号，仅显示局域网模式的打印机"
+
+msgid "Connecting to server"
+msgstr "正在连接服务器..."
+
+msgid "Synchronizing device information"
+msgstr "正在同步设备信息"
+
+msgid "Synchronizing device information time out"
+msgstr "同步设备信息超时"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "设备升级中，无法发送打印任务"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "打印机正在执行指令，请在其结束后重新发起打印"
+
+msgid "The printer is busy on other print job"
+msgstr "打印机正在执行其他打印任务"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "材料编号%s超出AMS槽位数量，请更新打印机固件以支持AMS槽位映射功能"
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "材料编号超出AMS槽位数量，请更新打印机固件以支持AMS槽位映射功能"
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "已自动建立 \"耗材丝列表=>AMS槽位\" 的映射关系。 可点击上方具体的耗材丝手动设置其所对应的AMS槽位"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "请在发送打印前点击上方各个耗材丝，指定其所对应的AMS槽位"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "需要插入SD卡后方可发送局域网打印"
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "已自动建立 \"耗材丝列表=>AMS槽位\" 的映射关系。 可点击上方具体的耗材丝手动设置其所对应的AMS槽位"
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "请在发起打印前插入SD卡"
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "开启延迟摄影功能需要插入SD卡"
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "需要更新打印机固件后，才能将打印任务发送到打印机"
+
+msgid "Cannot send the print job for empty plate"
+msgstr "无法为空盘发送打印任务"
+
+msgid "This printer does not support printing all plates"
+msgstr "此打印机类型不支持打印所有盘"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "当启用旋转花瓶模式时，I3结构的机器将不会生成延时摄影。"
+
+# AI Translated
+msgid "Reconfiguring filament usage"
+msgstr "正在重新配置耗材丝用量"
+
+# AI Translated
+msgid "Rewriting G-code, please wait..."
+msgstr "正在改写 G-code，请稍候..."
+
+# AI Translated
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr "请先完成切片，再更改耗材丝通道，然后重新发送。"
+
+# AI Translated
+msgid "Failed to rewrite G-code:"
+msgstr "改写 G-code 失败："
+
+msgid "The name is not allowed to be empty."
+msgstr "名称不允许为空。"
+
+msgid "The name is not allowed to start with space character."
+msgstr "名称不允许以空格开头。"
+
+msgid "The name is not allowed to end with space character."
+msgstr "名称不允许以空格结尾。"
+
+msgid "Searching..."
+msgstr "搜索中..."
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr "步骤1，请确认Orca Slicer和您的打印机在同一个局域网中。"
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr "步骤2. 从Phrozen机器检查IP地址并输入以连接。"
+
+msgid "Connecting to printer"
+msgstr "正在连接打印机"
+
+msgid "IP address not set"
+msgstr "未设置IP地址"
+
+# AI Translated
+msgid "Connecting to printer success! The dialog will close later"
+msgstr "已成功连接到打印机！此窗口稍后会关闭"
+
+# AI Translated
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr "连接到打印机失败... 此窗口稍后会关闭"
+
+msgid "History Device"
+msgstr "历史设备"
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39653,6 +39769,220 @@ msgid ""
 msgstr ""
 "避免翘曲\n"
 "您知道吗？打印ABS这类易翘曲材料时，适当提高热床温度可以降低翘曲的概率。"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "自 2.4.0 版本起，OrcaSlicer 通过 Orca Cloud（而非 Bambu Cloud）同步用户配置文件。\n"
+#~ "\n"
+#~ "要迁移您现有的配置文件，请登录 Orca Cloud，配置文件将被自动转移。若要进一步了解 OrcaSlicer 如何存储和同步您的配置文件，或手动迁移您的预设，请查看我们的 Wiki。\n"
+#~ "\n"
+#~ "如果您此前未使用 Bambu Cloud 同步配置文件，则此变更不会影响您，您可以放心忽略此消息。"
+
+#~ msgid "Profile syncing change"
+#~ msgstr "配置文件同步方式变更"
+
+#~ msgid "Learn more"
+#~ msgstr "了解更多"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer 基于 PrusaSlicer 以及 BambuStudio 开发"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "版权所有 (C) 2026 OrcaSlicer Pte Ltd 保留所有权利"
+
+#~ msgid "Sync Presets"
+#~ msgstr "同步预设"
+
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "从 OrcaCloud 拉取并应用最新的预设"
+
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "您必须登录后才能从云端同步预设。"
+
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "正在从云端同步预设…"
+
+#~ msgid "Cornering"
+#~ msgstr "转弯"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "转弯校准"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "输入整形频率"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "输入整形阻尼/阻尼系数"
+
+#~ msgid "Input Shaping"
+#~ msgstr "输入整形"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "转弯校准"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "输入整形频率校准"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "输入整形阻尼校准"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "登录以同步预设。"
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "安装插件"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "当前预设所需的 OrcaCloud 插件尚未安装："
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "安装插件"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "在 OrcaCloud 上查找"
+
+#~ msgid "Login region"
+#~ msgstr "登录区域"
+
+# AI Translated
+#~ msgid "Stealth mode"
+#~ msgstr "隐身模式"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "这将禁用所有云功能，包括 Orca Cloud 配置文件同步。希望完全离线工作的用户可以启用此选项。\n"
+#~ "\n"
+#~ "注意：启用隐身模式后，您的用户配置文件将不会备份到 Orca Cloud。"
+
+#~ msgid "Hide login side panel"
+#~ msgstr "隐藏登录侧边栏"
+
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "在主页上隐藏登录侧边栏。"
+
+#~ msgid "Cloud Providers"
+#~ msgstr "云服务提供商"
+
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "启用 Bambu Cloud"
+
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "允许在登录 Orca Cloud 的同时登录 Bambu Cloud。启用后，主页上会出现 Bambu 登录区域。"
+
+# AI Translated
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "自动同步用户预设（打印机/耗材丝/工艺）"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "自动更新系统预设。"
+
+# AI Translated
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "使用加密文件存储令牌"
+
+# AI Translated
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "将身份验证令牌存储在加密文件中，而不是系统钥匙串中。（需要重启）"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "请输入此计算机上的绝对路径。在末尾添加 /* 可包含该文件夹及其下的所有内容；不接受其他通配符。读写授权可以通过 open() 创建文件，但不涵盖 os.mkdir 和 os.remove 等创建或删除事件。未启用完全访问时，允许的文件夹之外的每个此类事件都需要单独批准，且批准不会保存。插件在后台运行时，这些事件会被直接拒绝，不会询问。"
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "完全访问"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "完全访问会绕过权限检查。插件可以读写您能访问的大多数文件；修改启动文件或应用程序文件可能使代码在这些检查之外运行。Python 对 OrcaSlicer 配置、密钥、证书和安装状态路径的直接访问仍会被阻止，但子进程不受限制。"
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "启用完全访问时，无法编辑权限列表。"
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "完全访问状态不可用。"
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "为“%s”启用完全访问？\n"
+#~ "\n"
+#~ "完全访问会关闭此插件的权限审计：不再检查其文件系统、网络、进程、线程和事件权限。插件可以读写您的用户账户能访问的大多数文件，包括启动脚本、SSH 密钥以及可写入的 OrcaSlicer 安装目录。修改启动文件或应用程序文件可能使代码在这些检查之外运行。Python 对 OrcaSlicer 配置、密钥、证书和安装状态路径的直接访问仍会被阻止，但子进程不受限制。完全访问并不是沙盒。\n"
+#~ "\n"
+#~ "请仅为您信任的插件启用此功能。"
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "插件“%s”尝试执行需要权限的文件操作。\n"
+#~ "\n"
+#~ "该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "插件“%s”尝试创建以下文件：\n"
+#~ "%s\n"
+#~ "\n"
+#~ "该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "插件“%s”尝试删除以下文件：\n"
+#~ "%s\n"
+#~ "\n"
+#~ "该操作已被拒绝。请使用允许的位置；如果您信任此插件，也可以为其启用完全访问。"
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

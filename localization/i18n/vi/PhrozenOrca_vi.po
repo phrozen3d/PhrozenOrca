@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2025-10-02 17:43+0700\n"
 "Last-Translator: \n"
 "Language-Team: hainguyen.ts13@gmail.com\n"
@@ -2312,27 +2312,6 @@ msgstr "OrcaSlicer gặp ngoại lệ không xử lý được: %1%"
 msgid "Untitled"
 msgstr "Không tiêu đề"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"Kể từ phiên bản 2.4.0, OrcaSlicer đồng bộ hồ sơ người dùng thông qua Orca Cloud thay vì Bambu Cloud.\n"
-"\n"
-"Để di chuyển các hồ sơ hiện có của bạn, hãy đăng nhập vào Orca Cloud và chúng sẽ được chuyển tự động. Để tìm hiểu thêm về cách OrcaSlicer lưu trữ và đồng bộ hồ sơ của bạn, hoặc để di chuyển các cài đặt sẵn theo cách thủ công, hãy xem wiki của chúng tôi.\n"
-"\n"
-"Nếu bạn không sử dụng Bambu Cloud để đồng bộ hồ sơ, thay đổi này không ảnh hưởng đến bạn và bạn có thể bỏ qua thông báo này."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Thay đổi đồng bộ hồ sơ"
-
-# AI Translated
-msgid "Learn more"
-msgstr "Tìm hiểu thêm"
-
 # AI Translated
 msgid "Reloading network plug-in..."
 msgstr "Đang tải lại plug-in mạng..."
@@ -2858,6 +2837,12 @@ msgstr "Chọn file G-code:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Không thể bắt đầu tải URL. Thư mục đích chưa được đặt. Vui lòng chọn thư mục đích trong Trình hướng dẫn cấu hình."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Nhập file"
@@ -4758,8 +4743,8 @@ msgstr "Orca Slicer được cấp phép theo "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, phiên bản 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer dựa trên PrusaSlicer và BambuStudio"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Thư viện"
@@ -4777,6 +4762,9 @@ msgstr "Giới thiệu %s"
 msgid "Build %s"
 msgstr "Bản dựng %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "Phần mềm slice mã nguồn mở dựa trên truyền thống hợp tác và ghi nhận công lao. Slic3r, do Alessandro Ranellucci và cộng đồng RepRap tạo ra, đã đặt nền móng. PrusaSlicer của Prusa Research phát triển tiếp công trình đó, Bambu Studio tách nhánh từ PrusaSlicer, còn SuperSlicer mở rộng nó bằng các cải tiến do cộng đồng đóng góp. Mỗi dự án đều kế thừa và phát triển thành quả của những người đi trước, đồng thời ghi nhận công lao của họ."
@@ -4788,10 +4776,6 @@ msgstr "OrcaSlicer khởi đầu với cùng tinh thần đó, kế thừa từ 
 # AI Translated
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Ngày nay, OrcaSlicer là phần mềm slice mã nguồn mở được sử dụng rộng rãi nhất và phát triển tích cực nhất trong cộng đồng in 3D. Nhiều đổi mới của nó đã được các phần mềm slice khác áp dụng, khiến nó trở thành động lực thúc đẩy cả ngành."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Bản quyền (C) 2026 OrcaSlicer Pte Ltd. Bảo lưu mọi quyền."
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7732,8 +7716,8 @@ msgstr "Chuẩn bị"
 msgid "Preview"
 msgstr "Xem trước"
 
-msgid "Project"
-msgstr "Dự án"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Có"
@@ -7798,9 +7782,6 @@ msgstr "Khôi phục các cài đặt sẵn filament đã bị bản cập nhậ
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "Trung tâm khắc phục sự cố"
-
-msgid "Open Network Test"
-msgstr "Mở kiểm tra mạng"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -8104,22 +8085,6 @@ msgstr "Mở Speed Dial"
 msgid "Preset Bundle"
 msgstr "Gói cài đặt sẵn"
 
-# AI Translated
-msgid "Sync Presets"
-msgstr "Đồng bộ cài đặt sẵn"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Kéo về và áp dụng các cài đặt sẵn mới nhất từ OrcaCloud"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "Bạn phải đăng nhập để đồng bộ cài đặt sẵn từ cloud."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "Đang đồng bộ cài đặt sẵn từ cloud…"
-
 msgid "Help"
 msgstr "Trợ giúp"
 
@@ -8141,22 +8106,6 @@ msgstr "Hiệu chỉnh tốc độ lưu lượng"
 
 msgid "Retraction"
 msgstr "Rút"
-
-msgid "Cornering"
-msgstr "Vào góc"
-
-# AI Translated
-msgid "Cornering calibration"
-msgstr "Hiệu chỉnh vào cua"
-
-msgid "Input Shaping Frequency"
-msgstr "Tần số Input Shaping"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Hệ số giảm chấn/zeta Input Shaping"
-
-msgid "Input Shaping"
-msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8676,6 +8625,9 @@ msgstr "Liên kết với mã Pin"
 # AI Translated
 msgid "Bind with Access Code"
 msgstr "Liên kết bằng Mã truy cập"
+
+msgid "Bind with IP"
+msgstr ""
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -9202,18 +9154,6 @@ msgid "Retraction Calibration"
 msgstr "Hiệu chỉnh rút"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Hiệu chỉnh vào cua"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Hiệu chỉnh tần số Input Shaping"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Hiệu chỉnh giảm chấn Input Shaping"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "Hiệu chỉnh VFA"
 
@@ -9354,10 +9294,6 @@ msgid "Open Preset Bundle"
 msgstr "Mở gói cài đặt sẵn"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Đăng nhập để đồng bộ cài đặt sẵn."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Xuất tất cả vật thể thành các STL"
 
@@ -9392,10 +9328,6 @@ msgstr "Mở Plugin"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Làm mới plugin"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Cài đặt plugin"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10680,6 +10612,9 @@ msgstr ""
 "Đã phát hiện các vấn đề sau của chế độ song song IDEX/IQEX:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 # AI Translated
 msgid "Network plug-in switched successfully."
 msgstr "Đã chuyển plug-in mạng thành công."
@@ -11061,21 +10996,12 @@ msgstr "Trang thiết bị"
 msgid "Synchronize AMS Filament Information"
 msgstr "Đồng bộ thông tin filament trong AMS"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Các plugin OrcaCloud mà cài đặt sẵn hiện tại yêu cầu chưa được cài đặt:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Cài đặt plugin"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "Thiếu các plugin cục bộ mà cài đặt sẵn hiện tại yêu cầu:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Tìm trên OrcaCloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -11409,6 +11335,9 @@ msgstr "Thư mục tải xuống"
 # AI Translated
 msgid "Target folder for downloaded items"
 msgstr "Thư mục đích cho các mục đã tải xuống"
+
+msgid "Project"
+msgstr "Dự án"
 
 msgid "Load All"
 msgstr "Tải tất cả"
@@ -12081,49 +12010,14 @@ msgid "Draw the toolpaths of filaments whose color is partly transparent as see-
 msgstr "Vẽ các đường công cụ của những filament có màu trong suốt một phần ở dạng nhìn xuyên qua được, giống cách chế độ xem 3D vẽ các vật thể của chúng. Tắt để vẽ mọi filament không trong suốt."
 
 # AI Translated
-msgid "Login region"
-msgstr "Khu vực đăng nhập"
-
-# AI Translated
-msgid "Stealth mode"
-msgstr "Chế độ ẩn danh"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Orca Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này.\n"
-"\n"
-"Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Orca Cloud."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Ẩn bảng đăng nhập bên cạnh"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "Ẩn bảng đăng nhập bên cạnh trên trang chủ."
-
-# AI Translated
 msgid "Network test"
 msgstr "Kiểm tra mạng"
 
 msgid "Test"
 msgstr "Kiểm tra"
 
-# AI Translated
-msgid "Cloud Providers"
-msgstr "Nhà cung cấp cloud"
-
-# AI Translated
-msgid "Enable Bambu Cloud"
-msgstr "Bật Bambu Cloud"
-
-# AI Translated
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Cho phép đăng nhập Bambu Cloud song song với Orca Cloud. Khi bật, một mục đăng nhập Bambu sẽ xuất hiện trên trang chủ."
+msgid "Open Network Test"
+msgstr "Mở kiểm tra mạng"
 
 # AI Translated
 msgid "Update & sync"
@@ -12131,9 +12025,6 @@ msgstr "Cập nhật & đồng bộ"
 
 msgid "Check for stable updates only"
 msgstr "Chỉ kiểm tra cập nhật ổn định"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Tự động đồng bộ preset người dùng (Máy in/Filament/Quy trình)"
 
 # AI Translated
 msgid "Filament sync mode"
@@ -12148,17 +12039,6 @@ msgstr "Sợi và Màu sắc"
 
 msgid "Color only"
 msgstr "Chỉ màu"
-
-msgid "Update built-in presets automatically."
-msgstr "Cập nhật preset tích hợp tự động."
-
-# AI Translated
-msgid "Use encrypted file for token storage"
-msgstr "Dùng file mã hóa để lưu token"
-
-# AI Translated
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Lưu token xác thực trong một file mã hóa thay vì kho khóa của hệ thống. (Cần khởi động lại)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -15675,6 +15555,9 @@ msgstr "Đã xác minh IP và Mã truy cập! Bạn có thể đóng cửa sổ"
 msgid "connecting..."
 msgstr "đang kết nối..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Đang kết nối với máy in... Hộp thoại sẽ đóng sau"
+
 msgid "Failed to connect to printer."
 msgstr "Không thể kết nối với máy in."
 
@@ -15686,9 +15569,6 @@ msgstr "Máy in đã được liên kết."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "Chế độ máy in không đúng, vui lòng chuyển sang chỉ LAN."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Đang kết nối với máy in... Hộp thoại sẽ đóng sau"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Kết nối thất bại, vui lòng kiểm tra lại IP và mã truy cập"
@@ -37262,9 +37142,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Sự kiện"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Hãy nhập đường dẫn tuyệt đối trên máy tính này. Thêm /* vào cuối để bao gồm thư mục đó và mọi thứ bên dưới nó; không chấp nhận ký tự đại diện nào khác. Quyền đọc/ghi được cấp có thể tạo file qua open(), nhưng không bao gồm các sự kiện tạo hoặc xóa như os.mkdir và os.remove. Nếu không có \"Toàn quyền truy cập\", mỗi sự kiện như vậy bên ngoài các thư mục được phép đều cần được phê duyệt riêng, và sự phê duyệt đó không bao giờ được lưu. Khi plugin chạy nền, các sự kiện này bị từ chối mà không hỏi."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -37297,10 +37176,6 @@ msgstr "Hãy nhập danh mục và sự kiện, ngăn cách bằng dấu hai ch�
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Toàn quyền truy cập"
 
 # AI Translated
 msgid "File system"
@@ -37347,18 +37222,6 @@ msgstr "Hệ thống file: Đọc"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Hệ thống file: Đọc và ghi"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "\"Toàn quyền truy cập\" bỏ qua các kiểm tra quyền. Plugin có thể đọc và ghi hầu hết các file mà bạn có thể truy cập; việc sửa đổi file khởi động hoặc file ứng dụng có thể cho phép mã chạy ngoài các kiểm tra này. Truy cập trực tiếp từ Python vào các đường dẫn cấu hình, bí mật, chứng chỉ và trạng thái cài đặt của OrcaSlicer vẫn bị chặn, nhưng các tiến trình con không bị hạn chế."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "Tính năng chỉnh sửa danh sách quyền bị tắt khi \"Toàn quyền truy cập\" đang bật."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "Trạng thái \"Toàn quyền truy cập\" không khả dụng."
 
 # AI Translated
 msgid "No values added."
@@ -37518,21 +37381,6 @@ msgid "Refreshing plugins data"
 msgstr "Đang làm mới dữ liệu plugin"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"Bật \"Toàn quyền truy cập\" cho \"%s\"?\n"
-"\n"
-"\"Toàn quyền truy cập\" tắt audit quyền đối với plugin này: các quyền về hệ thống file, mạng, tiến trình, luồng và sự kiện của plugin không còn được kiểm tra. Plugin có thể đọc và ghi hầu hết các file mà tài khoản người dùng của bạn có thể truy cập, bao gồm script khởi động, khóa SSH và bản cài đặt OrcaSlicer có thể ghi. Việc sửa đổi file khởi động hoặc file ứng dụng có thể cho phép mã chạy ngoài các kiểm tra này. Truy cập trực tiếp từ Python vào các đường dẫn cấu hình, bí mật, chứng chỉ và trạng thái cài đặt của OrcaSlicer vẫn bị chặn, nhưng các tiến trình con không bị hạn chế. \"Toàn quyền truy cập\" không phải là sandbox.\n"
-"\n"
-"Chỉ bật tùy chọn này cho plugin mà bạn tin cậy."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Yêu cầu lưu quyền không hợp lệ."
 
@@ -37571,6 +37419,19 @@ msgstr "Không tìm thấy tệp kê khai (manifest) của plugin."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "Đang kích hoạt \"%s\"..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -38552,52 +38413,38 @@ msgstr "Yêu cầu quyền của plugin"
 msgid "Plugin permissions"
 msgstr "Quyền của plugin"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"Plugin \"%s\" đã cố thực hiện một thao tác file cần có quyền.\n"
-"\n"
-"Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plugin \"%s\" đã cố tạo file sau:\n"
-"%s\n"
-"\n"
-"Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plugin \"%s\" đã cố xóa file sau:\n"
-"%s\n"
-"\n"
-"Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -39477,6 +39324,242 @@ msgstr "Thời gian ước tính:"
 msgid "Remaining time:"
 msgstr "Thời gian còn lại:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr ""
+
+msgid "Total："
+msgstr ""
+
+msgid "Start："
+msgstr ""
+
+msgid "Estimated："
+msgstr ""
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr ""
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr ""
+
+msgid "Z-Offset"
+msgstr ""
+
+msgid "Cham"
+msgstr ""
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr ""
+
+msgid "Heated Bed"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Quiet"
+msgstr ""
+
+msgid "Turbo"
+msgstr ""
+
+msgid "Shield"
+msgstr ""
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr ""
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr ""
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr ""
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr ""
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr ""
+
+msgid "Connecting to server"
+msgstr ""
+
+msgid "Synchronizing device information"
+msgstr ""
+
+msgid "Synchronizing device information time out"
+msgstr ""
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr ""
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr ""
+
+msgid "The printer is busy on other print job"
+msgstr ""
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr ""
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr ""
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr ""
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr ""
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr ""
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr ""
+
+msgid "An SD card needs to be inserted before printing."
+msgstr ""
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr ""
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr ""
+
+msgid "Cannot send the print job for empty plate"
+msgstr ""
+
+msgid "This printer does not support printing all plates"
+msgstr ""
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr ""
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr ""
+
+msgid "The name is not allowed to start with space character."
+msgstr ""
+
+msgid "The name is not allowed to end with space character."
+msgstr ""
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr ""
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr ""
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39777,6 +39860,232 @@ msgid ""
 msgstr ""
 "Tránh cong vênh\n"
 "Bạn có biết rằng khi in vật liệu dễ cong vênh như ABS, tăng nhiệt độ bàn nóng một cách thích hợp có thể giảm xác suất cong vênh không?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "Kể từ phiên bản 2.4.0, OrcaSlicer đồng bộ hồ sơ người dùng thông qua Orca Cloud thay vì Bambu Cloud.\n"
+#~ "\n"
+#~ "Để di chuyển các hồ sơ hiện có của bạn, hãy đăng nhập vào Orca Cloud và chúng sẽ được chuyển tự động. Để tìm hiểu thêm về cách OrcaSlicer lưu trữ và đồng bộ hồ sơ của bạn, hoặc để di chuyển các cài đặt sẵn theo cách thủ công, hãy xem wiki của chúng tôi.\n"
+#~ "\n"
+#~ "Nếu bạn không sử dụng Bambu Cloud để đồng bộ hồ sơ, thay đổi này không ảnh hưởng đến bạn và bạn có thể bỏ qua thông báo này."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Thay đổi đồng bộ hồ sơ"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "Tìm hiểu thêm"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer dựa trên PrusaSlicer và BambuStudio"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Bản quyền (C) 2026 OrcaSlicer Pte Ltd. Bảo lưu mọi quyền."
+
+# AI Translated
+#~ msgid "Sync Presets"
+#~ msgstr "Đồng bộ cài đặt sẵn"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Kéo về và áp dụng các cài đặt sẵn mới nhất từ OrcaCloud"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "Bạn phải đăng nhập để đồng bộ cài đặt sẵn từ cloud."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Đang đồng bộ cài đặt sẵn từ cloud…"
+
+#~ msgid "Cornering"
+#~ msgstr "Vào góc"
+
+# AI Translated
+#~ msgid "Cornering calibration"
+#~ msgstr "Hiệu chỉnh vào cua"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Tần số Input Shaping"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Hệ số giảm chấn/zeta Input Shaping"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Input Shaping"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Hiệu chỉnh vào cua"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Hiệu chỉnh tần số Input Shaping"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Hiệu chỉnh giảm chấn Input Shaping"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Đăng nhập để đồng bộ cài đặt sẵn."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Cài đặt plugin"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "Các plugin OrcaCloud mà cài đặt sẵn hiện tại yêu cầu chưa được cài đặt:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Cài đặt plugin"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Tìm trên OrcaCloud"
+
+# AI Translated
+#~ msgid "Login region"
+#~ msgstr "Khu vực đăng nhập"
+
+# AI Translated
+#~ msgid "Stealth mode"
+#~ msgstr "Chế độ ẩn danh"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Tùy chọn này tắt toàn bộ tính năng cloud, bao gồm cả đồng bộ hồ sơ Orca Cloud. Người dùng muốn làm việc hoàn toàn ngoại tuyến có thể bật tùy chọn này.\n"
+#~ "\n"
+#~ "Lưu ý: Khi Chế độ ẩn danh được bật, hồ sơ người dùng của bạn sẽ không được sao lưu lên Orca Cloud."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Ẩn bảng đăng nhập bên cạnh"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Ẩn bảng đăng nhập bên cạnh trên trang chủ."
+
+# AI Translated
+#~ msgid "Cloud Providers"
+#~ msgstr "Nhà cung cấp cloud"
+
+# AI Translated
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Bật Bambu Cloud"
+
+# AI Translated
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Cho phép đăng nhập Bambu Cloud song song với Orca Cloud. Khi bật, một mục đăng nhập Bambu sẽ xuất hiện trên trang chủ."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Tự động đồng bộ preset người dùng (Máy in/Filament/Quy trình)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Cập nhật preset tích hợp tự động."
+
+# AI Translated
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Dùng file mã hóa để lưu token"
+
+# AI Translated
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Lưu token xác thực trong một file mã hóa thay vì kho khóa của hệ thống. (Cần khởi động lại)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Hãy nhập đường dẫn tuyệt đối trên máy tính này. Thêm /* vào cuối để bao gồm thư mục đó và mọi thứ bên dưới nó; không chấp nhận ký tự đại diện nào khác. Quyền đọc/ghi được cấp có thể tạo file qua open(), nhưng không bao gồm các sự kiện tạo hoặc xóa như os.mkdir và os.remove. Nếu không có \"Toàn quyền truy cập\", mỗi sự kiện như vậy bên ngoài các thư mục được phép đều cần được phê duyệt riêng, và sự phê duyệt đó không bao giờ được lưu. Khi plugin chạy nền, các sự kiện này bị từ chối mà không hỏi."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Toàn quyền truy cập"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "\"Toàn quyền truy cập\" bỏ qua các kiểm tra quyền. Plugin có thể đọc và ghi hầu hết các file mà bạn có thể truy cập; việc sửa đổi file khởi động hoặc file ứng dụng có thể cho phép mã chạy ngoài các kiểm tra này. Truy cập trực tiếp từ Python vào các đường dẫn cấu hình, bí mật, chứng chỉ và trạng thái cài đặt của OrcaSlicer vẫn bị chặn, nhưng các tiến trình con không bị hạn chế."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "Tính năng chỉnh sửa danh sách quyền bị tắt khi \"Toàn quyền truy cập\" đang bật."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "Trạng thái \"Toàn quyền truy cập\" không khả dụng."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "Bật \"Toàn quyền truy cập\" cho \"%s\"?\n"
+#~ "\n"
+#~ "\"Toàn quyền truy cập\" tắt audit quyền đối với plugin này: các quyền về hệ thống file, mạng, tiến trình, luồng và sự kiện của plugin không còn được kiểm tra. Plugin có thể đọc và ghi hầu hết các file mà tài khoản người dùng của bạn có thể truy cập, bao gồm script khởi động, khóa SSH và bản cài đặt OrcaSlicer có thể ghi. Việc sửa đổi file khởi động hoặc file ứng dụng có thể cho phép mã chạy ngoài các kiểm tra này. Truy cập trực tiếp từ Python vào các đường dẫn cấu hình, bí mật, chứng chỉ và trạng thái cài đặt của OrcaSlicer vẫn bị chặn, nhưng các tiến trình con không bị hạn chế. \"Toàn quyền truy cập\" không phải là sandbox.\n"
+#~ "\n"
+#~ "Chỉ bật tùy chọn này cho plugin mà bạn tin cậy."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "Plugin \"%s\" đã cố thực hiện một thao tác file cần có quyền.\n"
+#~ "\n"
+#~ "Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plugin \"%s\" đã cố tạo file sau:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plugin \"%s\" đã cố xóa file sau:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Thao tác đã bị từ chối. Hãy dùng một vị trí được phép hoặc bật \"Toàn quyền truy cập\" cho plugin này nếu bạn tin cậy nó."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

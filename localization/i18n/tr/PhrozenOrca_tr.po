@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2026-08-21 23:18+0300\n"
 "Last-Translator: GlauTech\n"
 "Language-Team: \n"
@@ -2238,27 +2238,6 @@ msgstr "OrcaSlicer'da işlenmeyen bir istisna oluştu: %1%"
 msgid "Untitled"
 msgstr "İsimsiz"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"OrcaSlicer, 2.4.0 sürümünden itibaren kullanıcı profillerini Bambu Cloud yerine Orca Cloud üzerinden senkronize eder.\n"
-"\n"
-"Mevcut profillerinizi taşımak için Orca Cloud'da oturum açın; profilleriniz otomatik olarak aktarılacaktır. OrcaSlicer'ın profillerinizi nasıl depolayıp senkronize ettiği hakkında daha fazla bilgi edinmek veya ön ayarlarınızı elle taşımak için wiki'mize göz atın.\n"
-"\n"
-"Profilleri senkronize etmek için Bambu Cloud kullanmadıysanız bu değişiklik sizi etkilemez ve bu mesajı güvenle yoksayabilirsiniz."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Profil eşitleme değişikliği"
-
-# AI Translated
-msgid "Learn more"
-msgstr "Daha fazla bilgi"
-
 msgid "Reloading network plug-in..."
 msgstr "Ağ eklentisi yeniden yükleniyor..."
 
@@ -2777,6 +2756,12 @@ msgstr "G-code dosyası seçin:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "URL indirme işlemi başlatılamadı. Hedef klasör ayarlanmamış. Lütfen Yapılandırma Sihirbazı’nda hedef klasörü seçin."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Dosya İçe Aktar"
@@ -4593,8 +4578,8 @@ msgstr "Orca Dilimleyici şu lisansa sahiptir: "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero Genel Kamu Lisansı, sürüm 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer, PrusaSlicer ve BambuStudio’yu temel alır"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Kütüphaneler"
@@ -4612,6 +4597,9 @@ msgstr "Hakkında %s"
 msgid "Build %s"
 msgstr "Derleme %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "Açık kaynaklı dilimleme, iş birliği ve emeğe saygı geleneği üzerine kuruludur. Alessandro Ranellucci ve RepRap topluluğu tarafından geliştirilen Slic3r temeli attı. Prusa Research'ün PrusaSlicer'ı bu çalışmanın üzerine inşa edildi, Bambu Studio PrusaSlicer'dan çatallandı ve SuperSlicer topluluk odaklı geliştirmelerle onu genişletti. Her proje, kendisinden öncekilerin emeğini ileriye taşıdı ve öncüllerinin hakkını teslim etti."
@@ -4623,10 +4611,6 @@ msgstr "OrcaSlicer da aynı ruhla, PrusaSlicer, BambuStudio, SuperSlicer ve Cura
 # AI Translated
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Bugün OrcaSlicer, 3D baskı topluluğunda en yaygın kullanılan ve en etkin geliştirilen açık kaynaklı dilimleyicidir. Yeniliklerinin birçoğu diğer dilimleyiciler tarafından da benimsendi ve bu da onu tüm sektör için itici bir güç haline getirdi."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Telif Hakkı (C) 2026 OrcaSlicer Pte Ltd. Tüm hakları saklıdır."
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7297,8 +7281,8 @@ msgstr "Hazırlık"
 msgid "Preview"
 msgstr "Ön İzleme"
 
-msgid "Project"
-msgstr "Proje"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Evet"
@@ -7361,9 +7345,6 @@ msgstr "Bir profil güncellemesinin oluşturuldukları yazıcılardan kaldırdı
 
 msgid "Troubleshoot Center"
 msgstr "Sorun giderme merkezi"
-
-msgid "Open Network Test"
-msgstr "Ağ testini aç"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7661,21 +7642,6 @@ msgstr "Hızlı Erişim'i Aç"
 msgid "Preset Bundle"
 msgstr "Ön ayar paketi"
 
-msgid "Sync Presets"
-msgstr "Ön ayarları eşitle"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "En son ön ayarları OrcaCloud'dan çekip uygula"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "Ön ayarları buluttan eşitlemek için giriş yapmış olmanız gerekir."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "Ön ayarlar buluttan eşitleniyor…"
-
 msgid "Help"
 msgstr "Yardım"
 
@@ -7697,21 +7663,6 @@ msgstr "Akış Hızı Kalibrasyonu"
 
 msgid "Retraction"
 msgstr "Geri çekme"
-
-msgid "Cornering"
-msgstr "Köşe dönüşü"
-
-msgid "Cornering calibration"
-msgstr "Viraj kalibrasyonu"
-
-msgid "Input Shaping Frequency"
-msgstr "Input shaping frekansı"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Input shaping sönümleme/zeta faktörü"
-
-msgid "Input Shaping"
-msgstr "Input shaping"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8210,6 +8161,9 @@ msgstr "Pin Koduyla Bağla"
 
 msgid "Bind with Access Code"
 msgstr "Erişim Kodu ile Bağla"
+
+msgid "Bind with IP"
+msgstr ""
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -8713,18 +8667,6 @@ msgid "Retraction Calibration"
 msgstr "Geri Çekme Kalibrasyonu"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Viraj Kalibrasyonu"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Input Shaping Frekans Kalibrasyonu"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Input Shaping Sönümleme Kalibrasyonu"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA Kalibrasyonu"
 
@@ -8865,10 +8807,6 @@ msgid "Open Preset Bundle"
 msgstr "Ön Ayar Paketini Aç"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Ön ayarları senkronize etmek için oturum açın."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Tüm Nesneleri Ayrı STL'ler Olarak Dışa Aktar"
 
@@ -8903,10 +8841,6 @@ msgstr "Eklentileri Aç"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Eklentileri Yenile"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Eklenti Yükle"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10143,6 +10077,9 @@ msgstr ""
 "Aşağıdaki IDEX/IQEX paralel mod sorunları tespit edildi:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr "Ağ eklentisi başarıyla değiştirildi."
 
@@ -10509,21 +10446,12 @@ msgstr "Cihaz Sayfası"
 msgid "Synchronize AMS Filament Information"
 msgstr "AMS Filament Bilgilerini Senkronize Etme"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Geçerli ön ayarın gerektirdiği OrcaCloud eklentileri yüklü değil:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Eklentileri Yükle"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "Geçerli ön ayarın gerektirdiği yerel eklentiler eksik:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "OrcaCloud'da bul"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -10831,6 +10759,9 @@ msgstr "İndirilenler klasörü"
 
 msgid "Target folder for downloaded items"
 msgstr "İndirilen öğeler için hedef klasör"
+
+msgid "Project"
+msgstr "Proje"
 
 msgid "Load All"
 msgstr "Tümünü Yükle"
@@ -11472,30 +11403,6 @@ msgstr "Yarı saydam filamentler"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "Rengi kısmen saydam olan filamentlerin takımyollarını, 3D görünümde nesnelerinin çizildiği gibi saydam çizer. Her filamenti opak çizmek için kapatın."
 
-msgid "Login region"
-msgstr "Giriş bölgesi"
-
-msgid "Stealth mode"
-msgstr "Gizli mod"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Bu, Orca Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir.\n"
-"\n"
-"Not: Gizli Mod etkinken kullanıcı profilleriniz Orca Cloud'a yedeklenmez."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Giriş yan panelini gizle"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "Ana sayfadaki giriş yan panelini gizler."
-
 msgid "Network test"
 msgstr "Ağ testi"
 
@@ -11503,26 +11410,14 @@ msgstr "Ağ testi"
 msgid "Test"
 msgstr "Test"
 
-# AI Translated
-msgid "Cloud Providers"
-msgstr "Bulut Sağlayıcıları"
-
-# AI Translated
-msgid "Enable Bambu Cloud"
-msgstr "Bambu Cloud'u etkinleştir"
-
-# AI Translated
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Orca Cloud'un yanı sıra Bambu Cloud'a giriş yapılmasına izin verir. Etkinleştirildiğinde ana sayfada bir Bambu giriş bölümü görünür."
+msgid "Open Network Test"
+msgstr "Ağ testini aç"
 
 msgid "Update & sync"
 msgstr "Güncelle ve Senkronize Et"
 
 msgid "Check for stable updates only"
 msgstr "Yalnızca kararlı güncellemeleri kontrol edin"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Kullanıcı ön ayarları otomatik senkronizasyon (Yazıcı/Filament/İşlem)"
 
 msgid "Filament sync mode"
 msgstr "Filament senkronizasyon modu"
@@ -11535,15 +11430,6 @@ msgstr "Filament ve Renk"
 
 msgid "Color only"
 msgstr "Yalnızca renk"
-
-msgid "Update built-in presets automatically."
-msgstr "Yerleşik ön ayarları otomatik olarak güncelleyin."
-
-msgid "Use encrypted file for token storage"
-msgstr "Belirteç depolaması için şifrelenmiş dosyayı kullan"
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Kimlik doğrulama belirteçlerini sistem anahtarlığı yerine şifrelenmiş bir dosyada saklayın. (Yeniden başlatma gerektirir)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -14877,6 +14763,9 @@ msgstr "IP ve Erişim Kodu Doğrulandı! Pencereyi kapatabilirsin"
 msgid "connecting..."
 msgstr "bağlanıyor…"
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Yazıcıya bağlanılıyor… İletişim kutusu daha sonra kapanacaktır"
+
 msgid "Failed to connect to printer."
 msgstr "Yazıcıya bağlanılamadı."
 
@@ -14888,9 +14777,6 @@ msgstr "Yazıcı önceden bağlanmış."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "Yazıcı modu yanlış, lütfen Yalnızca LAN’a geçin."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Yazıcıya bağlanılıyor… İletişim kutusu daha sonra kapanacaktır"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Bağlantı başarısız oldu, lütfen IP'yi ve Erişim Kodunu tekrar kontrol edin"
@@ -36369,9 +36255,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Olaylar"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Bu bilgisayardaki mutlak bir yol girin. Klasörü ve altındaki her şeyi dahil etmek için sonuna /* ekleyin; başka hiçbir joker karakter kabul edilmez. Okuma/yazma izni open() ile dosya oluşturmaya olanak tanır, ancak os.mkdir ve os.remove gibi oluşturma veya silme olaylarını kapsamaz. \"Tam erişim\" olmadan, izin verilen klasörlerin dışındaki bu tür her olay ayrı bir onay gerektirir ve bu onay asla kaydedilmez. Bir eklenti arka planda çalışırken bu olaylar sorulmadan reddedilir."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36404,10 +36289,6 @@ msgstr "Kategori ve olayı Socket:socket.__new__ örneğindeki gibi iki nokta ü
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Tam erişim"
 
 # AI Translated
 msgid "File system"
@@ -36454,18 +36335,6 @@ msgstr "Dosya sistemi: Okuma"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Dosya sistemi: Okuma ve yazma"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "\"Tam erişim\" izin denetimlerini atlar. Eklenti, erişebildiğiniz çoğu dosyayı okuyup yazabilir; başlangıç veya uygulama dosyalarının değiştirilmesi, kodun bu denetimlerin dışında çalışmasına olanak verebilir. OrcaSlicer'ın yapılandırma, gizli bilgi, sertifika ve yükleme durumu yollarına doğrudan Python erişimi engelli kalır, ancak alt işlemler kısıtlanmaz."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "\"Tam erişim\" açıkken izin listesini düzenleme devre dışıdır."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "\"Tam erişim\" durumu kullanılamıyor."
 
 # AI Translated
 msgid "No values added."
@@ -36625,21 +36494,6 @@ msgid "Refreshing plugins data"
 msgstr "Eklenti verileri yenileniyor"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"\"%s\" için \"Tam erişim\" etkinleştirilsin mi?\n"
-"\n"
-"\"Tam erişim\" bu eklenti için izin denetimini kapatır: eklentinin dosya sistemi, ağ, işlem, iş parçacığı ve olay izinleri artık denetlenmez. Eklenti, kullanıcı hesabınızın erişebildiği çoğu dosyayı okuyup yazabilir; buna başlangıç betikleri, SSH anahtarları ve yazılabilir bir OrcaSlicer kurulumu da dahildir. Başlangıç veya uygulama dosyalarının değiştirilmesi, kodun bu denetimlerin dışında çalışmasına olanak verebilir. OrcaSlicer'ın yapılandırma, gizli bilgi, sertifika ve yükleme durumu yollarına doğrudan Python erişimi engelli kalır, ancak alt işlemler kısıtlanmaz. \"Tam erişim\" bir korumalı alan değildir.\n"
-"\n"
-"Bunu yalnızca güvendiğiniz bir eklenti için etkinleştirin."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Geçersiz izin kaydetme isteği."
 
@@ -36678,6 +36532,19 @@ msgstr "Eklenti manifest dosyası bulunamadı."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "\"%s\" aktifleştiriliyor..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -37666,62 +37533,40 @@ msgstr "Eklenti izin isteği"
 msgid "Plugin permissions"
 msgstr "Eklenti izinleri"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"\"%s\" eklentisi izin gerektiren bir dosya işlemi gerçekleştirmeye çalıştı.\n"
-"\n"
-"İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"\"%s\" eklentisi aşağıdaki dosyayı oluşturmaya çalıştı:\n"
-"%s\n"
-"\n"
-"İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 msgstr[1] ""
-"\"%s\" eklentisi aşağıdaki dosyaları oluşturmaya çalıştı:\n"
-"%s\n"
-"\n"
-"İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"\"%s\" eklentisi aşağıdaki dosyayı silmeye çalıştı:\n"
-"%s\n"
-"\n"
-"İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 msgstr[1] ""
-"\"%s\" eklentisi aşağıdaki dosyaları silmeye çalıştı:\n"
-"%s\n"
-"\n"
-"İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -38603,6 +38448,242 @@ msgstr "Tahmini süre:"
 msgid "Remaining time:"
 msgstr "Kalan süre:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Yazdırma İlerlemesi"
+
+msgid "Total："
+msgstr "Toplam:"
+
+msgid "Start："
+msgstr "Başlat:"
+
+msgid "Estimated："
+msgstr "Tahmini:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "Mall modelinin baskısını tamamladınız, \nancak puanlama bilgilerinin senkronizasyonu başarısız oldu."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Manuel ayar"
+
+msgid "Z-Offset"
+msgstr "Z-Ofseti"
+
+msgid "Cham"
+msgstr "Bölme"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Lütfen filament telini yuvaya takın ve bekleme moduna geçene kadar bekleyin"
+
+msgid "Heated Bed"
+msgstr "Isıtmalı yatak"
+
+msgid "Print"
+msgstr "Yazdır"
+
+msgid "Quiet"
+msgstr "Sessiz"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Kalkan"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "Bulut Dilimleme Sırasında önünüzde %s görev var."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Makara\nTutucu"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Yazdırma işini şuraya gönder"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "gönderme tamamlandı"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "Oturum açma hesabı yok, yalnızca LAN modundaki yazıcılar görüntüleniyor"
+
+msgid "Connecting to server"
+msgstr "Sunucuya baglanıyor"
+
+msgid "Synchronizing device information"
+msgstr "Cihaz bilgileri senkronize ediliyor"
+
+msgid "Synchronizing device information time out"
+msgstr "Cihaz bilgilerinin senkronize edilmesi zaman aşımı"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Yazıcı ürün yazılımını güncellerken yazdırma işi gönderilemiyor"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "Yazıcı talimatları yürütüyor. Lütfen bittikten sonra yazdırmayı yeniden başlatın"
+
+msgid "The printer is busy on other print job"
+msgstr "Yazıcı başka bir yazdırma işiyle meşgul"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "%s filamenti AMS yuvası sayısını aşıyor. AMS yuvası atamasını desteklemek için lütfen yazıcının ürün yazılımını güncelleyin."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Filament, AMS yuvalarının sayısını aşıyor. AMS yuvası atamasını desteklemek için lütfen yazıcının ürün yazılımını güncelleyin."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "AMS slot eşlemelerine yönelik filament oluşturulmuştur. Eşleme AMS yuvasını değiştirmek için yukarıdaki filamentlerden birine tıklayabilirsiniz"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Yazdırma işini göndermeden önce eşleme AMS yuvasını belirtmek için lütfen yukarıdaki her filamente tıklayın"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "LAN yoluyla yazdırmadan önce bir SD kartın takılması gerekir."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "Yazıcı ürün yazılımı yalnızca filament => AMS yuvasının sıralı eşlemesini destekler."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Yazdırmadan önce bir SD kartın takılması gerekir."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "Hızlandırılmış çekim kaydetmek için bir SD kartın takılması gerekir."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Yazdırma işi, ürün yazılımının güncellenmesi gereken bir yazıcıya gönderilemiyor."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Boş kalıp için yazdırma işi gönderilemiyor"
+
+msgid "This printer does not support printing all plates"
+msgstr "Bu yazıcı tüm kalıpların yazdırılmasını desteklemiyor"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "Spiral vazo modu etkinleştirildiğinde, I3 yapısına sahip makineler zaman atlamalı videolar oluşturmayacaktır."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "Ad alanı boş bırakılamaz."
+
+msgid "The name is not allowed to start with space character."
+msgstr "Adın boşluk karakteriyle başlamasına izin verilmez."
+
+msgid "The name is not allowed to end with space character."
+msgstr "Adın boşluk karakteriyle bitmesine izin verilmez."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr "1. Adım: Lütfen Orca Slicer ve yazıcınızın aynı LAN’da olduğunu onaylayın."
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Yazıcıya bağlanılıyor"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -38904,6 +38985,236 @@ msgid ""
 msgstr ""
 "Eğilmeyi önleyin\n"
 "ABS gibi bükülmeye yatkın malzemelere baskı yaparken, ısıtma yatağı sıcaklığının uygun şekilde arttırılmasının bükülme olasılığını azaltabileceğini biliyor muydunuz?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "OrcaSlicer, 2.4.0 sürümünden itibaren kullanıcı profillerini Bambu Cloud yerine Orca Cloud üzerinden senkronize eder.\n"
+#~ "\n"
+#~ "Mevcut profillerinizi taşımak için Orca Cloud'da oturum açın; profilleriniz otomatik olarak aktarılacaktır. OrcaSlicer'ın profillerinizi nasıl depolayıp senkronize ettiği hakkında daha fazla bilgi edinmek veya ön ayarlarınızı elle taşımak için wiki'mize göz atın.\n"
+#~ "\n"
+#~ "Profilleri senkronize etmek için Bambu Cloud kullanmadıysanız bu değişiklik sizi etkilemez ve bu mesajı güvenle yoksayabilirsiniz."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Profil eşitleme değişikliği"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "Daha fazla bilgi"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer, PrusaSlicer ve BambuStudio’yu temel alır"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Telif Hakkı (C) 2026 OrcaSlicer Pte Ltd. Tüm hakları saklıdır."
+
+#~ msgid "Sync Presets"
+#~ msgstr "Ön ayarları eşitle"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "En son ön ayarları OrcaCloud'dan çekip uygula"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "Ön ayarları buluttan eşitlemek için giriş yapmış olmanız gerekir."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Ön ayarlar buluttan eşitleniyor…"
+
+#~ msgid "Cornering"
+#~ msgstr "Köşe dönüşü"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "Viraj kalibrasyonu"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Input shaping frekansı"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Input shaping sönümleme/zeta faktörü"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Input shaping"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Viraj Kalibrasyonu"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Input Shaping Frekans Kalibrasyonu"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Input Shaping Sönümleme Kalibrasyonu"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Ön ayarları senkronize etmek için oturum açın."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Eklenti Yükle"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "Geçerli ön ayarın gerektirdiği OrcaCloud eklentileri yüklü değil:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Eklentileri Yükle"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "OrcaCloud'da bul"
+
+#~ msgid "Login region"
+#~ msgstr "Giriş bölgesi"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Gizli mod"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Bu, Orca Cloud profil eşitlemesi dahil tüm bulut özelliklerini devre dışı bırakır. Tamamen çevrimdışı çalışmayı tercih eden kullanıcılar bu seçeneği etkinleştirebilir.\n"
+#~ "\n"
+#~ "Not: Gizli Mod etkinken kullanıcı profilleriniz Orca Cloud'a yedeklenmez."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Giriş yan panelini gizle"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Ana sayfadaki giriş yan panelini gizler."
+
+# AI Translated
+#~ msgid "Cloud Providers"
+#~ msgstr "Bulut Sağlayıcıları"
+
+# AI Translated
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Bambu Cloud'u etkinleştir"
+
+# AI Translated
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Orca Cloud'un yanı sıra Bambu Cloud'a giriş yapılmasına izin verir. Etkinleştirildiğinde ana sayfada bir Bambu giriş bölümü görünür."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Kullanıcı ön ayarları otomatik senkronizasyon (Yazıcı/Filament/İşlem)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Yerleşik ön ayarları otomatik olarak güncelleyin."
+
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Belirteç depolaması için şifrelenmiş dosyayı kullan"
+
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Kimlik doğrulama belirteçlerini sistem anahtarlığı yerine şifrelenmiş bir dosyada saklayın. (Yeniden başlatma gerektirir)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Bu bilgisayardaki mutlak bir yol girin. Klasörü ve altındaki her şeyi dahil etmek için sonuna /* ekleyin; başka hiçbir joker karakter kabul edilmez. Okuma/yazma izni open() ile dosya oluşturmaya olanak tanır, ancak os.mkdir ve os.remove gibi oluşturma veya silme olaylarını kapsamaz. \"Tam erişim\" olmadan, izin verilen klasörlerin dışındaki bu tür her olay ayrı bir onay gerektirir ve bu onay asla kaydedilmez. Bir eklenti arka planda çalışırken bu olaylar sorulmadan reddedilir."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Tam erişim"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "\"Tam erişim\" izin denetimlerini atlar. Eklenti, erişebildiğiniz çoğu dosyayı okuyup yazabilir; başlangıç veya uygulama dosyalarının değiştirilmesi, kodun bu denetimlerin dışında çalışmasına olanak verebilir. OrcaSlicer'ın yapılandırma, gizli bilgi, sertifika ve yükleme durumu yollarına doğrudan Python erişimi engelli kalır, ancak alt işlemler kısıtlanmaz."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "\"Tam erişim\" açıkken izin listesini düzenleme devre dışıdır."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "\"Tam erişim\" durumu kullanılamıyor."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "\"%s\" için \"Tam erişim\" etkinleştirilsin mi?\n"
+#~ "\n"
+#~ "\"Tam erişim\" bu eklenti için izin denetimini kapatır: eklentinin dosya sistemi, ağ, işlem, iş parçacığı ve olay izinleri artık denetlenmez. Eklenti, kullanıcı hesabınızın erişebildiği çoğu dosyayı okuyup yazabilir; buna başlangıç betikleri, SSH anahtarları ve yazılabilir bir OrcaSlicer kurulumu da dahildir. Başlangıç veya uygulama dosyalarının değiştirilmesi, kodun bu denetimlerin dışında çalışmasına olanak verebilir. OrcaSlicer'ın yapılandırma, gizli bilgi, sertifika ve yükleme durumu yollarına doğrudan Python erişimi engelli kalır, ancak alt işlemler kısıtlanmaz. \"Tam erişim\" bir korumalı alan değildir.\n"
+#~ "\n"
+#~ "Bunu yalnızca güvendiğiniz bir eklenti için etkinleştirin."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "\"%s\" eklentisi izin gerektiren bir dosya işlemi gerçekleştirmeye çalıştı.\n"
+#~ "\n"
+#~ "İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "\"%s\" eklentisi aşağıdaki dosyayı oluşturmaya çalıştı:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
+#~ msgstr[1] ""
+#~ "\"%s\" eklentisi aşağıdaki dosyaları oluşturmaya çalıştı:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "\"%s\" eklentisi aşağıdaki dosyayı silmeye çalıştı:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
+#~ msgstr[1] ""
+#~ "\"%s\" eklentisi aşağıdaki dosyaları silmeye çalıştı:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "İşlem reddedildi. İzin verilen bir konum kullanın veya bu eklentiye güveniyorsanız eklenti için \"Tam erişim\" seçeneğini etkinleştirin."
 
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
 #~ msgstr "Alt katman kalınlığını düzenlemek için spiral vazo modunu kapatın ve alt katmanları sıfırın üzerine ayarlayın."

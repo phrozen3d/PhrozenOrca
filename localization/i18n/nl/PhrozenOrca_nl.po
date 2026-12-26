@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2422,27 +2422,6 @@ msgstr "OrcaSlicer kreeg een onbehandelde uitzondering: %1%"
 msgid "Untitled"
 msgstr "Naamloos"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"Sinds versie 2.4.0 synchroniseert OrcaSlicer gebruikersprofielen via Orca Cloud in plaats van Bambu Cloud.\n"
-"\n"
-"Om je bestaande profielen te migreren, log je in bij Orca Cloud en worden ze automatisch overgezet. Raadpleeg onze wiki voor meer informatie over hoe OrcaSlicer je profielen opslaat en synchroniseert, of om je voorinstellingen handmatig te migreren.\n"
-"\n"
-"Als je Bambu Cloud niet gebruikte om profielen te synchroniseren, heeft deze wijziging geen invloed op jou en kun je dit bericht veilig negeren."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Wijziging in profielsynchronisatie"
-
-# AI Translated
-msgid "Learn more"
-msgstr "Meer informatie"
-
 # AI Translated
 msgid "Reloading network plug-in..."
 msgstr "Netwerkplug-in opnieuw laden..."
@@ -2973,6 +2952,12 @@ msgstr "Selecteer een G-code bestand:"
 # AI Translated
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Kan de URL-download niet starten. Er is geen doelmap ingesteld. Kies een doelmap in de configuratiewizard."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Importeer bestand"
@@ -4916,9 +4901,8 @@ msgstr "Orca Slicer is gelicentieerd onder "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero Algemene Openbare Licentie, versie 3"
 
-# AI Translated
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer is gebaseerd op PrusaSlicer en BambuStudio"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Bibliotheken"
@@ -4936,6 +4920,9 @@ msgstr "Over %s"
 msgid "Build %s"
 msgstr "Build %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "Open-source slicen berust op een traditie van samenwerking en naamsvermelding. Slic3r, gemaakt door Alessandro Ranellucci en de RepRap-gemeenschap, legde de basis. PrusaSlicer van Prusa Research bouwde daarop voort, Bambu Studio ontstond als fork van PrusaSlicer, en SuperSlicer breidde het uit met verbeteringen vanuit de gemeenschap. Elk project droeg het werk van zijn voorgangers verder en vermeldde wie eraan voorafging."
@@ -4947,10 +4934,6 @@ msgstr "OrcaSlicer begon in diezelfde geest en putte uit PrusaSlicer, BambuStudi
 # AI Translated
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Vandaag de dag is OrcaSlicer de meest gebruikte en actiefst ontwikkelde open-source slicer in de 3D-printgemeenschap. Veel van zijn innovaties zijn overgenomen door andere slicers, waardoor het een drijvende kracht is voor de hele branche."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd Alle rechten voorbehouden"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7939,9 +7922,8 @@ msgstr "Voorbereiden"
 msgid "Preview"
 msgstr "Voorvertoning"
 
-# AI Translated
-msgid "Project"
-msgstr "Project"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Ja"
@@ -8006,9 +7988,6 @@ msgstr "Filamentvoorinstellingen terugbrengen die door een profielupdate zijn ve
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "Probleemoplossingscentrum"
-
-msgid "Open Network Test"
-msgstr "Open Netwerk Test"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -8328,22 +8307,6 @@ msgstr "Speed Dial openen"
 msgid "Preset Bundle"
 msgstr "Voorinstellingenbundel"
 
-# AI Translated
-msgid "Sync Presets"
-msgstr "Voorinstellingen synchroniseren"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Haal de nieuwste voorinstellingen op uit OrcaCloud en pas ze toe"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "U moet ingelogd zijn om voorinstellingen uit de cloud te synchroniseren."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "Voorinstellingen uit de cloud synchroniseren…"
-
 msgid "Help"
 msgstr "Hulp"
 
@@ -8366,24 +8329,6 @@ msgstr "Flow Rate kalibratie"
 
 msgid "Retraction"
 msgstr "Terugtrekken (retraction)"
-
-msgid "Cornering"
-msgstr "Hoeksnelheid"
-
-# AI Translated
-msgid "Cornering calibration"
-msgstr "Bochtkalibratie"
-
-# AI Translated
-msgid "Input Shaping Frequency"
-msgstr "Input Shaping-frequentie"
-
-# AI Translated
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Input Shaping-demping/zetafactor"
-
-msgid "Input Shaping"
-msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8926,6 +8871,9 @@ msgstr "Koppelen met pincode"
 msgid "Bind with Access Code"
 msgstr "Koppelen met toegangscode"
 
+msgid "Bind with IP"
+msgstr ""
+
 msgctxt "Quit_Switching"
 msgid "Quit"
 msgstr "Afsluiten"
@@ -9460,18 +9408,6 @@ msgid "Retraction Calibration"
 msgstr "Kalibratie van terugtrekken"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Bochtkalibratie"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Input Shaping-frequentiekalibratie"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Input Shaping-dempingskalibratie"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA-kalibratie"
 
@@ -9612,10 +9548,6 @@ msgid "Open Preset Bundle"
 msgstr "Voorinstellingenbundel openen"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Meld u aan om voorinstellingen te synchroniseren."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Alle objecten exporteren als STL's"
 
@@ -9650,10 +9582,6 @@ msgstr "Plug-ins openen"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Plug-ins vernieuwen"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Plug-in installeren"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10972,6 +10900,9 @@ msgstr ""
 "De volgende aandachtspunten voor de IDEX/IQEX-parallelle modus zijn gedetecteerd:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 # AI Translated
 msgid "Network plug-in switched successfully."
 msgstr "De netwerkplug-in is met succes gewisseld."
@@ -11364,21 +11295,12 @@ msgstr "Apparaatpagina"
 msgid "Synchronize AMS Filament Information"
 msgstr "AMS-filamentinformatie synchroniseren"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "De OrcaCloud-plug-ins die de huidige voorinstelling vereist, zijn niet geïnstalleerd:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Plug-ins installeren"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "De lokale plug-ins die de huidige voorinstelling vereist, ontbreken:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Zoeken op OrcaCloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -11712,6 +11634,10 @@ msgstr "Downloadmap"
 # AI Translated
 msgid "Target folder for downloaded items"
 msgstr "Doelmap voor gedownloade items"
+
+# AI Translated
+msgid "Project"
+msgstr "Project"
 
 # AI Translated
 msgid "Load All"
@@ -12390,30 +12316,6 @@ msgstr "Doorschijnende filamenten"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "Teken de toolpaths van filamenten met een deels transparante kleur doorzichtig, zoals de 3D-weergave hun objecten tekent. Schakel dit uit om elk filament ondoorzichtig te tekenen."
 
-msgid "Login region"
-msgstr "Inlogregio"
-
-msgid "Stealth mode"
-msgstr "Stealth modus"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Hiermee worden alle cloudfuncties uitgeschakeld, inclusief het synchroniseren van Orca Cloud-profielen. Gebruikers die volledig offline willen werken, kunnen deze optie inschakelen.\n"
-"\n"
-"Let op: wanneer de Stealth-modus is ingeschakeld, worden uw gebruikersprofielen niet geback-upt naar Orca Cloud."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Zijpaneel voor inloggen verbergen"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "Verberg het zijpaneel voor inloggen op de startpagina."
-
 msgid "Network test"
 msgstr "Netwerktest"
 
@@ -12421,17 +12323,8 @@ msgstr "Netwerktest"
 msgid "Test"
 msgstr "Test"
 
-# AI Translated
-msgid "Cloud Providers"
-msgstr "Cloudaanbieders"
-
-# AI Translated
-msgid "Enable Bambu Cloud"
-msgstr "Bambu Cloud inschakelen"
-
-# AI Translated
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Sta inloggen op Bambu Cloud naast Orca Cloud toe. Indien ingeschakeld verschijnt er een Bambu-inlogsectie op de startpagina."
+msgid "Open Network Test"
+msgstr "Open Netwerk Test"
 
 # AI Translated
 msgid "Update & sync"
@@ -12439,9 +12332,6 @@ msgstr "Bijwerken en synchroniseren"
 
 msgid "Check for stable updates only"
 msgstr "Alleen op stabiele updates controleren"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Gebruikersvoorinstellingen automatisch synchroniseren (printer/filament/proces)"
 
 # AI Translated
 msgid "Filament sync mode"
@@ -12458,17 +12348,6 @@ msgstr "Filament en kleur"
 # AI Translated
 msgid "Color only"
 msgstr "Alleen kleur"
-
-msgid "Update built-in presets automatically."
-msgstr "Ingebouwde voorinstellingen automatisch bijwerken."
-
-# AI Translated
-msgid "Use encrypted file for token storage"
-msgstr "Versleuteld bestand gebruiken voor tokenopslag"
-
-# AI Translated
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Sla verificatietokens op in een versleuteld bestand in plaats van in de systeemsleutelbos. (Vereist herstart)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -16043,6 +15922,10 @@ msgid "connecting..."
 msgstr "verbinden..."
 
 # AI Translated
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Verbinding maken met de printer... Het dialoogvenster sluit later"
+
+# AI Translated
 msgid "Failed to connect to printer."
 msgstr "Verbinden met de printer is mislukt."
 
@@ -16057,10 +15940,6 @@ msgstr "De printer is al gekoppeld."
 # AI Translated
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "De printermodus is onjuist; schakel over naar Alleen LAN."
-
-# AI Translated
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Verbinding maken met de printer... Het dialoogvenster sluit later"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Verbinding mislukt, controleer IP en toegangscode opnieuw"
@@ -38474,9 +38353,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Gebeurtenissen"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Voer een absoluut pad op deze computer in. Voeg /* aan het einde toe om de map en alles daaronder op te nemen; andere jokertekens worden niet geaccepteerd. Met een lees-/schrijfmachtiging kunnen bestanden worden aangemaakt via open(), maar aanmaak- of verwijdergebeurtenissen zoals os.mkdir en os.remove vallen er niet onder. Zonder \"Volledige toegang\" heeft elke zulke gebeurtenis buiten toegestane mappen een eigen goedkeuring nodig, die nooit wordt opgeslagen. Wanneer een plug-in op de achtergrond draait, worden deze gebeurtenissen zonder te vragen geweigerd."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -38509,10 +38387,6 @@ msgstr "Voer een categorie en gebeurtenis in, gescheiden door een dubbele punt, 
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Volledige toegang"
 
 # AI Translated
 msgid "File system"
@@ -38559,18 +38433,6 @@ msgstr "Bestandssysteem: lezen"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Bestandssysteem: lezen en schrijven"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "\"Volledige toegang\" omzeilt machtigingscontroles. De plug-in kan de meeste bestanden lezen en schrijven waartoe u toegang hebt; door opstart- of applicatiebestanden te wijzigen kan code buiten deze controles worden uitgevoerd. Directe Python-toegang tot de configuratie-, geheimen-, certificaat- en installatiestatuspaden van OrcaSlicer blijft geblokkeerd, maar subprocessen worden niet beperkt."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "Het bewerken van de machtigingenlijst is uitgeschakeld zolang \"Volledige toegang\" is ingeschakeld."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "De status van \"Volledige toegang\" is niet beschikbaar."
 
 # AI Translated
 msgid "No values added."
@@ -38730,21 +38592,6 @@ msgid "Refreshing plugins data"
 msgstr "Plug-ingegevens vernieuwen"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"\"Volledige toegang\" inschakelen voor \"%s\"?\n"
-"\n"
-"\"Volledige toegang\" schakelt de machtigingsaudit voor deze plug-in uit: de machtigingen voor bestandssysteem, netwerk, processen, threads en gebeurtenissen worden niet meer gecontroleerd. De plug-in kan de meeste bestanden lezen en schrijven waartoe uw gebruikersaccount toegang heeft, waaronder opstartscripts, SSH-sleutels en een beschrijfbare OrcaSlicer-installatie. Door opstart- of applicatiebestanden te wijzigen kan code buiten deze controles worden uitgevoerd. Directe Python-toegang tot de configuratie-, geheimen-, certificaat- en installatiestatuspaden van OrcaSlicer blijft geblokkeerd, maar subprocessen worden niet beperkt. \"Volledige toegang\" is geen sandbox.\n"
-"\n"
-"Schakel dit alleen in voor een plug-in die u vertrouwt."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Ongeldig verzoek om machtigingen op te slaan."
 
@@ -38783,6 +38630,19 @@ msgstr "Plug-inmanifest is niet gevonden."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "\"%s\" activeren..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -39791,62 +39651,40 @@ msgstr "Toestemmingsverzoek van plug-in"
 msgid "Plugin permissions"
 msgstr "Plug-intoestemmingen"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"Plug-in \"%s\" probeerde een bestandsbewerking uit te voeren waarvoor een machtiging vereist is.\n"
-"\n"
-"De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plug-in \"%s\" probeerde het volgende bestand aan te maken:\n"
-"%s\n"
-"\n"
-"De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 msgstr[1] ""
-"Plug-in \"%s\" probeerde de volgende bestanden aan te maken:\n"
-"%s\n"
-"\n"
-"De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plug-in \"%s\" probeerde het volgende bestand te verwijderen:\n"
-"%s\n"
-"\n"
-"De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 msgstr[1] ""
-"Plug-in \"%s\" probeerde de volgende bestanden te verwijderen:\n"
-"%s\n"
-"\n"
-"De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -40726,6 +40564,242 @@ msgstr "Geschatte tijd:"
 msgid "Remaining time:"
 msgstr "Resterende tijd:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Print voortgang"
+
+msgid "Total："
+msgstr "Totaal:"
+
+msgid "Start："
+msgstr "Starten:"
+
+msgid "Estimated："
+msgstr "Geschat:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr ""
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Handmatige aanpassing"
+
+msgid "Z-Offset"
+msgstr "Z-offset"
+
+msgid "Cham"
+msgstr "Kamer"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Steek de filamentdraad in de gleuf en wacht tot deze stand-by staat"
+
+msgid "Heated Bed"
+msgstr "Verwarmingsbed"
+
+msgid "Print"
+msgstr "Afdrukken"
+
+msgid "Quiet"
+msgstr "Stil"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Schild"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr ""
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Spoel-\nhouder"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Stuur de printtaak naar"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "versturen gelukt"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "Geen login-account, alleen printers in LAN-modus worden weergegeven"
+
+msgid "Connecting to server"
+msgstr "Verbinding maken met server"
+
+msgid "Synchronizing device information"
+msgstr "Informatie over het apparaat synchroniseren"
+
+msgid "Synchronizing device information time out"
+msgstr "Time-out tijdens synchronisatie van apparaatinformatie"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Kan geen printopdracht verzenden terwijl de printer bezig is met het updaten van de firmware"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "De printer is instructies aan het uitvoeren. Begin opnieuw met printen nadat dit is voltooid"
+
+msgid "The printer is busy on other print job"
+msgstr "De printer is bezig met een andere printtaak"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Filament %s overschrijdt het aantal AMS-sleuven. Update de firmware van de printer om de toewijzing van AMS-sleuven te ondersteunen."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Het filament overschrijdt het aantal AMS-sleuven. Update de firmware van de printer om de toewijzing van AMS-sleuven te ondersteunen."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "De toewijzingen van filamenten aan AMS-slots zijn vastgesteld. U kunt op een filament hierboven klikken om de toewijzing van het AMS slot te wijzigen"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Klik op elk filament hierboven om de bijbehorende AMS-sleuf op te geven voordat u de printopdracht verzendt"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "Er moet een MicroSD-kaart worden geplaatst voordat er via LAN kan worden afgedrukt."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "De firmware van de printer ondersteunt alleen sequentiële toewijzing van filament => AMS-sleuf."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Er moet een MicroSD-kaart worden geplaatst voordat u kunt afdrukken."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "Er moet een MicroSD-kaart worden geplaatst om een timelapse op te nemen."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Kan de printopdracht niet naar een printer sturen waarvan de firmware moet worden bijgewerkt."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Kan geen afdruktaak verzenden voor een lege plaat"
+
+msgid "This printer does not support printing all plates"
+msgstr "Deze printer biedt geen ondersteuning voor het afdrukken van alle platen"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr ""
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "Het is niet toegestaand om de naam leeg te laten."
+
+msgid "The name is not allowed to start with space character."
+msgstr "Het is niet toegestaan om een naam met een spatie te laten beginnen."
+
+msgid "The name is not allowed to end with space character."
+msgstr "Het is niet toegestaan om een naam met een spatie te laten eindigen."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr ""
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Verbinding maken met printer"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -41026,6 +41100,243 @@ msgid ""
 msgstr ""
 "Kromtrekken voorkomen\n"
 "Wist je dat bij het printen van materialen die gevoelig zijn voor kromtrekken, zoals ABS, een juiste verhoging van de temperatuur van het warmtebed de kans op kromtrekken kan verkleinen?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "Sinds versie 2.4.0 synchroniseert OrcaSlicer gebruikersprofielen via Orca Cloud in plaats van Bambu Cloud.\n"
+#~ "\n"
+#~ "Om je bestaande profielen te migreren, log je in bij Orca Cloud en worden ze automatisch overgezet. Raadpleeg onze wiki voor meer informatie over hoe OrcaSlicer je profielen opslaat en synchroniseert, of om je voorinstellingen handmatig te migreren.\n"
+#~ "\n"
+#~ "Als je Bambu Cloud niet gebruikte om profielen te synchroniseren, heeft deze wijziging geen invloed op jou en kun je dit bericht veilig negeren."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Wijziging in profielsynchronisatie"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "Meer informatie"
+
+# AI Translated
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer is gebaseerd op PrusaSlicer en BambuStudio"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd Alle rechten voorbehouden"
+
+# AI Translated
+#~ msgid "Sync Presets"
+#~ msgstr "Voorinstellingen synchroniseren"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Haal de nieuwste voorinstellingen op uit OrcaCloud en pas ze toe"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "U moet ingelogd zijn om voorinstellingen uit de cloud te synchroniseren."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Voorinstellingen uit de cloud synchroniseren…"
+
+#~ msgid "Cornering"
+#~ msgstr "Hoeksnelheid"
+
+# AI Translated
+#~ msgid "Cornering calibration"
+#~ msgstr "Bochtkalibratie"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Input Shaping-frequentie"
+
+# AI Translated
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Input Shaping-demping/zetafactor"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Input Shaping"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Bochtkalibratie"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Input Shaping-frequentiekalibratie"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Input Shaping-dempingskalibratie"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Meld u aan om voorinstellingen te synchroniseren."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Plug-in installeren"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "De OrcaCloud-plug-ins die de huidige voorinstelling vereist, zijn niet geïnstalleerd:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Plug-ins installeren"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Zoeken op OrcaCloud"
+
+#~ msgid "Login region"
+#~ msgstr "Inlogregio"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Stealth modus"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Hiermee worden alle cloudfuncties uitgeschakeld, inclusief het synchroniseren van Orca Cloud-profielen. Gebruikers die volledig offline willen werken, kunnen deze optie inschakelen.\n"
+#~ "\n"
+#~ "Let op: wanneer de Stealth-modus is ingeschakeld, worden uw gebruikersprofielen niet geback-upt naar Orca Cloud."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Zijpaneel voor inloggen verbergen"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Verberg het zijpaneel voor inloggen op de startpagina."
+
+# AI Translated
+#~ msgid "Cloud Providers"
+#~ msgstr "Cloudaanbieders"
+
+# AI Translated
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Bambu Cloud inschakelen"
+
+# AI Translated
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Sta inloggen op Bambu Cloud naast Orca Cloud toe. Indien ingeschakeld verschijnt er een Bambu-inlogsectie op de startpagina."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Gebruikersvoorinstellingen automatisch synchroniseren (printer/filament/proces)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Ingebouwde voorinstellingen automatisch bijwerken."
+
+# AI Translated
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Versleuteld bestand gebruiken voor tokenopslag"
+
+# AI Translated
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Sla verificatietokens op in een versleuteld bestand in plaats van in de systeemsleutelbos. (Vereist herstart)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Voer een absoluut pad op deze computer in. Voeg /* aan het einde toe om de map en alles daaronder op te nemen; andere jokertekens worden niet geaccepteerd. Met een lees-/schrijfmachtiging kunnen bestanden worden aangemaakt via open(), maar aanmaak- of verwijdergebeurtenissen zoals os.mkdir en os.remove vallen er niet onder. Zonder \"Volledige toegang\" heeft elke zulke gebeurtenis buiten toegestane mappen een eigen goedkeuring nodig, die nooit wordt opgeslagen. Wanneer een plug-in op de achtergrond draait, worden deze gebeurtenissen zonder te vragen geweigerd."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Volledige toegang"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "\"Volledige toegang\" omzeilt machtigingscontroles. De plug-in kan de meeste bestanden lezen en schrijven waartoe u toegang hebt; door opstart- of applicatiebestanden te wijzigen kan code buiten deze controles worden uitgevoerd. Directe Python-toegang tot de configuratie-, geheimen-, certificaat- en installatiestatuspaden van OrcaSlicer blijft geblokkeerd, maar subprocessen worden niet beperkt."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "Het bewerken van de machtigingenlijst is uitgeschakeld zolang \"Volledige toegang\" is ingeschakeld."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "De status van \"Volledige toegang\" is niet beschikbaar."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "\"Volledige toegang\" inschakelen voor \"%s\"?\n"
+#~ "\n"
+#~ "\"Volledige toegang\" schakelt de machtigingsaudit voor deze plug-in uit: de machtigingen voor bestandssysteem, netwerk, processen, threads en gebeurtenissen worden niet meer gecontroleerd. De plug-in kan de meeste bestanden lezen en schrijven waartoe uw gebruikersaccount toegang heeft, waaronder opstartscripts, SSH-sleutels en een beschrijfbare OrcaSlicer-installatie. Door opstart- of applicatiebestanden te wijzigen kan code buiten deze controles worden uitgevoerd. Directe Python-toegang tot de configuratie-, geheimen-, certificaat- en installatiestatuspaden van OrcaSlicer blijft geblokkeerd, maar subprocessen worden niet beperkt. \"Volledige toegang\" is geen sandbox.\n"
+#~ "\n"
+#~ "Schakel dit alleen in voor een plug-in die u vertrouwt."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "Plug-in \"%s\" probeerde een bestandsbewerking uit te voeren waarvoor een machtiging vereist is.\n"
+#~ "\n"
+#~ "De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plug-in \"%s\" probeerde het volgende bestand aan te maken:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
+#~ msgstr[1] ""
+#~ "Plug-in \"%s\" probeerde de volgende bestanden aan te maken:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plug-in \"%s\" probeerde het volgende bestand te verwijderen:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
+#~ msgstr[1] ""
+#~ "Plug-in \"%s\" probeerde de volgende bestanden te verwijderen:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "De bewerking is geweigerd. Gebruik een toegestane locatie of schakel \"Volledige toegang\" in voor deze plug-in als u deze vertrouwt."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

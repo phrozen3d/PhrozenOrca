@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2025-06-02 17:12+0900\n"
 "Last-Translator: crwusiz <crwusiz@gmail.com>\n"
 "Language-Team: \n"
@@ -2236,27 +2236,6 @@ msgstr "Orca Slicer에 처리되지 않은 예외가 발생했습니다: %1%"
 msgid "Untitled"
 msgstr "제목 없음"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"버전 2.4.0부터 OrcaSlicer는 사용자 프로파일을 Bambu Cloud 대신 Orca Cloud를 통해 동기화합니다.\n"
-"\n"
-"기존 프로파일을 이전하려면 Orca Cloud에 로그인하세요. 자동으로 전송됩니다. OrcaSlicer가 프로파일을 저장하고 동기화하는 방식에 대해 자세히 알아보거나 사전 설정을 수동으로 이전하려면 위키를 참조하세요.\n"
-"\n"
-"프로파일 동기화에 Bambu Cloud를 사용하지 않았다면 이 변경 사항은 영향을 주지 않으므로 이 메시지를 무시해도 됩니다."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "프로필 동기화 변경"
-
-# AI Translated
-msgid "Learn more"
-msgstr "자세히 알아보기"
-
 msgid "Reloading network plug-in..."
 msgstr "네트워크 플러그인 재로드 중..."
 
@@ -2773,6 +2752,12 @@ msgstr "G-code 파일 선택:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "URL 다운로드를 시작할 수 없습니다. 대상 폴더가 설정되지 않았습니다. 구성 마법사에서 대상 폴더를 선택하세요."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr "메모리 부족, 네트워크 에이전트 초기화 실패"
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr "메모리 부족, 장비 관리자 초기화 실패"
 
 msgid "Import File"
 msgstr "파일 가져오기"
@@ -4586,8 +4571,8 @@ msgstr "Orca Slicer의 라이선스는 다음과 같습니다 "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero 일반 공용 라이선스, 버전 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer는 PrusaSlicer와 BambuStudio를 기반으로 합니다"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr "Orca Slicer는 Orca Slicer를 기반으로 합니다"
 
 msgid "Libraries"
 msgstr "라이브러리"
@@ -4605,6 +4590,9 @@ msgstr "%s 정보"
 msgid "Build %s"
 msgstr "빌드 %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr "Orca Slicer는 OrcaSlicer를 기반으로 합니다."
+
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "오픈 소스 슬라이싱은 협업과 출처 표기의 전통 위에 서 있습니다. Alessandro Ranellucci와 RepRap 커뮤니티가 만든 Slic3r가 그 토대를 마련했습니다. Prusa Research의 PrusaSlicer는 그 성과를 발전시켰고, Bambu Studio는 PrusaSlicer에서 분기했으며, SuperSlicer는 커뮤니티 주도의 개선 사항으로 이를 확장했습니다. 각 프로젝트는 앞선 프로젝트의 성과를 이어받으며 선행자들의 공로를 인정해 왔습니다."
@@ -4616,10 +4604,6 @@ msgstr "OrcaSlicer도 같은 정신으로 시작하여 PrusaSlicer, BambuStudio,
 # AI Translated
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "오늘날 OrcaSlicer는 3D 프린팅 커뮤니티에서 가장 널리 사용되고 가장 활발하게 개발되는 오픈 소스 슬라이서입니다. 그 혁신 가운데 다수가 다른 슬라이서에도 채택되어 업계 전체를 이끄는 원동력이 되고 있습니다."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd 모든 권리 보유"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7437,8 +7421,8 @@ msgstr "준비 하기"
 msgid "Preview"
 msgstr "미리 보기"
 
-msgid "Project"
-msgstr "프로젝트"
+msgid "Device_Console"
+msgstr "장치 콘솔"
 
 msgid "Yes"
 msgstr "예"
@@ -7503,9 +7487,6 @@ msgstr "프로파일 업데이트로 대상 프린터에서 제거된 필라멘�
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "문제 해결 센터"
-
-msgid "Open Network Test"
-msgstr "네트워크 테스트 열기"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7809,22 +7790,6 @@ msgstr "스피드 다이얼 열기"
 msgid "Preset Bundle"
 msgstr "사전 설정 번들"
 
-# AI Translated
-msgid "Sync Presets"
-msgstr "사전 설정 동기화"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "OrcaCloud에서 최신 사전 설정을 가져와 적용합니다"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "클라우드에서 사전 설정을 동기화하려면 로그인해야 합니다."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "클라우드에서 사전 설정 동기화 중…"
-
 msgid "Help"
 msgstr "도움말"
 
@@ -7845,21 +7810,6 @@ msgstr "압출량 교정"
 
 msgid "Retraction"
 msgstr "후퇴"
-
-msgid "Cornering"
-msgstr "코너링"
-
-msgid "Cornering calibration"
-msgstr "코너링 보정"
-
-msgid "Input Shaping Frequency"
-msgstr "입력 셰이핑 주파수"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "입력 셰이핑 감쇠/제타 계수"
-
-msgid "Input Shaping"
-msgstr "입력 셰이핑"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8358,6 +8308,9 @@ msgstr "핀 코드로 바인딩"
 
 msgid "Bind with Access Code"
 msgstr "액세스 코드로 바인딩"
+
+msgid "Bind with IP"
+msgstr "IP로 바인딩"
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -8858,18 +8811,6 @@ msgid "Retraction Calibration"
 msgstr "후퇴 교정"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "코너링 교정"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "입력 셰이핑 주파수 교정"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "입력 셰이핑 감쇠 교정"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA 교정"
 
@@ -9010,10 +8951,6 @@ msgid "Open Preset Bundle"
 msgstr "사전 설정 번들 열기"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "사전 설정을 동기화하려면 로그인하십시오."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "모든 객체를 여러 STL로 내보내기"
 
@@ -9048,10 +8985,6 @@ msgstr "플러그인 열기"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "플러그인 새로 고침"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "플러그인 설치"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10310,6 +10243,9 @@ msgstr ""
 "다음과 같은 IDEX/IQEX 병렬 모드 우려 사항이 감지되었습니다:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 # AI Translated
 msgid "Network plug-in switched successfully."
 msgstr "네트워크 플러그인을 성공적으로 전환했습니다."
@@ -10690,21 +10626,12 @@ msgstr "디바이스 페이지"
 msgid "Synchronize AMS Filament Information"
 msgstr "AMS 필라멘트 정보 동기화"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "현재 사전 설정에 필요한 OrcaCloud 플러그인이 설치되어 있지 않습니다:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "플러그인 설치"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "현재 사전 설정에 필요한 로컬 플러그인이 없습니다:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "OrcaCloud에서 찾기"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -11027,6 +10954,9 @@ msgstr "다운로드 폴더"
 # AI Translated
 msgid "Target folder for downloaded items"
 msgstr "다운로드한 항목을 저장할 대상 폴더"
+
+msgid "Project"
+msgstr "프로젝트"
 
 msgid "Load All"
 msgstr "모두 로드"
@@ -11696,47 +11626,14 @@ msgstr "반투명 필라멘트"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "색이 부분적으로 투명한 필라멘트의 툴 경로를 3D 보기에서 객체를 그리는 것처럼 비쳐 보이게 그립니다. 끄면 모든 필라멘트를 불투명하게 그립니다."
 
-msgid "Login region"
-msgstr "로그인 지역"
-
-msgid "Stealth mode"
-msgstr "스텔스 모드"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"이 옵션은 Orca Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다.\n"
-"\n"
-"참고: 스텔스 모드를 활성화하면 사용자 프로필이 Orca Cloud에 백업되지 않습니다."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "로그인 사이드 패널 숨기기"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "홈 화면의 로그인 사이드 패널을 숨깁니다."
-
 msgid "Network test"
 msgstr "네트워크 테스트"
 
 msgid "Test"
 msgstr "테스트"
 
-# AI Translated
-msgid "Cloud Providers"
-msgstr "클라우드 제공업체"
-
-# AI Translated
-msgid "Enable Bambu Cloud"
-msgstr "Bambu Cloud 활성화"
-
-# AI Translated
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Orca Cloud와 함께 Bambu Cloud에도 로그인할 수 있도록 허용합니다. 활성화하면 홈 화면에 Bambu 로그인 영역이 표시됩니다."
+msgid "Open Network Test"
+msgstr "네트워크 테스트 열기"
 
 # AI Translated
 msgid "Update & sync"
@@ -11744,9 +11641,6 @@ msgstr "업데이트 및 동기화"
 
 msgid "Check for stable updates only"
 msgstr "안정적인 업데이트만 확인"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "사용자 사전 설정 자동 동기화(프린터/필라멘트/프로세스)"
 
 # AI Translated
 msgid "Filament sync mode"
@@ -11763,17 +11657,6 @@ msgstr "필라멘트 및 색상"
 # AI Translated
 msgid "Color only"
 msgstr "색상만"
-
-msgid "Update built-in presets automatically."
-msgstr "기본 제공 사전 설정을 자동으로 업데이트합니다."
-
-# AI Translated
-msgid "Use encrypted file for token storage"
-msgstr "토큰 저장에 암호화된 파일 사용"
-
-# AI Translated
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "시스템 키체인 대신 암호화된 파일에 인증 토큰을 저장합니다. (다시 시작 필요)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -15215,6 +15098,9 @@ msgstr "IP 및 액세스 코드가 확인되었습니다. 창을 닫아도 됩�
 msgid "connecting..."
 msgstr "연결중..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "프린터에 연결 중... 대화 상자가 나중에 닫힙니다."
+
 msgid "Failed to connect to printer."
 msgstr "프린터에 연결하지 못했습니다."
 
@@ -15226,9 +15112,6 @@ msgstr "프린터가 이미 바인딩되었습니다."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "프린터 모드가 올바르지 않습니다. LAN 전용으로 전환하세요."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "프린터에 연결 중... 대화 상자가 나중에 닫힙니다."
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "연결에 실패했습니다. IP와 액세스 코드를 다시 확인하세요"
@@ -36812,9 +36695,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "이벤트"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "이 컴퓨터의 절대 경로를 입력하세요. 끝에 /*를 추가하면 해당 폴더와 그 아래의 모든 항목이 포함되며, 다른 와일드카드는 허용되지 않습니다. 읽기/쓰기 권한이 있으면 open()으로 파일을 생성할 수 있지만, os.mkdir 및 os.remove와 같은 생성 또는 삭제 이벤트는 포함되지 않습니다. \"전체 액세스\"가 없으면 허용된 폴더 밖에서 발생하는 이러한 이벤트마다 개별 승인이 필요하며, 이 승인은 절대 저장되지 않습니다. 플러그인이 백그라운드에서 실행될 때는 이러한 이벤트가 묻지 않고 거부됩니다."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36847,10 +36729,6 @@ msgstr "카테고리와 이벤트를 Socket:socket.__new__처럼 콜론으로 �
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "전체 액세스"
 
 # AI Translated
 msgid "File system"
@@ -36897,18 +36775,6 @@ msgstr "파일 시스템: 읽기"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "파일 시스템: 읽기 및 쓰기"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "\"전체 액세스\"는 권한 검사를 우회합니다. 플러그인은 사용자가 접근할 수 있는 대부분의 파일을 읽고 쓸 수 있으며, 시작 파일이나 애플리케이션 파일을 수정하면 이러한 검사 밖에서 코드가 실행될 수 있습니다. OrcaSlicer의 구성, 비밀 정보, 인증서, 설치 상태 경로에 대한 Python의 직접 접근은 계속 차단되지만, 하위 프로세스는 제한되지 않습니다."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "\"전체 액세스\"가 켜져 있는 동안에는 권한 목록 편집이 비활성화됩니다."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "\"전체 액세스\" 상태를 사용할 수 없습니다."
 
 # AI Translated
 msgid "No values added."
@@ -37068,21 +36934,6 @@ msgid "Refreshing plugins data"
 msgstr "플러그인 데이터 새로 고치는 중"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"\"%s\"에 \"전체 액세스\"를 활성화하시겠습니까?\n"
-"\n"
-"\"전체 액세스\"는 이 플러그인의 권한 감사를 끕니다. 파일 시스템, 네트워크, 프로세스, 스레드, 이벤트 권한이 더 이상 검사되지 않습니다. 플러그인은 사용자 계정이 접근할 수 있는 대부분의 파일을 읽고 쓸 수 있으며, 여기에는 시작 스크립트, SSH 키, 쓰기 가능한 OrcaSlicer 설치 위치가 포함됩니다. 시작 파일이나 애플리케이션 파일을 수정하면 이러한 검사 밖에서 코드가 실행될 수 있습니다. OrcaSlicer의 구성, 비밀 정보, 인증서, 설치 상태 경로에 대한 Python의 직접 접근은 계속 차단되지만, 하위 프로세스는 제한되지 않습니다. \"전체 액세스\"는 샌드박스가 아닙니다.\n"
-"\n"
-"신뢰하는 플러그인에 대해서만 활성화하세요."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "잘못된 권한 저장 요청입니다."
 
@@ -37121,6 +36972,19 @@ msgstr "플러그인 매니페스트를 찾을 수 없습니다."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "\"%s\" 활성화 중..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -38101,52 +37965,38 @@ msgstr "플러그인 권한 요청"
 msgid "Plugin permissions"
 msgstr "플러그인 권한"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"플러그인 \"%s\"이(가) 권한이 필요한 파일 작업을 수행하려고 했습니다.\n"
-"\n"
-"작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"플러그인 \"%s\"이(가) 다음 파일을 생성하려고 했습니다:\n"
-"%s\n"
-"\n"
-"작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"플러그인 \"%s\"이(가) 다음 파일을 삭제하려고 했습니다:\n"
-"%s\n"
-"\n"
-"작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -39028,6 +38878,242 @@ msgstr "예상 시간:"
 msgid "Remaining time:"
 msgstr "남은 시간:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr "PhrozenConnect 연결이 정상적으로 작동합니다."
+
+msgid "Could not connect to PhrozenConnect"
+msgstr "PhrozenConnect에 연결할 수 없습니다"
+
+msgid "Printing Progress"
+msgstr "출력 진행률"
+
+msgid "Total："
+msgstr "총계："
+
+msgid "Start："
+msgstr "시작："
+
+msgid "Estimated："
+msgstr "예상："
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "쇼핑몰 모델 출력이 완료되었으나,\n등급 정보 동기화에 실패했습니다."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr "카메라 켜기/끄기"
+
+msgid "Turn On/Off Light"
+msgstr "조명 켜기/끄기"
+
+msgid "Manual Adjustment"
+msgstr "수동 조정"
+
+msgid "Z-Offset"
+msgstr "Z 오프셋"
+
+msgid "Cham"
+msgstr "챔버"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "필라멘트 와이어를 슬롯에 삽입하고 대기 상태가 될 때까지 기다려 주세요"
+
+msgid "Heated Bed"
+msgstr "히팅 베드"
+
+msgid "Print"
+msgstr "인쇄"
+
+msgid "Quiet"
+msgstr "조용함"
+
+msgid "Turbo"
+msgstr "터보"
+
+msgid "Shield"
+msgstr "쉴드"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "클라우드 슬라이싱 대기열에는 %s개의 작업이 앞에 있습니다."
+
+msgid "Printing..."
+msgstr "프린팅 중..."
+
+msgid "Paused"
+msgstr "일시 중지됨"
+
+msgid "Print Complete"
+msgstr "프린트 완료"
+
+msgid "Print Cancelled"
+msgstr "프린트 취소됨"
+
+msgid "Print Error"
+msgstr "프린트 오류"
+
+msgid "Standby"
+msgstr "대기 중"
+
+msgid "Waiting..."
+msgstr "대기 중..."
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr "3D 프린터 상태를 자동으로 확인하고\n오류를 감지하여 최적의 성능을 유지합니다."
+
+msgid "Auto-Leveling"
+msgstr "자동 레벨링"
+
+msgid "Not supported operator!!!"
+msgstr "지원되지 않는 연산자!!!"
+
+msgid "Please connect to a Phrozen printer first."
+msgstr "먼저 Phrozen 프린터에 연결하십시오."
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr "캘리브레이션 시작 실패. 연결을 확인하고 다시 시도하십시오."
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "스풀\n홀더"
+
+msgid "Unload All Slots"
+msgstr "모든 슬롯 언로드"
+
+msgid "Send print job to"
+msgstr "출력 작업 보내기"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr "자동 레벨링"
+
+msgid "Chroma Kit"
+msgstr "Chroma Kit"
+
+msgid "send completed"
+msgstr "전송 완료"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "로그인 계정이 없으며 LAN 모드의 프린터만 표시됩니다"
+
+msgid "Connecting to server"
+msgstr "서버에 연결 중"
+
+msgid "Synchronizing device information"
+msgstr "장치 정보 동기화 중"
+
+msgid "Synchronizing device information time out"
+msgstr "장치 정보 동기화 시간 초과"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "프린터가 펌웨어를 업데이트하는 동안 출력 작업을 보낼 수 없습니다"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "프린터가 명령을 실행하고 있습니다. 종료 후 출력을 다시 시작하세요"
+
+msgid "The printer is busy on other print job"
+msgstr "프린터가 다른 출력 작업을 수행 중입니다"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "필라멘트 %s가 AMS 슬롯 수를 초과합니다. AMS 슬롯 할당을 지원하려면 프린터 펌웨어를 업데이트하세요."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "필라멘트가 AMS 슬롯 수를 초과합니다. AMS 슬롯 할당을 지원하려면 프린터 펌웨어를 업데이트하세요."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "AMS 슬롯 매핑에 대한 필라멘트가 설정되었습니다. 위의 필라멘트를 클릭하여 매핑 AMS 슬롯을 변경할 수 있습니다"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "출력 작업을 보내기 전에 위의 각 필라멘트를 클릭하여 매핑 AMS 슬롯을 지정하세요"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "LAN을 통해 출력하기 전에 SD 카드를 삽입해야 합니다."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "프린터 펌웨어는 필라멘트 => AMS 슬롯의 순차 매핑만 지원합니다."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "출력하기 전에 SD 카드를 삽입해야 합니다."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "타임랩스를 녹화하려면 SD 카드를 삽입해야 합니다."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "펌웨어를 업데이트해야 하는 프린터로 출력 작업을 보낼 수 없습니다."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "빈 플레이트에 대한 출력 작업을 보낼 수 없습니다"
+
+msgid "This printer does not support printing all plates"
+msgstr "이 프린터는 모든 플레이트 출력을 지원하지 않습니다"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "나선형 꽃병 모드를 활성화하면 I3 구조의 장치는 타임랩스 비디오를 생성하지 않습니다."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "이름은 비워 둘 수 없습니다."
+
+msgid "The name is not allowed to start with space character."
+msgstr "이름은 공백으로 시작할 수 없습니다."
+
+msgid "The name is not allowed to end with space character."
+msgstr "이름은 공백으로 끝날 수 없습니다."
+
+msgid "Searching..."
+msgstr "검색 중..."
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr "1단계. 오르카 슬라이서와 프린터가 동일한 LAN에 있는지 확인하세요."
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr "2단계. Phrozen 기계에서 IP 주소를 확인하고 입력하여 연결하세요."
+
+msgid "Connecting to printer"
+msgstr "프린터에 연결 중"
+
+msgid "IP address not set"
+msgstr "IP 주소가 설정되지 않음"
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr "이전 장치"
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39330,6 +39416,229 @@ msgid ""
 msgstr ""
 "뒤틀림 방지\n"
 "ABS와 같이 뒤틀림이 발생하기 쉬운 소재를 출력할 때, 히트베드 온도를 적절하게 높이면 뒤틀림 가능성을 줄일 수 있다는 사실을 알고 계셨나요?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "버전 2.4.0부터 OrcaSlicer는 사용자 프로파일을 Bambu Cloud 대신 Orca Cloud를 통해 동기화합니다.\n"
+#~ "\n"
+#~ "기존 프로파일을 이전하려면 Orca Cloud에 로그인하세요. 자동으로 전송됩니다. OrcaSlicer가 프로파일을 저장하고 동기화하는 방식에 대해 자세히 알아보거나 사전 설정을 수동으로 이전하려면 위키를 참조하세요.\n"
+#~ "\n"
+#~ "프로파일 동기화에 Bambu Cloud를 사용하지 않았다면 이 변경 사항은 영향을 주지 않으므로 이 메시지를 무시해도 됩니다."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "프로필 동기화 변경"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "자세히 알아보기"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer는 PrusaSlicer와 BambuStudio를 기반으로 합니다"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd 모든 권리 보유"
+
+# AI Translated
+#~ msgid "Sync Presets"
+#~ msgstr "사전 설정 동기화"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "OrcaCloud에서 최신 사전 설정을 가져와 적용합니다"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "클라우드에서 사전 설정을 동기화하려면 로그인해야 합니다."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "클라우드에서 사전 설정 동기화 중…"
+
+#~ msgid "Cornering"
+#~ msgstr "코너링"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "코너링 보정"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "입력 셰이핑 주파수"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "입력 셰이핑 감쇠/제타 계수"
+
+#~ msgid "Input Shaping"
+#~ msgstr "입력 셰이핑"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "코너링 교정"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "입력 셰이핑 주파수 교정"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "입력 셰이핑 감쇠 교정"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "사전 설정을 동기화하려면 로그인하십시오."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "플러그인 설치"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "현재 사전 설정에 필요한 OrcaCloud 플러그인이 설치되어 있지 않습니다:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "플러그인 설치"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "OrcaCloud에서 찾기"
+
+#~ msgid "Login region"
+#~ msgstr "로그인 지역"
+
+#~ msgid "Stealth mode"
+#~ msgstr "스텔스 모드"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "이 옵션은 Orca Cloud 프로필 동기화를 포함한 모든 클라우드 기능을 비활성화합니다. 완전히 오프라인으로 작업하려는 사용자는 이 옵션을 활성화할 수 있습니다.\n"
+#~ "\n"
+#~ "참고: 스텔스 모드를 활성화하면 사용자 프로필이 Orca Cloud에 백업되지 않습니다."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "로그인 사이드 패널 숨기기"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "홈 화면의 로그인 사이드 패널을 숨깁니다."
+
+# AI Translated
+#~ msgid "Cloud Providers"
+#~ msgstr "클라우드 제공업체"
+
+# AI Translated
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Bambu Cloud 활성화"
+
+# AI Translated
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Orca Cloud와 함께 Bambu Cloud에도 로그인할 수 있도록 허용합니다. 활성화하면 홈 화면에 Bambu 로그인 영역이 표시됩니다."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "사용자 사전 설정 자동 동기화(프린터/필라멘트/프로세스)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "기본 제공 사전 설정을 자동으로 업데이트합니다."
+
+# AI Translated
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "토큰 저장에 암호화된 파일 사용"
+
+# AI Translated
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "시스템 키체인 대신 암호화된 파일에 인증 토큰을 저장합니다. (다시 시작 필요)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "이 컴퓨터의 절대 경로를 입력하세요. 끝에 /*를 추가하면 해당 폴더와 그 아래의 모든 항목이 포함되며, 다른 와일드카드는 허용되지 않습니다. 읽기/쓰기 권한이 있으면 open()으로 파일을 생성할 수 있지만, os.mkdir 및 os.remove와 같은 생성 또는 삭제 이벤트는 포함되지 않습니다. \"전체 액세스\"가 없으면 허용된 폴더 밖에서 발생하는 이러한 이벤트마다 개별 승인이 필요하며, 이 승인은 절대 저장되지 않습니다. 플러그인이 백그라운드에서 실행될 때는 이러한 이벤트가 묻지 않고 거부됩니다."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "전체 액세스"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "\"전체 액세스\"는 권한 검사를 우회합니다. 플러그인은 사용자가 접근할 수 있는 대부분의 파일을 읽고 쓸 수 있으며, 시작 파일이나 애플리케이션 파일을 수정하면 이러한 검사 밖에서 코드가 실행될 수 있습니다. OrcaSlicer의 구성, 비밀 정보, 인증서, 설치 상태 경로에 대한 Python의 직접 접근은 계속 차단되지만, 하위 프로세스는 제한되지 않습니다."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "\"전체 액세스\"가 켜져 있는 동안에는 권한 목록 편집이 비활성화됩니다."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "\"전체 액세스\" 상태를 사용할 수 없습니다."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "\"%s\"에 \"전체 액세스\"를 활성화하시겠습니까?\n"
+#~ "\n"
+#~ "\"전체 액세스\"는 이 플러그인의 권한 감사를 끕니다. 파일 시스템, 네트워크, 프로세스, 스레드, 이벤트 권한이 더 이상 검사되지 않습니다. 플러그인은 사용자 계정이 접근할 수 있는 대부분의 파일을 읽고 쓸 수 있으며, 여기에는 시작 스크립트, SSH 키, 쓰기 가능한 OrcaSlicer 설치 위치가 포함됩니다. 시작 파일이나 애플리케이션 파일을 수정하면 이러한 검사 밖에서 코드가 실행될 수 있습니다. OrcaSlicer의 구성, 비밀 정보, 인증서, 설치 상태 경로에 대한 Python의 직접 접근은 계속 차단되지만, 하위 프로세스는 제한되지 않습니다. \"전체 액세스\"는 샌드박스가 아닙니다.\n"
+#~ "\n"
+#~ "신뢰하는 플러그인에 대해서만 활성화하세요."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "플러그인 \"%s\"이(가) 권한이 필요한 파일 작업을 수행하려고 했습니다.\n"
+#~ "\n"
+#~ "작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "플러그인 \"%s\"이(가) 다음 파일을 생성하려고 했습니다:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "플러그인 \"%s\"이(가) 다음 파일을 삭제하려고 했습니다:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "작업이 거부되었습니다. 허용된 위치를 사용하거나, 이 플러그인을 신뢰하는 경우 \"전체 액세스\"를 활성화하세요."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

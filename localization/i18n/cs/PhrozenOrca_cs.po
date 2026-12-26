@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Jakub Hencl\n"
 "Language-Team: \n"
@@ -2253,27 +2253,6 @@ msgstr "OrcaSlicer narazil na neošetřenou výjimku: %1%"
 msgid "Untitled"
 msgstr "Bez názvu"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"Od verze 2.4.0 OrcaSlicer synchronizuje uživatelské profily prostřednictvím Orca Cloud namísto Bambu Cloud.\n"
-"\n"
-"Chcete-li migrovat své stávající profily, přihlaste se k Orca Cloud a budou automaticky přeneseny. Další informace o tom, jak OrcaSlicer ukládá a synchronizuje vaše profily, nebo o ruční migraci vašich předvoleb najdete na naší wiki.\n"
-"\n"
-"Pokud jste k synchronizaci profilů nepoužívali Bambu Cloud, tato změna se vás netýká a můžete tuto zprávu klidně ignorovat."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Změna synchronizace profilů"
-
-# AI Translated
-msgid "Learn more"
-msgstr "Zjistit více"
-
 msgid "Reloading network plug-in..."
 msgstr "Znovunačítání síťového plug-inu..."
 
@@ -2781,6 +2760,12 @@ msgstr "Vyberte G-code soubor:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "Nelze zahájit stahování URL. Cílová složka není nastavena. Vyberte prosím cílovou složku v Průvodci nastavením."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Importovat soubor"
@@ -4603,8 +4588,8 @@ msgstr "Orca Slicer je licencován pod "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, verze 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer je založen na PrusaSliceru a BambuStudio."
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Knihovny"
@@ -4622,6 +4607,9 @@ msgstr "O aplikaci %s"
 msgid "Build %s"
 msgstr "Sestavení %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "Open-source slicery stojí na tradici spolupráce a uznání autorství. Slic3r, vytvořený Alessandrem Ranelluccim a komunitou RepRap, položil základy. PrusaSlicer od Prusa Research na této práci dále stavěl, Bambu Studio vzniklo jako fork PrusaSliceru a SuperSlicer jej rozšířil o komunitně vyvíjená vylepšení. Každý projekt navázal na práci svých předchůdců a přiznal zásluhy těm, kteří přišli před ním."
 
@@ -4630,10 +4618,6 @@ msgstr "OrcaSlicer vznikl ve stejném duchu a vycházel z projektů PrusaSlicer,
 
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Dnes je OrcaSlicer nejpoužívanějším a nejaktivněji vyvíjeným open-source slicerem v komunitě 3D tisku. Mnoho jeho inovací převzaly i další slicery, díky čemuž se stal hnací silou celého odvětví."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd Všechna práva vyhrazena"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7487,8 +7471,8 @@ msgstr "Připravit"
 msgid "Preview"
 msgstr "Náhled"
 
-msgid "Project"
-msgstr "Projekt"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Ano"
@@ -7552,9 +7536,6 @@ msgstr "Vrátit předvolby filamentů, které aktualizace profilů odebrala z ti
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "Centrum řešení potíží"
-
-msgid "Open Network Test"
-msgstr "Otevřít test sítě"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7857,22 +7838,6 @@ msgstr "Otevřít Rychlou volbu"
 msgid "Preset Bundle"
 msgstr "Balík předvoleb"
 
-# AI Translated
-msgid "Sync Presets"
-msgstr "Synchronizovat předvolby"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Stáhnout a použít nejnovější předvolby z OrcaCloud"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "Pro synchronizaci předvoleb z cloudu musíte být přihlášeni."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "Synchronizace předvoleb z cloudu…"
-
 msgid "Help"
 msgstr "Nápověda"
 
@@ -7894,21 +7859,6 @@ msgstr "kalibrace rychlosti průtoku"
 
 msgid "Retraction"
 msgstr "Retrakce"
-
-msgid "Cornering"
-msgstr "Průjezd rohy"
-
-msgid "Cornering calibration"
-msgstr "Kalibrace průjezdu rohy"
-
-msgid "Input Shaping Frequency"
-msgstr "Frekvence Input Shaping"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Faktor tlumení/zeta pro Input Shaping"
-
-msgid "Input Shaping"
-msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8412,6 +8362,9 @@ msgstr "Propojit pomocí PIN kódu"
 
 msgid "Bind with Access Code"
 msgstr "Propojit pomocí přístupového kódu"
+
+msgid "Bind with IP"
+msgstr ""
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -8917,18 +8870,6 @@ msgid "Retraction Calibration"
 msgstr "Kalibrace retrakce"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Kalibrace průjezdu rohy"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Kalibrace frekvence Input Shaping"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Kalibrace tlumení Input Shaping"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "VFA kalibrace"
 
@@ -9069,10 +9010,6 @@ msgid "Open Preset Bundle"
 msgstr "Otevřít balík předvoleb"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Pro synchronizaci předvoleb se přihlaste."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Exportovat všechny objekty jako STL"
 
@@ -9107,10 +9044,6 @@ msgstr "Otevřít pluginy"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Obnovit pluginy"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Nainstalovat plugin"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10353,6 +10286,9 @@ msgstr ""
 "Byly zjištěny tyto problémy paralelního režimu IDEX/IQEX:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr "Síťový plugin byl úspěšně přepnut."
 
@@ -10721,21 +10657,12 @@ msgstr "Stránka zařízení"
 msgid "Synchronize AMS Filament Information"
 msgstr "Synchronizovat informace o filamentech AMS"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Pluginy OrcaCloud vyžadované aktuální předvolbou nejsou nainstalovány:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Nainstalovat pluginy"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "Chybí místní pluginy vyžadované aktuální předvolbou:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Najít v OrcaCloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -11044,6 +10971,9 @@ msgstr "Složka pro stahování"
 
 msgid "Target folder for downloaded items"
 msgstr "Cílová složka pro stažené položky"
+
+msgid "Project"
+msgstr "Projekt"
 
 msgid "Load All"
 msgstr "Načíst vše"
@@ -11684,29 +11614,6 @@ msgstr "Průsvitné filamenty"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "Vykreslit dráhy nástroje filamentů s částečně průhlednou barvou jako průhledné, stejně jako 3D zobrazení vykresluje jejich objekty. Vypnutím se všechny filamenty vykreslí jako neprůhledné."
 
-msgid "Login region"
-msgstr "Oblast přihlášení"
-
-msgid "Stealth mode"
-msgstr "Stealth režim"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Tím se vypnou všechny cloudové funkce včetně synchronizace profilů s Orca Cloud. Uživatelé, kteří chtějí pracovat zcela offline, mohou tuto možnost zapnout.\n"
-"\n"
-"Poznámka: Je-li Stealth režim zapnut, nebudou vaše uživatelské profily zálohovány do Orca Cloud."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Skrýt boční panel přihlášení"
-
-msgid "Hide the login side panel on the home page."
-msgstr "Tímto zakážete všechny cloudové služby, například Orca Cloud a Bambu Cloud. Zároveň se zastaví i přenos dat do cloudových služeb Bambu. Uživatelé, kteří nepoužívají tiskárny BBL nebo používají pouze režim LAN, mohou tuto funkci bez obav zapnout."
-
 msgid "Network test"
 msgstr "Test sítě"
 
@@ -11714,23 +11621,14 @@ msgstr "Test sítě"
 msgid "Test"
 msgstr "Test"
 
-msgid "Cloud Providers"
-msgstr "Poskytovatelé cloudu"
-
-msgid "Enable Bambu Cloud"
-msgstr "Povolit Bambu Cloud"
-
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Povolit přihlášení do Bambu Cloud vedle Orca Cloud. Po zapnutí se na domovské stránce zobrazí sekce pro přihlášení k Bambu."
+msgid "Open Network Test"
+msgstr "Otevřít test sítě"
 
 msgid "Update & sync"
 msgstr "Aktualizace a synchronizace"
 
 msgid "Check for stable updates only"
 msgstr "Kontrolovat pouze stabilní aktualizace"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Automatická synchronizace uživatelských předvoleb (tiskárna/filament/proces)"
 
 msgid "Filament sync mode"
 msgstr "Režim synchronizace filamentů"
@@ -11743,15 +11641,6 @@ msgstr "Filament a barva"
 
 msgid "Color only"
 msgstr "Pouze barva"
-
-msgid "Update built-in presets automatically."
-msgstr "Automaticky aktualizovat vestavěné předvolby."
-
-msgid "Use encrypted file for token storage"
-msgstr "Použít šifrovaný soubor pro ukládání tokenů"
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Ukládat autentizační tokeny do šifrovaného souboru místo systémového úložiště klíčů. (Vyžaduje restart)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -15198,6 +15087,9 @@ msgstr "IP adresa a přístupový kód byly ověřeny! Okno můžete zavřít."
 msgid "connecting..."
 msgstr "Připojování..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "Připojování k tiskárně... Dialog se zavře později"
+
 msgid "Failed to connect to printer."
 msgstr "Nepodařilo se připojit k tiskárně."
 
@@ -15209,9 +15101,6 @@ msgstr "Tiskárna již byla připojena."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "Režim tiskárny je nesprávný, přepněte ji prosím na Pouze LAN."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "Připojování k tiskárně... Dialog se zavře později"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "Připojení selhalo, zkontrolujte prosím IP a přístupový kód."
@@ -36709,9 +36598,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Události"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Zadejte absolutní cestu na tomto počítači. Přidáním /* na konec zahrnete složku a vše pod ní; žádný jiný zástupný znak není přijímán. Oprávnění ke čtení/zápisu umožňuje vytvářet soubory přes open(), ale nevztahuje se na události vytvoření nebo odstranění, jako jsou os.mkdir a os.remove. Bez volby „Plný přístup“ vyžaduje každá taková událost mimo povolené složky vlastní schválení, které se nikdy neukládá. Když plugin běží na pozadí, jsou tyto události zamítnuty bez dotazu."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36744,10 +36632,6 @@ msgstr "Zadejte kategorii a událost oddělené dvojtečkou, například Socket:
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Plný přístup"
 
 # AI Translated
 msgid "File system"
@@ -36794,18 +36678,6 @@ msgstr "Souborový systém: čtení"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Souborový systém: čtení a zápis"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "„Plný přístup“ obchází kontroly oprávnění. Plugin může číst a zapisovat většinu souborů, ke kterým máte přístup; úprava spouštěcích nebo aplikačních souborů může umožnit běh kódu mimo tyto kontroly. Přímý přístup z Pythonu k cestám konfigurace, tajných údajů, certifikátů a stavu instalace OrcaSlicer zůstává zablokován, ale podprocesy nejsou omezeny."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "Úprava seznamu oprávnění je vypnuta, dokud je zapnut „Plný přístup“."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "Stav volby „Plný přístup“ není k dispozici."
 
 # AI Translated
 msgid "No values added."
@@ -36965,21 +36837,6 @@ msgid "Refreshing plugins data"
 msgstr "Obnovování dat pluginů"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"Zapnout „Plný přístup“ pro plugin „%s“?\n"
-"\n"
-"„Plný přístup“ vypíná audit oprávnění tohoto pluginu: jeho oprávnění k souborovému systému, síti, procesům, vláknům a událostem se již nekontrolují. Plugin může číst a zapisovat většinu souborů, ke kterým má přístup váš uživatelský účet, včetně spouštěcích skriptů, klíčů SSH a zapisovatelné instalace OrcaSlicer. Úprava spouštěcích nebo aplikačních souborů může umožnit běh kódu mimo tyto kontroly. Přímý přístup z Pythonu k cestám konfigurace, tajných údajů, certifikátů a stavu instalace OrcaSlicer zůstává zablokován, ale podprocesy nejsou omezeny. „Plný přístup“ není sandbox.\n"
-"\n"
-"Zapínejte jej pouze pro plugin, kterému důvěřujete."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "Neplatný požadavek na uložení oprávnění."
 
@@ -37018,6 +36875,19 @@ msgstr "Manifest pluginu nebyl nalezen."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "Aktivace „%s“..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -38034,72 +37904,42 @@ msgstr "Žádost pluginu o oprávnění"
 msgid "Plugin permissions"
 msgstr "Oprávnění pluginu"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"Plugin „%s“ se pokusil provést souborovou operaci, která vyžaduje oprávnění.\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plugin „%s“ se pokusil vytvořit následující soubor:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 msgstr[1] ""
-"Plugin „%s“ se pokusil vytvořit následující soubory:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 msgstr[2] ""
-"Plugin „%s“ se pokusil vytvořit následující soubory:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"Plugin „%s“ se pokusil odstranit následující soubor:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 msgstr[1] ""
-"Plugin „%s“ se pokusil odstranit následující soubory:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 msgstr[2] ""
-"Plugin „%s“ se pokusil odstranit následující soubory:\n"
-"%s\n"
-"\n"
-"Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -38980,6 +38820,242 @@ msgstr "Odhadovaný čas:"
 msgid "Remaining time:"
 msgstr "Zbývající čas:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Průběh tisku"
+
+msgid "Total："
+msgstr "Celkem:"
+
+msgid "Start："
+msgstr "Spustit:"
+
+msgid "Estimated："
+msgstr "Odhadováno:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "Dokončili jste tisk malého modelu, \nale synchronizace informací o hodnocení selhala."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Ruční nastavení"
+
+msgid "Z-Offset"
+msgstr "Z-Offset"
+
+msgid "Cham"
+msgstr "Komora"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Vložte filament do otvoru a počkejte, dokud nebude v pohotovostním režimu"
+
+msgid "Heated Bed"
+msgstr "Vyhřívaná podložka"
+
+msgid "Print"
+msgstr "Tisk"
+
+msgid "Quiet"
+msgstr "Tichý"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Štít"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "Ve frontě pro Slicování v cloudu je %s úkolů před vámi."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Držák\nCívky"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Odeslat tiskovou úlohu na"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "odeslat dokončeno"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "Žádný přihlašovací účet, jsou zobrazeny pouze tiskárny v režimu LAN"
+
+msgid "Connecting to server"
+msgstr "Připojování k serveru"
+
+msgid "Synchronizing device information"
+msgstr "Synchronizuji informace o zařízení"
+
+msgid "Synchronizing device information time out"
+msgstr "Vypršel časový limit synchronizace informací o zařízení"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Nelze odeslat tiskovou úlohu, když tiskárna aktualizuje firmware"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "Tiskárna provádí pokyny. Po dokončení restartujte tisk"
+
+msgid "The printer is busy on other print job"
+msgstr "Tiskárna je zaneprázdněna jinou tiskovou úlohou"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Filament %s překračuje počet AMS slotů. Aktualizujte prosím tiskárnu firmware pro podporu přiřazení slotu AMS."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "Filament překračuje počet slotů AMS. Aktualizujte prosím firmware tiskárny pro podporu přiřazení slotů AMS."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "Mapování filamentů na sloty AMS byla vytvořena. Můžete kliknout na Filament nahoře pro změnu jeho mapovacího slotu AMS"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Kliknutím na každý filament výše určete jeho mapovací slot AMS před odeslání tiskové úlohy"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "Před tiskem přes LAN je třeba vložit SD kartu."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "Firmware tiskárny podporuje pouze sekvenční mapování filamentu => AMS slot."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Před tiskem je třeba vložit SD kartu."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "Pro záznam časosběru je třeba vložit SD kartu."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Nelze odeslat tiskovou úlohu na tiskárnu, jejíž firmware je vyžadován k získání aktualizováno."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Nelze odeslat tiskovou úlohu pro prázdnou podložku"
+
+msgid "This printer does not support printing all plates"
+msgstr "Tato tiskárna nepodporuje tisk všech podložek"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "Při povolení režimu spirálové vázy stroje s I3 strukturou nevytvoří časosběrná videa."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "Název nesmí být prázdný."
+
+msgid "The name is not allowed to start with space character."
+msgstr "Název nesmí začínat mezerou."
+
+msgid "The name is not allowed to end with space character."
+msgstr "Název nesmí končit mezerou."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr ""
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Připojování k tiskárně"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39281,6 +39357,243 @@ msgid ""
 msgstr ""
 "Zamezte kroucení\n"
 "Víte, že při tisku materiálů náchylných ke kroucení, jako je ABS, může vhodné zvýšení teploty vyhřívané desky snížit pravděpodobnost kroucení?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "Od verze 2.4.0 OrcaSlicer synchronizuje uživatelské profily prostřednictvím Orca Cloud namísto Bambu Cloud.\n"
+#~ "\n"
+#~ "Chcete-li migrovat své stávající profily, přihlaste se k Orca Cloud a budou automaticky přeneseny. Další informace o tom, jak OrcaSlicer ukládá a synchronizuje vaše profily, nebo o ruční migraci vašich předvoleb najdete na naší wiki.\n"
+#~ "\n"
+#~ "Pokud jste k synchronizaci profilů nepoužívali Bambu Cloud, tato změna se vás netýká a můžete tuto zprávu klidně ignorovat."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Změna synchronizace profilů"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "Zjistit více"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer je založen na PrusaSliceru a BambuStudio."
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd Všechna práva vyhrazena"
+
+# AI Translated
+#~ msgid "Sync Presets"
+#~ msgstr "Synchronizovat předvolby"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Stáhnout a použít nejnovější předvolby z OrcaCloud"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "Pro synchronizaci předvoleb z cloudu musíte být přihlášeni."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "Synchronizace předvoleb z cloudu…"
+
+#~ msgid "Cornering"
+#~ msgstr "Průjezd rohy"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "Kalibrace průjezdu rohy"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Frekvence Input Shaping"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Faktor tlumení/zeta pro Input Shaping"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Input Shaping"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Kalibrace průjezdu rohy"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Kalibrace frekvence Input Shaping"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Kalibrace tlumení Input Shaping"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Pro synchronizaci předvoleb se přihlaste."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Nainstalovat plugin"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "Pluginy OrcaCloud vyžadované aktuální předvolbou nejsou nainstalovány:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Nainstalovat pluginy"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Najít v OrcaCloud"
+
+#~ msgid "Login region"
+#~ msgstr "Oblast přihlášení"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Stealth režim"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Tím se vypnou všechny cloudové funkce včetně synchronizace profilů s Orca Cloud. Uživatelé, kteří chtějí pracovat zcela offline, mohou tuto možnost zapnout.\n"
+#~ "\n"
+#~ "Poznámka: Je-li Stealth režim zapnut, nebudou vaše uživatelské profily zálohovány do Orca Cloud."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Skrýt boční panel přihlášení"
+
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Tímto zakážete všechny cloudové služby, například Orca Cloud a Bambu Cloud. Zároveň se zastaví i přenos dat do cloudových služeb Bambu. Uživatelé, kteří nepoužívají tiskárny BBL nebo používají pouze režim LAN, mohou tuto funkci bez obav zapnout."
+
+#~ msgid "Cloud Providers"
+#~ msgstr "Poskytovatelé cloudu"
+
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Povolit Bambu Cloud"
+
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Povolit přihlášení do Bambu Cloud vedle Orca Cloud. Po zapnutí se na domovské stránce zobrazí sekce pro přihlášení k Bambu."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Automatická synchronizace uživatelských předvoleb (tiskárna/filament/proces)"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Automaticky aktualizovat vestavěné předvolby."
+
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Použít šifrovaný soubor pro ukládání tokenů"
+
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Ukládat autentizační tokeny do šifrovaného souboru místo systémového úložiště klíčů. (Vyžaduje restart)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Zadejte absolutní cestu na tomto počítači. Přidáním /* na konec zahrnete složku a vše pod ní; žádný jiný zástupný znak není přijímán. Oprávnění ke čtení/zápisu umožňuje vytvářet soubory přes open(), ale nevztahuje se na události vytvoření nebo odstranění, jako jsou os.mkdir a os.remove. Bez volby „Plný přístup“ vyžaduje každá taková událost mimo povolené složky vlastní schválení, které se nikdy neukládá. Když plugin běží na pozadí, jsou tyto události zamítnuty bez dotazu."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Plný přístup"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "„Plný přístup“ obchází kontroly oprávnění. Plugin může číst a zapisovat většinu souborů, ke kterým máte přístup; úprava spouštěcích nebo aplikačních souborů může umožnit běh kódu mimo tyto kontroly. Přímý přístup z Pythonu k cestám konfigurace, tajných údajů, certifikátů a stavu instalace OrcaSlicer zůstává zablokován, ale podprocesy nejsou omezeny."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "Úprava seznamu oprávnění je vypnuta, dokud je zapnut „Plný přístup“."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "Stav volby „Plný přístup“ není k dispozici."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "Zapnout „Plný přístup“ pro plugin „%s“?\n"
+#~ "\n"
+#~ "„Plný přístup“ vypíná audit oprávnění tohoto pluginu: jeho oprávnění k souborovému systému, síti, procesům, vláknům a událostem se již nekontrolují. Plugin může číst a zapisovat většinu souborů, ke kterým má přístup váš uživatelský účet, včetně spouštěcích skriptů, klíčů SSH a zapisovatelné instalace OrcaSlicer. Úprava spouštěcích nebo aplikačních souborů může umožnit běh kódu mimo tyto kontroly. Přímý přístup z Pythonu k cestám konfigurace, tajných údajů, certifikátů a stavu instalace OrcaSlicer zůstává zablokován, ale podprocesy nejsou omezeny. „Plný přístup“ není sandbox.\n"
+#~ "\n"
+#~ "Zapínejte jej pouze pro plugin, kterému důvěřujete."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "Plugin „%s“ se pokusil provést souborovou operaci, která vyžaduje oprávnění.\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plugin „%s“ se pokusil vytvořit následující soubor:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+#~ msgstr[1] ""
+#~ "Plugin „%s“ se pokusil vytvořit následující soubory:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+#~ msgstr[2] ""
+#~ "Plugin „%s“ se pokusil vytvořit následující soubory:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "Plugin „%s“ se pokusil odstranit následující soubor:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+#~ msgstr[1] ""
+#~ "Plugin „%s“ se pokusil odstranit následující soubory:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
+#~ msgstr[2] ""
+#~ "Plugin „%s“ se pokusil odstranit následující soubory:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "Operace byla zamítnuta. Použijte povolené umístění nebo pro tento plugin zapněte „Plný přístup“, pokud mu důvěřujete."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."

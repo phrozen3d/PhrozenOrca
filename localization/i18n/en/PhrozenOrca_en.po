@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Orca Slicer\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2026-06-17 15:44-0300\n"
 "Last-Translator: Alexandre Folle de Menezes\n"
 "Language-Team: \n"
@@ -133,7 +133,7 @@ msgid "Main"
 msgstr ""
 
 msgid "Auxiliary"
-msgstr ""
+msgstr "Auxiliary"
 
 msgid "left"
 msgstr ""
@@ -292,7 +292,7 @@ msgid "Humidity"
 msgstr ""
 
 msgid "Temperature"
-msgstr ""
+msgstr "Temperature"
 
 msgid "Left Time"
 msgstr ""
@@ -506,7 +506,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 msgid "Color Painting"
-msgstr ""
+msgstr "Color painting"
 
 msgid "Brush shape"
 msgstr ""
@@ -706,7 +706,7 @@ msgid "Object"
 msgstr ""
 
 msgid "Part"
-msgstr ""
+msgstr "Part"
 
 msgid "Relative"
 msgstr ""
@@ -1149,7 +1149,7 @@ msgid "Entering seam painting"
 msgstr ""
 
 msgid "Leaving Seam painting"
-msgstr ""
+msgstr "Leaving Seam Painting"
 
 msgid "Paint-on seam editing"
 msgstr ""
@@ -2076,20 +2076,6 @@ msgstr ""
 msgid "Untitled"
 msgstr ""
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-
-msgid "Profile syncing change"
-msgstr ""
-
-msgid "Learn more"
-msgstr ""
-
 msgid "Reloading network plug-in..."
 msgstr ""
 
@@ -2498,6 +2484,12 @@ msgstr ""
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr ""
 
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
+
 msgid "Import File"
 msgstr ""
 
@@ -2539,7 +2531,7 @@ msgid "Flush options"
 msgstr ""
 
 msgid "Speed"
-msgstr ""
+msgstr "Speed"
 
 msgid "Strength"
 msgstr ""
@@ -2833,19 +2825,19 @@ msgid "Along X Axis"
 msgstr ""
 
 msgid "Mirror along the X axis"
-msgstr ""
+msgstr "Mirror along the X Axis"
 
 msgid "Along Y Axis"
 msgstr ""
 
 msgid "Mirror along the Y axis"
-msgstr ""
+msgstr "Mirror along the Y Axis"
 
 msgid "Along Z Axis"
 msgstr ""
 
 msgid "Mirror along the Z axis"
-msgstr ""
+msgstr "Mirror along the Z Axis"
 
 msgid "Transform"
 msgstr ""
@@ -3297,7 +3289,7 @@ msgid "Settings for height range"
 msgstr ""
 
 msgid "Delete selected"
-msgstr ""
+msgstr "Delete Selected"
 
 msgid "Layer"
 msgstr ""
@@ -3595,7 +3587,7 @@ msgid "The selected material only supports the current fan mode, and it can't be
 msgstr ""
 
 msgid "Cooling"
-msgstr ""
+msgstr "Cooling"
 
 msgid "Heating"
 msgstr ""
@@ -4039,7 +4031,7 @@ msgid "Sending G-code file over LAN"
 msgstr ""
 
 msgid "Sending G-code file to SD card"
-msgstr ""
+msgstr "Sending G-code file to MicroSD card"
 
 #, c-format, boost-format
 msgid "Successfully sent. Close current page in %s s"
@@ -4177,7 +4169,7 @@ msgstr ""
 msgid "GNU Affero General Public License, version 3"
 msgstr ""
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+msgid "Phrozen Orca is based on Orca Slicer"
 msgstr ""
 
 msgid "Libraries"
@@ -4195,6 +4187,9 @@ msgstr ""
 msgid "Build %s"
 msgstr ""
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr ""
 
@@ -4202,9 +4197,6 @@ msgid "OrcaSlicer began in that same spirit, drawing from PrusaSlicer, BambuStud
 msgstr ""
 
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
-msgstr ""
-
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
 msgstr ""
 
 msgid "Script plugin skipped."
@@ -4825,7 +4817,7 @@ msgid ""
 "Zero initial layer height is invalid.\n"
 "\n"
 "The first layer height will be reset to 0.2."
-msgstr ""
+msgstr "Zero first layer height is invalid.\n\nThe first layer height will be reset to 0.2."
 
 msgid ""
 "This setting is only used for tuning model size by small amounts.\n"
@@ -6681,7 +6673,7 @@ msgstr ""
 msgid "Preview"
 msgstr ""
 
-msgid "Project"
+msgid "Device_Console"
 msgstr ""
 
 msgid "Yes"
@@ -6742,9 +6734,6 @@ msgid "Bring back filament presets that a profile update removed from printers t
 msgstr ""
 
 msgid "Troubleshoot Center"
-msgstr ""
-
-msgid "Open Network Test"
 msgstr ""
 
 msgid "Benchmark 3D Scene"
@@ -7032,18 +7021,6 @@ msgstr ""
 msgid "Preset Bundle"
 msgstr ""
 
-msgid "Sync Presets"
-msgstr ""
-
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr ""
-
-msgid "You must be logged in to sync presets from cloud."
-msgstr ""
-
-msgid "Syncing presets from cloud…"
-msgstr ""
-
 msgid "Help"
 msgstr ""
 
@@ -7063,21 +7040,6 @@ msgid "Flow Rate Calibration"
 msgstr ""
 
 msgid "Retraction"
-msgstr ""
-
-msgid "Cornering"
-msgstr ""
-
-msgid "Cornering calibration"
-msgstr ""
-
-msgid "Input Shaping Frequency"
-msgstr ""
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr ""
-
-msgid "Input Shaping"
 msgstr ""
 
 msgid "VFA"
@@ -7532,10 +7494,10 @@ msgid "Name is invalid;"
 msgstr ""
 
 msgid "illegal characters:"
-msgstr ""
+msgstr "Illegal characters:"
 
 msgid "illegal suffix:"
-msgstr ""
+msgstr "Illegal suffix:"
 
 msgid "The name field is not allowed to be empty."
 msgstr ""
@@ -7553,6 +7515,9 @@ msgid "Bind with Pin Code"
 msgstr ""
 
 msgid "Bind with Access Code"
+msgstr ""
+
+msgid "Bind with IP"
 msgstr ""
 
 msgctxt "Quit_Switching"
@@ -7988,7 +7953,7 @@ msgid "Export STL"
 msgstr ""
 
 msgid "Export 3MF"
-msgstr ""
+msgstr "Export 3mf"
 
 msgid "Export Sliced File"
 msgstr ""
@@ -8006,15 +7971,6 @@ msgid "Flow Ratio Calibration"
 msgstr ""
 
 msgid "Retraction Calibration"
-msgstr ""
-
-msgid "Cornering Calibration"
-msgstr ""
-
-msgid "Input Shaping Frequency Calibration"
-msgstr ""
-
-msgid "Input Shaping Damping Calibration"
 msgstr ""
 
 msgid "VFA Calibration"
@@ -8122,9 +8078,6 @@ msgstr ""
 msgid "Open Preset Bundle"
 msgstr ""
 
-msgid "Sign in to sync presets."
-msgstr ""
-
 msgid "Export All Objects as STLs"
 msgstr ""
 
@@ -8152,9 +8105,6 @@ msgstr ""
 msgid "Refresh Plugins"
 msgstr ""
 
-msgid "Install Plugin"
-msgstr ""
-
 msgid "Install Local Plugin"
 msgstr ""
 
@@ -8177,7 +8127,7 @@ msgid "Undo integration was successful."
 msgstr ""
 
 msgid "New network plug-in available."
-msgstr ""
+msgstr "New network plug-in available"
 
 msgid "Details"
 msgstr ""
@@ -8812,7 +8762,7 @@ msgid "Variant"
 msgstr ""
 
 msgid "Nozzle"
-msgstr ""
+msgstr "Nozzle"
 
 msgid "Project Filaments"
 msgstr ""
@@ -9241,6 +9191,9 @@ msgid ""
 "\n"
 msgstr ""
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr ""
 
@@ -9565,16 +9518,10 @@ msgstr ""
 msgid "Synchronize AMS Filament Information"
 msgstr ""
 
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr ""
-
-msgid "Install Plugins"
+msgid "Plugins required by the current preset are missing:"
 msgstr ""
 
 msgid "Local plugins required by the current preset are missing:"
-msgstr ""
-
-msgid "Find on OrcaCloud"
 msgstr ""
 
 msgid "Plugins required by the current preset are not activated:"
@@ -9854,6 +9801,9 @@ msgid "Downloads folder"
 msgstr ""
 
 msgid "Target folder for downloaded items"
+msgstr ""
+
+msgid "Project"
 msgstr ""
 
 msgid "Load All"
@@ -10355,46 +10305,19 @@ msgstr ""
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr ""
 
-msgid "Login region"
-msgstr ""
-
-msgid "Stealth mode"
-msgstr ""
-
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-
-msgid "Hide login side panel"
-msgstr ""
-
-msgid "Hide the login side panel on the home page."
-msgstr ""
-
 msgid "Network test"
 msgstr ""
 
 msgid "Test"
 msgstr ""
 
-msgid "Cloud Providers"
-msgstr ""
-
-msgid "Enable Bambu Cloud"
-msgstr ""
-
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+msgid "Open Network Test"
 msgstr ""
 
 msgid "Update & sync"
 msgstr ""
 
 msgid "Check for stable updates only"
-msgstr ""
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
 msgstr ""
 
 msgid "Filament sync mode"
@@ -10407,15 +10330,6 @@ msgid "Filament & Color"
 msgstr ""
 
 msgid "Color only"
-msgstr ""
-
-msgid "Update built-in presets automatically."
-msgstr ""
-
-msgid "Use encrypted file for token storage"
-msgstr ""
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
 msgstr ""
 
 msgid "Bambu network plug-in"
@@ -10434,7 +10348,7 @@ msgid "Associate"
 msgstr ""
 
 msgid "Associate files to OrcaSlicer"
-msgstr ""
+msgstr "Associate files to Orca Slicer"
 
 msgid "File associations for the Microsoft Store version are managed by Windows Settings."
 msgstr ""
@@ -10596,7 +10510,7 @@ msgid "My Printer"
 msgstr ""
 
 msgid "AMS filaments"
-msgstr ""
+msgstr "AMS filament"
 
 msgid "Left filaments"
 msgstr ""
@@ -12558,7 +12472,7 @@ msgid "Transfer or discard changes"
 msgstr ""
 
 msgid "Old Value"
-msgstr ""
+msgstr "Old value"
 
 msgid "New Value"
 msgstr ""
@@ -13363,6 +13277,9 @@ msgstr ""
 msgid "connecting..."
 msgstr ""
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr ""
+
 msgid "Failed to connect to printer."
 msgstr ""
 
@@ -13373,9 +13290,6 @@ msgid "The printer has already been bound."
 msgstr ""
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
-msgstr ""
-
-msgid "Connecting to printer... The dialog will close later"
 msgstr ""
 
 msgid "Connection failed, please double check IP and Access Code"
@@ -14031,7 +13945,7 @@ msgid "Support enforcers are used but support is not enabled. Please enable supp
 msgstr ""
 
 msgid "Layer height cannot exceed nozzle diameter."
-msgstr ""
+msgstr "Layer height cannot exceed nozzle diameter."
 
 msgid "Bridge line width must not exceed nozzle diameter"
 msgstr ""
@@ -15620,7 +15534,7 @@ msgid "Unloading speed"
 msgstr ""
 
 msgid "Speed used for unloading the filament on the wipe tower (does not affect initial part of unloading just after ramming)."
-msgstr ""
+msgstr "Speed used for unloading the filament on the wipe tower (does not affect initial part of unloading just after ramming)."
 
 msgid "Unloading speed at the start"
 msgstr ""
@@ -17515,7 +17429,7 @@ msgid "Some amount of material in extruder is pulled back to avoid ooze during l
 msgstr ""
 
 msgid "Long retraction when cut (beta)"
-msgstr ""
+msgstr "Long retraction when cut (beta)"
 
 msgid "Experimental feature: Retracting and cutting off the filament at a longer distance during changes to minimize purge. While this reduces flush significantly, it may also raise the risk of nozzle clogs or other printing problems."
 msgstr ""
@@ -18825,7 +18739,7 @@ msgid "Saving"
 msgstr ""
 
 msgid "Fast"
-msgstr ""
+msgstr "Fast"
 
 msgid "This is the width of prime towers."
 msgstr ""
@@ -19038,7 +18952,7 @@ msgid "Wall transition length"
 msgstr ""
 
 msgid "When transitioning between different numbers of walls as the part becomes thinner, a certain amount of space is allotted to split or join the wall segments. It's expressed as a percentage over nozzle diameter."
-msgstr ""
+msgstr "When transitioning between different numbers of walls as the part becomes thinner, a certain amount of space is allotted to split or join the wall segments. It's expressed as a percentage over nozzle diameter."
 
 msgid "Wall transitioning filter margin"
 msgstr ""
@@ -20715,7 +20629,7 @@ msgid "Support: generate contact points"
 msgstr ""
 
 msgid "Loading of a model file failed."
-msgstr ""
+msgstr "Loading of model file failed."
 
 msgid "Meshing of a model file failed or no valid shape."
 msgstr ""
@@ -30650,7 +30564,7 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr ""
 
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
 msgstr ""
 
 msgid "C:\\path\\to\\directory\\*"
@@ -30675,9 +30589,6 @@ msgid "Enter a category and event separated by a colon, such as Socket:socket.__
 msgstr ""
 
 msgid "Socket:socket.__new__"
-msgstr ""
-
-msgid "Full access"
 msgstr ""
 
 msgid "File system"
@@ -30713,15 +30624,6 @@ msgid "File system: Read"
 msgstr ""
 
 msgid "File system: Read and write"
-msgstr ""
-
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr ""
-
-msgid "Permission list editing is disabled while full access is on."
-msgstr ""
-
-msgid "Full access status is unavailable."
 msgstr ""
 
 msgid "No values added."
@@ -30843,15 +30745,6 @@ msgstr ""
 msgid "Refreshing plugins data"
 msgstr ""
 
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-
 msgid "Invalid permission save request."
 msgstr ""
 
@@ -30881,6 +30774,19 @@ msgstr ""
 
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
+msgstr ""
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
 msgstr ""
 
 #, c-format, boost-format
@@ -31628,7 +31534,7 @@ msgstr ""
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
 
 #, c-format, boost-format
@@ -31636,12 +31542,12 @@ msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -31650,12 +31556,12 @@ msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
 msgstr[1] ""
 
@@ -32330,6 +32236,242 @@ msgstr ""
 msgid "Remaining time:"
 msgstr ""
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Printing progress"
+
+msgid "Total："
+msgstr "Total:"
+
+msgid "Start："
+msgstr "Start:"
+
+msgid "Estimated："
+msgstr "Estimated:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "You have completed printing the mall model, \nbut synchronizing rating information has failed."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Manual Adjustment"
+
+msgid "Z-Offset"
+msgstr "Z-Offset"
+
+msgid "Cham"
+msgstr ""
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Please insert the filament wire into the slot and wait until it's on standby"
+
+msgid "Heated Bed"
+msgstr "Heated Bed"
+
+msgid "Print"
+msgstr "Print"
+
+msgid "Quiet"
+msgstr "Quiet"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Shield"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "In Cloud Slicing Queue, there are %s tasks ahead of you."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Spool\nHolder"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr ""
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "Send complete"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr ""
+
+msgid "Connecting to server"
+msgstr ""
+
+msgid "Synchronizing device information"
+msgstr ""
+
+msgid "Synchronizing device information time out"
+msgstr "Synchronizing device information timed out"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "Cannot send a print job while the printer is updating firmware"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr ""
+
+msgid "The printer is busy on other print job"
+msgstr "The printer is busy with another print job."
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr ""
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr ""
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr ""
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr ""
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "A MicroSD card needs to be inserted before printing via LAN."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr ""
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "A MicroSD card needs to be inserted before printing."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "A MicroSD card needs to be inserted to record a timelapse."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "Cannot send the print job to a printer whose firmware must be updated."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "Cannot send a print job for an empty plate."
+
+msgid "This printer does not support printing all plates"
+msgstr ""
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "When spiral vase mode is enabled, machines with I3 structure will not generate timelapse videos."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "The name field is not allowed to be empty."
+
+msgid "The name is not allowed to start with space character."
+msgstr "The name is not allowed to start with a space."
+
+msgid "The name is not allowed to end with space character."
+msgstr "The name is not allowed to end with a space."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr ""
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr ""
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -32412,13 +32554,13 @@ msgstr ""
 msgid ""
 "Auto-Arrange\n"
 "Did you know that you can auto-arrange all the objects in your project?"
-msgstr ""
+msgstr "Auto-Arrange\nDid you know that you can auto-arrange all the objects in your project?"
 
 #: resources/data/hints.ini: [hint:Auto-Orient]
 msgid ""
 "Auto-Orient\n"
 "Did you know that you can rotate objects to an optimal orientation for printing with a simple click?"
-msgstr ""
+msgstr "Auto-Orient\nDid you know that you can rotate objects to an optimal orientation for printing with a simple click?"
 
 #: resources/data/hints.ini: [hint:Lay on Face]
 msgid ""
@@ -32522,7 +32664,7 @@ msgstr ""
 msgid ""
 "Set parameters for multiple objects\n"
 "Did you know that you can set slicing parameters for all selected objects at once?"
-msgstr ""
+msgstr "Set parameters for multiple objects\nDid you know that you can set slicing parameters for all selected objects at once?"
 
 #: resources/data/hints.ini: [hint:Stack objects]
 msgid ""
@@ -32553,4 +32695,4 @@ msgstr ""
 msgid ""
 "Avoid warping\n"
 "Did you know that when printing materials that are prone to warping such as ABS, appropriately increasing the heatbed temperature can reduce the probability of warping?"
-msgstr ""
+msgstr "Avoid warping\nDid you know that when printing materials that are prone to warping such as ABS, appropriately increasing the heatbed temperature can reduce the probability of warping?"

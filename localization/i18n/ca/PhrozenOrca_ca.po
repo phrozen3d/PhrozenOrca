@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-13 21:43-0600\n"
+"POT-Creation-Date: 2026-12-26 17:36+0800\n"
 "PO-Revision-Date: 2025-03-15 10:55+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -2277,27 +2277,6 @@ msgstr "OrcaSlicer ha tingut una excepció no gestionada: %1%"
 msgid "Untitled"
 msgstr "Sense títol"
 
-msgid ""
-"Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
-"\n"
-"To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
-"\n"
-"If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
-msgstr ""
-"Des de la versió 2.4.0, OrcaSlicer sincronitza els perfils d'usuari a través d'Orca Cloud en lloc de Bambu Cloud.\n"
-"\n"
-"Per migrar els teus perfils existents, inicia la sessió a Orca Cloud i es transferiran automàticament. Per obtenir més informació sobre com OrcaSlicer emmagatzema i sincronitza els teus perfils, o per migrar els teus perfils manualment, consulta la nostra wiki.\n"
-"\n"
-"Si no feies servir Bambu Cloud per sincronitzar perfils, aquest canvi no t'afecta i pots ignorar aquest missatge amb tranquil·litat."
-
-# AI Translated
-msgid "Profile syncing change"
-msgstr "Canvi de sincronització del perfil"
-
-# AI Translated
-msgid "Learn more"
-msgstr "Més informació"
-
 msgid "Reloading network plug-in..."
 msgstr "Recarregant el connector de xarxa..."
 
@@ -2814,6 +2793,12 @@ msgstr "Seleccioneu un fitxer de G-code:"
 
 msgid "Could not start URL download. Destination folder is not set. Please choose destination folder in Configuration Wizard."
 msgstr "No s'ha pogut iniciar la descàrrega d'URL. La carpeta de destinació no està definida. Trieu la carpeta de destinació a l'Auxiliar de configuració."
+
+msgid "Insufficient memory, network agent initialize fail"
+msgstr ""
+
+msgid "Insufficient memory, machine manager initialize fail"
+msgstr ""
 
 msgid "Import File"
 msgstr "Importar arxiu"
@@ -4636,8 +4621,8 @@ msgstr "Orca Slicer té llicència sota "
 msgid "GNU Affero General Public License, version 3"
 msgstr "GNU Affero General Public License, versió 3"
 
-msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
-msgstr "Orca Slicer està basat en PrusaSlicer i BambuStudio"
+msgid "Phrozen Orca is based on Orca Slicer"
+msgstr ""
 
 msgid "Libraries"
 msgstr "Llibreries"
@@ -4655,6 +4640,9 @@ msgstr "Sobre %s"
 msgid "Build %s"
 msgstr "Compilació %s"
 
+msgid "Phrozen Orca is based on OrcaSlicer."
+msgstr ""
+
 # AI Translated
 msgid "Open-source slicing stands on a tradition of collaboration and attribution. Slic3r, created by Alessandro Ranellucci and the RepRap community, laid the foundation. PrusaSlicer by Prusa Research built on that work, Bambu Studio forked from PrusaSlicer, and SuperSlicer extended it with community-driven enhancements. Each project carried the work of its predecessors forward, crediting those who came before."
 msgstr "El laminat de codi obert es basa en una tradició de col·laboració i reconeixement. Slic3r, creat per Alessandro Ranellucci i la comunitat RepRap, en va posar els fonaments. PrusaSlicer, de Prusa Research, va construir sobre aquest treball; Bambu Studio va sorgir com a bifurcació de PrusaSlicer, i SuperSlicer el va ampliar amb millores impulsades per la comunitat. Cada projecte ha portat més enllà el treball dels seus predecessors, reconeixent els qui el van precedir."
@@ -4666,10 +4654,6 @@ msgstr "OrcaSlicer va néixer amb aquest mateix esperit, inspirant-se en PrusaSl
 # AI Translated
 msgid "Today, OrcaSlicer is the most widely used and actively developed open-source slicer in the 3D printing community. Many of its innovations have been adopted by other slicers, making it a driving force for the entire industry."
 msgstr "Avui, OrcaSlicer és el laminador de codi obert més utilitzat i amb un desenvolupament més actiu de la comunitat d'impressió 3D. Moltes de les seves innovacions han estat adoptades per altres laminadors, cosa que el converteix en una força motriu per a tot el sector."
-
-# AI Translated
-msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
-msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd. Tots els drets reservats"
 
 # AI Translated
 msgid "Script plugin skipped."
@@ -7481,8 +7465,8 @@ msgstr "Preparació"
 msgid "Preview"
 msgstr "Previsualització"
 
-msgid "Project"
-msgstr "Projecte"
+msgid "Device_Console"
+msgstr ""
 
 msgid "Yes"
 msgstr "Sí"
@@ -7547,9 +7531,6 @@ msgstr "Recupereu els perfils de filament que una actualització de perfils ha e
 # AI Translated
 msgid "Troubleshoot Center"
 msgstr "Centre de resolució de problemes"
-
-msgid "Open Network Test"
-msgstr "Obrir Test de Xarxa"
 
 # AI Translated
 msgid "Benchmark 3D Scene"
@@ -7850,22 +7831,6 @@ msgstr "Obrir l'Accés ràpid"
 msgid "Preset Bundle"
 msgstr "Paquet de perfils"
 
-# AI Translated
-msgid "Sync Presets"
-msgstr "Sincronitzar els perfils"
-
-# AI Translated
-msgid "Pull and apply the latest presets from OrcaCloud"
-msgstr "Baixar i aplicar els perfils més recents d'OrcaCloud"
-
-# AI Translated
-msgid "You must be logged in to sync presets from cloud."
-msgstr "Heu d'haver iniciat sessió per sincronitzar els perfils des del núvol."
-
-# AI Translated
-msgid "Syncing presets from cloud…"
-msgstr "S'estan sincronitzant els perfils des del núvol…"
-
 msgid "Help"
 msgstr "Ajuda"
 
@@ -7887,21 +7852,6 @@ msgstr "Calibratge de Ratio de Flux"
 
 msgid "Retraction"
 msgstr "Retracció"
-
-msgid "Cornering"
-msgstr "Gestió de cantonades"
-
-msgid "Cornering calibration"
-msgstr "Calibratge de gestió de cantonades"
-
-msgid "Input Shaping Frequency"
-msgstr "Freqüència d'Input Shaping"
-
-msgid "Input Shaping Damping/zeta factor"
-msgstr "Factor d'amortiment/zeta d'Input Shaping"
-
-msgid "Input Shaping"
-msgstr "Input Shaping"
 
 msgid "VFA"
 msgstr "VFA"
@@ -8401,6 +8351,9 @@ msgstr "Enllaçar amb codi PIN"
 
 msgid "Bind with Access Code"
 msgstr "Enllaçar amb el codi d'accés"
+
+msgid "Bind with IP"
+msgstr ""
 
 msgctxt "Quit_Switching"
 msgid "Quit"
@@ -8905,18 +8858,6 @@ msgid "Retraction Calibration"
 msgstr "Calibratge de retracció"
 
 # AI Translated
-msgid "Cornering Calibration"
-msgstr "Calibratge de gestió de cantonades"
-
-# AI Translated
-msgid "Input Shaping Frequency Calibration"
-msgstr "Calibratge de freqüència d'Input Shaping"
-
-# AI Translated
-msgid "Input Shaping Damping Calibration"
-msgstr "Calibratge d'esmorteïment d'Input Shaping"
-
-# AI Translated
 msgid "VFA Calibration"
 msgstr "Calibratge VFA"
 
@@ -9057,10 +8998,6 @@ msgid "Open Preset Bundle"
 msgstr "Obrir el paquet de perfils"
 
 # AI Translated
-msgid "Sign in to sync presets."
-msgstr "Inicieu sessió per sincronitzar els perfils."
-
-# AI Translated
 msgid "Export All Objects as STLs"
 msgstr "Exportar tots els objectes com a diferents STL"
 
@@ -9095,10 +9032,6 @@ msgstr "Obrir els connectors"
 # AI Translated
 msgid "Refresh Plugins"
 msgstr "Actualitzar els connectors"
-
-# AI Translated
-msgid "Install Plugin"
-msgstr "Instal·lar el connector"
 
 # AI Translated
 msgid "Install Local Plugin"
@@ -10343,6 +10276,9 @@ msgstr ""
 "S'han detectat els problemes següents del mode paral·lel IDEX/IQEX:\n"
 "\n"
 
+msgid "Phrozen Orca does not support this action."
+msgstr ""
+
 msgid "Network plug-in switched successfully."
 msgstr "Connector de xarxa canviat correctament."
 
@@ -10709,21 +10645,12 @@ msgstr "Pàgina del dispositiu"
 msgid "Synchronize AMS Filament Information"
 msgstr "Sincronitza la informació del filament de l'AMS"
 
-# AI Translated
-msgid "OrcaCloud plugins required by the current preset are not installed:"
-msgstr "Els connectors d'OrcaCloud requerits pel perfil actual no estan instal·lats:"
-
-# AI Translated
-msgid "Install Plugins"
-msgstr "Instal·lar els connectors"
+msgid "Plugins required by the current preset are missing:"
+msgstr ""
 
 # AI Translated
 msgid "Local plugins required by the current preset are missing:"
 msgstr "Falten connectors locals requerits pel perfil actual:"
-
-# AI Translated
-msgid "Find on OrcaCloud"
-msgstr "Cercar a OrcaCloud"
 
 # AI Translated
 msgid "Plugins required by the current preset are not activated:"
@@ -11035,6 +10962,9 @@ msgstr "Carpeta de descàrregues"
 
 msgid "Target folder for downloaded items"
 msgstr "Carpeta de destinació per als elements descarregats"
+
+msgid "Project"
+msgstr "Projecte"
 
 msgid "Load All"
 msgstr "Carrega-ho tot"
@@ -11676,30 +11606,6 @@ msgstr "Filaments translúcids"
 msgid "Draw the toolpaths of filaments whose color is partly transparent as see-through, as the 3D view draws their objects. Turn it off to draw every filament opaque."
 msgstr "Dibuixa de manera translúcida les trajectòries d'eina dels filaments amb un color parcialment transparent, tal com la vista 3D dibuixa els seus objectes. Desactiveu-ho per dibuixar tots els filaments opacs."
 
-msgid "Login region"
-msgstr "Regió d'inici de sessió"
-
-msgid "Stealth mode"
-msgstr "Mode silenciós"
-
-# AI Translated
-msgid ""
-"This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
-"\n"
-"Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
-msgstr ""
-"Això desactiva totes les funcions al núvol, inclosa la sincronització de perfils amb Orca Cloud. Els usuaris que prefereixin treballar completament fora de línia poden activar aquesta opció.\n"
-"\n"
-"Nota: quan el Mode Sigil·lós està activat, no es farà cap còpia de seguretat dels vostres perfils d'usuari a Orca Cloud."
-
-# AI Translated
-msgid "Hide login side panel"
-msgstr "Amagar el panell lateral d'inici de sessió"
-
-# AI Translated
-msgid "Hide the login side panel on the home page."
-msgstr "Amaga el panell lateral d'inici de sessió a la pàgina d'inici."
-
 msgid "Network test"
 msgstr "Prova de Xarxa"
 
@@ -11707,26 +11613,14 @@ msgstr "Prova de Xarxa"
 msgid "Test"
 msgstr "Provar"
 
-# AI Translated
-msgid "Cloud Providers"
-msgstr "Proveïdors de núvol"
-
-# AI Translated
-msgid "Enable Bambu Cloud"
-msgstr "Activar Bambu Cloud"
-
-# AI Translated
-msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
-msgstr "Permet iniciar sessió a Bambu Cloud juntament amb Orca Cloud. Quan s'activa, apareix una secció d'inici de sessió de Bambu a la pàgina d'inici."
+msgid "Open Network Test"
+msgstr "Obrir Test de Xarxa"
 
 msgid "Update & sync"
 msgstr "Actualitza i sincronitza"
 
 msgid "Check for stable updates only"
 msgstr "Comprovar només si hi ha actualitzacions estables"
-
-msgid "Auto sync user presets (Printer/Filament/Process)"
-msgstr "Sincronització automàtica dels perfils de l'usuari ( Impressora/Filament/Processament )"
 
 msgid "Filament sync mode"
 msgstr "Mode de sincronització de filament"
@@ -11739,15 +11633,6 @@ msgstr "Filament i color"
 
 msgid "Color only"
 msgstr "Només color"
-
-msgid "Update built-in presets automatically."
-msgstr "Actualitzar els perfils de fàbrica automàticament."
-
-msgid "Use encrypted file for token storage"
-msgstr "Utilitza fitxer xifrat per a l'emmagatzematge de tokens"
-
-msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
-msgstr "Emmagatzema els tokens d'autenticació en un fitxer xifrat en lloc del clauer del sistema. (Requereix reinici)"
 
 # AI Translated
 msgid "Bambu network plug-in"
@@ -15144,6 +15029,9 @@ msgstr "IP i Codi d'Accés verificats! Podeu tancar la finestra"
 msgid "connecting..."
 msgstr "connectant..."
 
+msgid "Connecting to printer... The dialog will close later"
+msgstr "S'està connectant a la impressora... El diàleg es tancarà més tard"
+
 msgid "Failed to connect to printer."
 msgstr "No s'ha pogut connectar a la impressora."
 
@@ -15155,9 +15043,6 @@ msgstr "La impressora ja ha estat vinculada."
 
 msgid "The printer mode is incorrect, please switch to LAN Only."
 msgstr "El mode d'impressora és incorrecte, canvieu a Només LAN."
-
-msgid "Connecting to printer... The dialog will close later"
-msgstr "S'està connectant a la impressora... El diàleg es tancarà més tard"
 
 msgid "Connection failed, please double check IP and Access Code"
 msgstr "S'ha produït un error de Connexió, comproveu la IP i el Codi d'Accés"
@@ -36603,9 +36488,8 @@ msgctxt "Permission category"
 msgid "Events"
 msgstr "Esdeveniments"
 
-# AI Translated
-msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
-msgstr "Introduïu un camí absolut en aquest ordinador. Afegiu /* al final per incloure la carpeta i tot el que hi ha a sota; no s'accepta cap altre comodí. Un permís de lectura/escriptura pot crear fitxers mitjançant open(), però no cobreix els esdeveniments de creació o d'esborrat com os.mkdir i os.remove. Sense \"Accés complet\", cada un d'aquests esdeveniments fora de les carpetes permeses necessita la seva pròpia aprovació, que no es desa mai. Quan un connector s'executa en segon pla, aquests esdeveniments es deneguen sense preguntar."
+msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+msgstr ""
 
 # AI Translated
 msgid "C:\\path\\to\\directory\\*"
@@ -36638,10 +36522,6 @@ msgstr "Introduïu una categoria i un esdeveniment separats per dos punts, com a
 # AI Translated
 msgid "Socket:socket.__new__"
 msgstr "Socket:socket.__new__"
-
-# AI Translated
-msgid "Full access"
-msgstr "Accés complet"
 
 # AI Translated
 msgid "File system"
@@ -36688,18 +36568,6 @@ msgstr "Sistema de fitxers: Lectura"
 # AI Translated
 msgid "File system: Read and write"
 msgstr "Sistema de fitxers: Lectura i escriptura"
-
-# AI Translated
-msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
-msgstr "\"Accés complet\" omet les comprovacions de permisos. El connector pot llegir i escriure la majoria dels fitxers als quals teniu accés; modificar fitxers d'inici o de l'aplicació pot permetre que s'executi codi fora d'aquestes comprovacions. L'accés directe des de Python als camins de configuració, secrets, certificats i estat d'instal·lació d'OrcaSlicer continua bloquejat, però els subprocessos no estan restringits."
-
-# AI Translated
-msgid "Permission list editing is disabled while full access is on."
-msgstr "L'edició de la llista de permisos està desactivada mentre \"Accés complet\" està activat."
-
-# AI Translated
-msgid "Full access status is unavailable."
-msgstr "L'estat d'\"Accés complet\" no està disponible."
 
 # AI Translated
 msgid "No values added."
@@ -36859,21 +36727,6 @@ msgid "Refreshing plugins data"
 msgstr "Actualitzant les dades dels connectors"
 
 # AI Translated
-#, c-format, boost-format
-msgid ""
-"Enable full access for \"%s\"?\n"
-"\n"
-"Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
-"\n"
-"Only enable this for a plugin you trust."
-msgstr ""
-"Voleu activar \"Accés complet\" per a \"%s\"?\n"
-"\n"
-"\"Accés complet\" desactiva l'auditoria de permisos d'aquest connector: els seus permisos de sistema de fitxers, xarxa, processos, fils d'execució i esdeveniments ja no es comproven. El connector pot llegir i escriure la majoria dels fitxers als quals té accés el vostre compte d'usuari, inclosos els scripts d'inici, les claus SSH i una instal·lació d'OrcaSlicer amb permisos d'escriptura. Modificar fitxers d'inici o de l'aplicació pot permetre que s'executi codi fora d'aquestes comprovacions. L'accés directe des de Python als camins de configuració, secrets, certificats i estat d'instal·lació d'OrcaSlicer continua bloquejat, però els subprocessos no estan restringits. \"Accés complet\" no és un entorn aïllat.\n"
-"\n"
-"Activeu-ho només per a un connector en què confieu."
-
-# AI Translated
 msgid "Invalid permission save request."
 msgstr "La sol·licitud per desar els permisos no és vàlida."
 
@@ -36912,6 +36765,19 @@ msgstr "No s'ha trobat el manifest del connector."
 #, c-format, boost-format
 msgid "Activating \"%s\"..."
 msgstr "Activant \"%s\"..."
+
+#. TRN %1% is the capability name, %2% is the plugin name.
+#, boost-format
+msgid ""
+"\"%1%\" from the plugin \"%2%\" can change slicing results and G-code.\n"
+"\n"
+"Changes made to the G-code during export do not appear in the preview. A wrong change can cause a failed print or damage the printer.\n"
+"\n"
+"Only enable it if you trust the plugin. Do you want to enable it?"
+msgstr ""
+
+msgid "This plugin can change your prints"
+msgstr ""
 
 # AI Translated
 #, c-format, boost-format
@@ -37901,62 +37767,40 @@ msgstr "Sol·licitud de permís del connector"
 msgid "Plugin permissions"
 msgstr "Permisos del connector"
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr ""
-"El connector \"%s\" ha intentat fer una operació de fitxers que requereix permís.\n"
-"\n"
-"L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to create the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to create the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"El connector \"%s\" ha intentat crear el fitxer següent:\n"
-"%s\n"
-"\n"
-"L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 msgstr[1] ""
-"El connector \"%s\" ha intentat crear els fitxers següents:\n"
-"%s\n"
-"\n"
-"L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 
-# AI Translated
 #, c-format, boost-format
 msgid ""
 "Plugin \"%s\" tried to delete the following file:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgid_plural ""
 "Plugin \"%s\" tried to delete the following files:\n"
 "%s\n"
 "\n"
-"The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+"The operation was denied. Use an allowed location."
 msgstr[0] ""
-"El connector \"%s\" ha intentat esborrar el fitxer següent:\n"
-"%s\n"
-"\n"
-"L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 msgstr[1] ""
-"El connector \"%s\" ha intentat esborrar els fitxers següents:\n"
-"%s\n"
-"\n"
-"L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 
 # AI Translated
 msgid "Plugin operation denied"
@@ -38836,6 +38680,242 @@ msgstr "Temps estimat:"
 msgid "Remaining time:"
 msgstr "Temps restant:"
 
+msgid "Connection to PhrozenConnect is working correctly."
+msgstr ""
+
+msgid "Could not connect to PhrozenConnect"
+msgstr ""
+
+msgid "Printing Progress"
+msgstr "Progrés de la impressió"
+
+msgid "Total："
+msgstr "Total:"
+
+msgid "Start："
+msgstr "Iniciar:"
+
+msgid "Estimated："
+msgstr "Estimat:"
+
+msgid ""
+"You have completed printing the mall model, \n"
+"but the synchronization of rating information has failed."
+msgstr "Heu acabat d'imprimir el model de mostra, \nPerò la sincronització de la informació de valoració ha fallat."
+
+msgid "Console Page"
+msgstr ""
+
+msgid "Turn On/Off Camera"
+msgstr ""
+
+msgid "Turn On/Off Light"
+msgstr ""
+
+msgid "Manual Adjustment"
+msgstr "Ajust manual"
+
+msgid "Z-Offset"
+msgstr "Desplaçament Z"
+
+msgid "Cham"
+msgstr "Cambra"
+
+msgid "Please insert the filament wire into the slot and wait until it's on standby"
+msgstr "Inseriu el fil de filament a la ranura i espereu fins que estigui en espera"
+
+msgid "Heated Bed"
+msgstr "Llit calent"
+
+msgid "Print"
+msgstr "Impressió"
+
+msgid "Quiet"
+msgstr "Silenciós"
+
+msgid "Turbo"
+msgstr "Turbo"
+
+msgid "Shield"
+msgstr "Escut"
+
+#, c-format, boost-format
+msgid "In Cloud Slicing Queue, there are %s tasks ahead."
+msgstr "A la cua de laminat al núvol, hi ha %s tasques per davant."
+
+msgid "Printing..."
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Print Complete"
+msgstr ""
+
+msgid "Print Cancelled"
+msgstr ""
+
+msgid "Print Error"
+msgstr ""
+
+msgid "Standby"
+msgstr ""
+
+msgid "Waiting..."
+msgstr ""
+
+msgid ""
+"Automatically check your 3D printer conditions and detect\n"
+"any errors to maintain its optimal performance."
+msgstr ""
+
+msgid "Auto-Leveling"
+msgstr ""
+
+msgid "Not supported operator!!!"
+msgstr ""
+
+msgid "Please connect to a Phrozen printer first."
+msgstr ""
+
+msgid "Failed to start calibration. Please check the connection and try again."
+msgstr ""
+
+msgid "Firmware restarting..."
+msgstr ""
+
+msgid "Firmware restart complete."
+msgstr ""
+
+msgid "Firmware restart failed. Please power-cycle the printer."
+msgstr ""
+
+msgid ""
+"Spool\n"
+"Holder"
+msgstr "Suport de\nBobina"
+
+msgid "Unload All Slots"
+msgstr ""
+
+msgid "Send print job to"
+msgstr "Enviar treball d'impressió a"
+
+msgid "Key In"
+msgstr ""
+
+msgid "Auto Leveling"
+msgstr ""
+
+msgid "Chroma Kit"
+msgstr ""
+
+msgid "send completed"
+msgstr "enviament completat"
+
+msgid "No login account, only printers in LAN mode are displayed"
+msgstr "No hi ha compte d'inici de sessió, només es mostren impressores en mode LAN"
+
+msgid "Connecting to server"
+msgstr "Connectant amb el servidor"
+
+msgid "Synchronizing device information"
+msgstr "Sincronitzant informació del dispositiu"
+
+msgid "Synchronizing device information time out"
+msgstr "Finalització del temps de sincronització de la informació del dispositiu"
+
+msgid "Cannot send the print job when the printer is updating firmware"
+msgstr "No es pot enviar el treball d'impressió quan la impressora està actualitzant el firmware"
+
+msgid "The printer is executing instructions. Please restart printing after it ends"
+msgstr "La impressora està executant instruccions. Reinicieu la impressió un cop finalitzi"
+
+msgid "The printer is busy on other print job"
+msgstr "La impressora està ocupada en altres treballs d'impressió"
+
+#, c-format, boost-format
+msgid "Filament %s exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "El filament %s supera el nombre de ranures AMS. Actualitzeu el firmware de la impressora per a que admeti l'assignació de ranures AMS."
+
+msgid "Filament exceeds the number of AMS slots. Please update the printer firmware to support AMS slot assignment."
+msgstr "El filament supera el nombre de ranures AMS. Actualitzeu el firmware de la impressora per a que admeti l'assignació de ranures AMS."
+
+msgid "Filaments to AMS slots mappings have been established. You can click a filament above to change its mapping AMS slot"
+msgstr "S'han establert mapeigs de filaments a ranures AMS. Podeu fer clic a un filament de dalt per canviar la vostra assignació de ranura AMS"
+
+msgid "Please click each filament above to specify its mapping AMS slot before sending the print job"
+msgstr "Feu clic a cada filament de dalt per especificar la vostra assignació de ranura AMS abans d'enviar el treball d'impressió"
+
+msgid "An SD card needs to be inserted before printing via LAN."
+msgstr "Cal inserir una targeta SD abans d'imprimir mitjançant LAN."
+
+msgid "The printer firmware only supports sequential mapping of filament => AMS slot."
+msgstr "El firmware de la impressora només admet el mapejat seqüencial de filament => ranura AMS."
+
+msgid "An SD card needs to be inserted before printing."
+msgstr "Cal inserir una targeta SD abans d'imprimir."
+
+msgid "An SD card needs to be inserted to record timelapse."
+msgstr "Cal inserir una targeta SD per gravar el timelapse."
+
+msgid "Cannot send the print job to a printer whose firmware is required to get updated."
+msgstr "No es pot enviar el treball d'impressió a una impressora el firmware de la qual necessita una actualització."
+
+msgid "Cannot send the print job for empty plate"
+msgstr "No es pot enviar el treball d'impressió d'una Base Buida"
+
+msgid "This printer does not support printing all plates"
+msgstr "Aquesta impressora no admet impressió de Totes les Plaques"
+
+msgid "When enable spiral vase mode, machines with I3 structure will not generate timelapse videos."
+msgstr "Quan s'habilita el mode Gerro Espiral, les màquines amb estructura I3 no generaran vídeos timelapse."
+
+msgid "Reconfiguring filament usage"
+msgstr ""
+
+msgid "Rewriting G-code, please wait..."
+msgstr ""
+
+msgid "Please complete slicing before changing the filament channel, then send again."
+msgstr ""
+
+msgid "Failed to rewrite G-code:"
+msgstr ""
+
+msgid "The name is not allowed to be empty."
+msgstr "No es permet que el nom estigui buit."
+
+msgid "The name is not allowed to start with space character."
+msgstr "No es permet que el nom comenci amb caràcter d'espai."
+
+msgid "The name is not allowed to end with space character."
+msgstr "No es permet que el nom acabi amb caràcter d'espai."
+
+msgid "Searching..."
+msgstr ""
+
+msgid "Step 1. Please confirm Phrozen Orca and your printer are in the same LAN."
+msgstr "Pas 1. Confirmeu que Orca Slicer i la vostra impressora estan a la mateixa LAN."
+
+msgid "Step 2. Check ip address from your phrozen machine and key in to connect."
+msgstr ""
+
+msgid "Connecting to printer"
+msgstr "Connectant amb la impressora"
+
+msgid "IP address not set"
+msgstr ""
+
+msgid "Connecting to printer success! The dialog will close later"
+msgstr ""
+
+msgid "Failed to connect to printer... The dialog will close later"
+msgstr ""
+
+msgid "History Device"
+msgstr ""
+
 #: resources/data/hints.ini: [hint:Precise wall]
 msgid ""
 "Precise wall\n"
@@ -39136,6 +39216,237 @@ msgid ""
 msgstr ""
 "Evitar la deformació( warping )\n"
 "Sabíeu que quan imprimiu materials propensos a deformar-se, com ara l'ABS, augmentar adequadament la temperatura del llit pot reduir la probabilitat de deformació?"
+
+#~ msgid ""
+#~ "Since version 2.4.0, OrcaSlicer syncs user profiles through Orca Cloud instead of Bambu Cloud.\n"
+#~ "\n"
+#~ "To migrate your existing profiles, log in to Orca Cloud and they will be transferred automatically. To learn more about how OrcaSlicer stores and syncs your profiles, or to migrate your presets manually, check out our wiki.\n"
+#~ "\n"
+#~ "If you did not use Bambu Cloud to sync profiles, this change does not affect you and you can safely ignore this message."
+#~ msgstr ""
+#~ "Des de la versió 2.4.0, OrcaSlicer sincronitza els perfils d'usuari a través d'Orca Cloud en lloc de Bambu Cloud.\n"
+#~ "\n"
+#~ "Per migrar els teus perfils existents, inicia la sessió a Orca Cloud i es transferiran automàticament. Per obtenir més informació sobre com OrcaSlicer emmagatzema i sincronitza els teus perfils, o per migrar els teus perfils manualment, consulta la nostra wiki.\n"
+#~ "\n"
+#~ "Si no feies servir Bambu Cloud per sincronitzar perfils, aquest canvi no t'afecta i pots ignorar aquest missatge amb tranquil·litat."
+
+# AI Translated
+#~ msgid "Profile syncing change"
+#~ msgstr "Canvi de sincronització del perfil"
+
+# AI Translated
+#~ msgid "Learn more"
+#~ msgstr "Més informació"
+
+#~ msgid "Orca Slicer is based on PrusaSlicer and BambuStudio"
+#~ msgstr "Orca Slicer està basat en PrusaSlicer i BambuStudio"
+
+# AI Translated
+#~ msgid "Copyright(C) 2026 OrcaSlicer Pte Ltd All Rights Reserved"
+#~ msgstr "Copyright(C) 2026 OrcaSlicer Pte Ltd. Tots els drets reservats"
+
+# AI Translated
+#~ msgid "Sync Presets"
+#~ msgstr "Sincronitzar els perfils"
+
+# AI Translated
+#~ msgid "Pull and apply the latest presets from OrcaCloud"
+#~ msgstr "Baixar i aplicar els perfils més recents d'OrcaCloud"
+
+# AI Translated
+#~ msgid "You must be logged in to sync presets from cloud."
+#~ msgstr "Heu d'haver iniciat sessió per sincronitzar els perfils des del núvol."
+
+# AI Translated
+#~ msgid "Syncing presets from cloud…"
+#~ msgstr "S'estan sincronitzant els perfils des del núvol…"
+
+#~ msgid "Cornering"
+#~ msgstr "Gestió de cantonades"
+
+#~ msgid "Cornering calibration"
+#~ msgstr "Calibratge de gestió de cantonades"
+
+#~ msgid "Input Shaping Frequency"
+#~ msgstr "Freqüència d'Input Shaping"
+
+#~ msgid "Input Shaping Damping/zeta factor"
+#~ msgstr "Factor d'amortiment/zeta d'Input Shaping"
+
+#~ msgid "Input Shaping"
+#~ msgstr "Input Shaping"
+
+# AI Translated
+#~ msgid "Cornering Calibration"
+#~ msgstr "Calibratge de gestió de cantonades"
+
+# AI Translated
+#~ msgid "Input Shaping Frequency Calibration"
+#~ msgstr "Calibratge de freqüència d'Input Shaping"
+
+# AI Translated
+#~ msgid "Input Shaping Damping Calibration"
+#~ msgstr "Calibratge d'esmorteïment d'Input Shaping"
+
+# AI Translated
+#~ msgid "Sign in to sync presets."
+#~ msgstr "Inicieu sessió per sincronitzar els perfils."
+
+# AI Translated
+#~ msgid "Install Plugin"
+#~ msgstr "Instal·lar el connector"
+
+# AI Translated
+#~ msgid "OrcaCloud plugins required by the current preset are not installed:"
+#~ msgstr "Els connectors d'OrcaCloud requerits pel perfil actual no estan instal·lats:"
+
+# AI Translated
+#~ msgid "Install Plugins"
+#~ msgstr "Instal·lar els connectors"
+
+# AI Translated
+#~ msgid "Find on OrcaCloud"
+#~ msgstr "Cercar a OrcaCloud"
+
+#~ msgid "Login region"
+#~ msgstr "Regió d'inici de sessió"
+
+#~ msgid "Stealth mode"
+#~ msgstr "Mode silenciós"
+
+# AI Translated
+#~ msgid ""
+#~ "This disables all cloud features, including Orca Cloud profile syncing. Users who prefer to work entirely offline can enable this option.\n"
+#~ "\n"
+#~ "Note: When Stealth Mode is enabled, your user profiles will not be backed up to Orca Cloud."
+#~ msgstr ""
+#~ "Això desactiva totes les funcions al núvol, inclosa la sincronització de perfils amb Orca Cloud. Els usuaris que prefereixin treballar completament fora de línia poden activar aquesta opció.\n"
+#~ "\n"
+#~ "Nota: quan el Mode Sigil·lós està activat, no es farà cap còpia de seguretat dels vostres perfils d'usuari a Orca Cloud."
+
+# AI Translated
+#~ msgid "Hide login side panel"
+#~ msgstr "Amagar el panell lateral d'inici de sessió"
+
+# AI Translated
+#~ msgid "Hide the login side panel on the home page."
+#~ msgstr "Amaga el panell lateral d'inici de sessió a la pàgina d'inici."
+
+# AI Translated
+#~ msgid "Cloud Providers"
+#~ msgstr "Proveïdors de núvol"
+
+# AI Translated
+#~ msgid "Enable Bambu Cloud"
+#~ msgstr "Activar Bambu Cloud"
+
+# AI Translated
+#~ msgid "Allow logging into Bambu Cloud alongside Orca Cloud. When enabled, a Bambu login section appears on the homepage."
+#~ msgstr "Permet iniciar sessió a Bambu Cloud juntament amb Orca Cloud. Quan s'activa, apareix una secció d'inici de sessió de Bambu a la pàgina d'inici."
+
+#~ msgid "Auto sync user presets (Printer/Filament/Process)"
+#~ msgstr "Sincronització automàtica dels perfils de l'usuari ( Impressora/Filament/Processament )"
+
+#~ msgid "Update built-in presets automatically."
+#~ msgstr "Actualitzar els perfils de fàbrica automàticament."
+
+#~ msgid "Use encrypted file for token storage"
+#~ msgstr "Utilitza fitxer xifrat per a l'emmagatzematge de tokens"
+
+#~ msgid "Store authentication tokens in an encrypted file instead of the system keychain. (Requires restart)"
+#~ msgstr "Emmagatzema els tokens d'autenticació en un fitxer xifrat en lloc del clauer del sistema. (Requereix reinici)"
+
+# AI Translated
+#~ msgid "Enter an absolute path on this computer. Add /* at the end to include the folder and everything below it; no other wildcard is accepted. A read/write grant can create files through open(), but it does not cover create or delete events such as os.mkdir and os.remove. Without Full access, each such event outside allowed folders needs its own approval, which is never saved. When a plugin runs in the background, these events are denied without asking."
+#~ msgstr "Introduïu un camí absolut en aquest ordinador. Afegiu /* al final per incloure la carpeta i tot el que hi ha a sota; no s'accepta cap altre comodí. Un permís de lectura/escriptura pot crear fitxers mitjançant open(), però no cobreix els esdeveniments de creació o d'esborrat com os.mkdir i os.remove. Sense \"Accés complet\", cada un d'aquests esdeveniments fora de les carpetes permeses necessita la seva pròpia aprovació, que no es desa mai. Quan un connector s'executa en segon pla, aquests esdeveniments es deneguen sense preguntar."
+
+# AI Translated
+#~ msgid "Full access"
+#~ msgstr "Accés complet"
+
+# AI Translated
+#~ msgid "Full access bypasses permission checks. The plugin can read and write most files you can access; modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted."
+#~ msgstr "\"Accés complet\" omet les comprovacions de permisos. El connector pot llegir i escriure la majoria dels fitxers als quals teniu accés; modificar fitxers d'inici o de l'aplicació pot permetre que s'executi codi fora d'aquestes comprovacions. L'accés directe des de Python als camins de configuració, secrets, certificats i estat d'instal·lació d'OrcaSlicer continua bloquejat, però els subprocessos no estan restringits."
+
+# AI Translated
+#~ msgid "Permission list editing is disabled while full access is on."
+#~ msgstr "L'edició de la llista de permisos està desactivada mentre \"Accés complet\" està activat."
+
+# AI Translated
+#~ msgid "Full access status is unavailable."
+#~ msgstr "L'estat d'\"Accés complet\" no està disponible."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Enable full access for \"%s\"?\n"
+#~ "\n"
+#~ "Full access turns off permission auditing for this plugin: its file system, network, process, thread and event permissions are no longer checked. The plugin can read and write most files your user account can access, including startup scripts, SSH keys and a writable OrcaSlicer installation. Modifying startup or application files can let code run outside these checks. Direct Python access to OrcaSlicer's configuration, secret, certificate and install-state paths stays blocked, but subprocesses are not restricted. Full access is not a sandbox.\n"
+#~ "\n"
+#~ "Only enable this for a plugin you trust."
+#~ msgstr ""
+#~ "Voleu activar \"Accés complet\" per a \"%s\"?\n"
+#~ "\n"
+#~ "\"Accés complet\" desactiva l'auditoria de permisos d'aquest connector: els seus permisos de sistema de fitxers, xarxa, processos, fils d'execució i esdeveniments ja no es comproven. El connector pot llegir i escriure la majoria dels fitxers als quals té accés el vostre compte d'usuari, inclosos els scripts d'inici, les claus SSH i una instal·lació d'OrcaSlicer amb permisos d'escriptura. Modificar fitxers d'inici o de l'aplicació pot permetre que s'executi codi fora d'aquestes comprovacions. L'accés directe des de Python als camins de configuració, secrets, certificats i estat d'instal·lació d'OrcaSlicer continua bloquejat, però els subprocessos no estan restringits. \"Accés complet\" no és un entorn aïllat.\n"
+#~ "\n"
+#~ "Activeu-ho només per a un connector en què confieu."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to perform a file operation that requires permission.\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr ""
+#~ "El connector \"%s\" ha intentat fer una operació de fitxers que requereix permís.\n"
+#~ "\n"
+#~ "L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to create the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to create the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "El connector \"%s\" ha intentat crear el fitxer següent:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
+#~ msgstr[1] ""
+#~ "El connector \"%s\" ha intentat crear els fitxers següents:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
+
+# AI Translated
+#, c-format, boost-format
+#~ msgid ""
+#~ "Plugin \"%s\" tried to delete the following file:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgid_plural ""
+#~ "Plugin \"%s\" tried to delete the following files:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "The operation was denied. Use an allowed location or enable Full access for this plugin if you trust it."
+#~ msgstr[0] ""
+#~ "El connector \"%s\" ha intentat esborrar el fitxer següent:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
+#~ msgstr[1] ""
+#~ "El connector \"%s\" ha intentat esborrar els fitxers següents:\n"
+#~ "%s\n"
+#~ "\n"
+#~ "L'operació s'ha denegat. Utilitzeu una ubicació permesa o activeu \"Accés complet\" per a aquest connector si hi confieu."
 
 # AI Translated
 #~ msgid "Disable spiral vase mode and set bottom shell layers above zero to edit bottom shell thickness."
