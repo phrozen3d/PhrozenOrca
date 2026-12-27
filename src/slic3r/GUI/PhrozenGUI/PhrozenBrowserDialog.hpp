@@ -33,7 +33,6 @@ private:
 	wxStaticText *label;
 	std::unique_ptr<wxTimer> timer;
 	unsigned timer_state;
-	Slic3r::PrinterTechnology tech;
 
 	void on_timer(wxTimerEvent &);
     void on_timer_process();

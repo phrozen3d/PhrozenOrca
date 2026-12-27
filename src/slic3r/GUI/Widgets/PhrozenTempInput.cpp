@@ -108,7 +108,7 @@ void PhrozenTempInput::Create(wxWindow *parent, wxString text, wxString label, w
         SetFinish();
         Slic3r::GUI::wxGetApp().GetMainTopWindow()->SetFocus();
     });
-    text_ctrl->Bind(wxEVT_RIGHT_DOWN, [this](auto &e) {}); // disable context menu
+    text_ctrl->Bind(wxEVT_RIGHT_DOWN, [](auto &e) {}); // disable context menu
     text_ctrl->Bind(wxEVT_LEFT_DOWN, [this](auto &e) {
         if (m_read_only) {
             return;

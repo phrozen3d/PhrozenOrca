@@ -103,7 +103,6 @@ public:
     
 
 private:
-    MachineObject*  m_obj;
     ScalableBitmap  m_thumbnail_placeholder;
     wxBitmap        m_thumbnail_bmp_display;
     ScalableBitmap  m_bitmap_use_time;
@@ -516,8 +515,8 @@ protected:
 
     void on_market_scoring(wxCommandEvent &event);
     void on_market_retry(wxCommandEvent &event);
-    void on_subtask_pause_resume(wxCommandEvent &event);
-    void on_subtask_abort(wxCommandEvent &event);
+    void on_subtask_pause_resume(wxCommandEvent &event) override;
+    void on_subtask_abort(wxCommandEvent &event) override;
     void on_print_error_clean(wxCommandEvent &event);
     void error_info_reset();
     void show_recenter_dialog();
@@ -525,10 +524,10 @@ protected:
     /* axis control */
     bool check_axis_z_at_home(MachineObject* obj);
     void on_axis_ctrl_xy(wxCommandEvent &event);
-    void on_axis_ctrl_z_up_10(wxCommandEvent &event);
-    void on_axis_ctrl_z_up_1(wxCommandEvent &event);
-    void on_axis_ctrl_z_down_1(wxCommandEvent &event);
-    void on_axis_ctrl_z_down_10(wxCommandEvent &event);
+    void on_axis_ctrl_z_up_10(wxCommandEvent &event) override;
+    void on_axis_ctrl_z_up_1(wxCommandEvent &event) override;
+    void on_axis_ctrl_z_down_1(wxCommandEvent &event) override;
+    void on_axis_ctrl_z_down_10(wxCommandEvent &event) override;
 
 
     /* extruder apis */
@@ -621,13 +620,13 @@ protected:
     int  m_lighting_state_timeout {0};
 
 #pragma region Event_from_ui
-    void on_nozzle_temp_kill_focus(wxFocusEvent &event);
-    void on_nozzle_temp_set_focus(wxFocusEvent &event);
+    void on_nozzle_temp_kill_focus(wxFocusEvent &event) override;
+    void on_nozzle_temp_set_focus(wxFocusEvent &event) override;
     void on_nozzle_temp_text_enter(wxCommandEvent &event);
     void on_set_nozzle_temp();
 
-    void on_bed_temp_kill_focus(wxFocusEvent &event);
-    void on_bed_temp_set_focus(wxFocusEvent &event);
+    void on_bed_temp_kill_focus(wxFocusEvent &event) override;
+    void on_bed_temp_set_focus(wxFocusEvent &event) override;
     void on_bed_temp_text_enter(wxCommandEvent &event);
     void on_set_bed_temp();
     

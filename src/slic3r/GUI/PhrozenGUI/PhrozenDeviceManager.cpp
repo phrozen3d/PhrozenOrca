@@ -1196,8 +1196,7 @@ void PhrozenDeviceSearcher::ProcessSearchMachine( std::map< std::string, std::st
 
 #pragma region PhrozenMachineObject_Dev
 PhrozenMachineObject_Dev::PhrozenMachineObject_Dev( std::string ip, PhrozenNetworkAgent* pAgent ) 
-    :m_strIp( ip ),
-    m_pNetworkAgent( pAgent )
+    :m_strIp( ip )
 {
     
 }

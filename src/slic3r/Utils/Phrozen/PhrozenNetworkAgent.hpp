@@ -259,7 +259,6 @@ private:
     // Sliding window buffer for cross-frame pattern matching
     // This helps catch patterns that span across frame boundaries
     std::string m_strSliding_window_buffer;
-    const size_t MAX_SLIDING_WINDOW_SIZE = 10000;  // Maximum size to prevent memory issues
     
     OnSnapshotWriteStreamCallback m_fn_snapshop_write_stream_callback;
 

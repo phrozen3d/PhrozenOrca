@@ -3312,10 +3312,10 @@ void PhrozenStatusPanel::update_temp_ctrl(MachineObject *obj)
 
     if ((nTempBedTarget - nTempBedCurrent) >= TEMP_THRESHOLD_VAL) {
         //todo m_spTemp_heatedBed set active
-        m_spTemp_heatedBed;//m_tempCtrl_bed->SetIconActive();
+        //m_tempCtrl_bed->SetIconActive();
     } else {
         //todo m_spTemp_heatedBed set normal
-        m_spTemp_heatedBed;//m_tempCtrl_bed->SetIconNormal();
+        //m_tempCtrl_bed->SetIconNormal();
     }
 
 
@@ -3341,10 +3341,10 @@ void PhrozenStatusPanel::update_temp_ctrl(MachineObject *obj)
 
     if ((nTempNozzleTarget - nTempNozzleCurrent) >= TEMP_THRESHOLD_VAL) {
         //todo m_spTemp_nozzle set active
-        m_spTemp_nozzle; //m_tempCtrl_nozzle->SetIconActive();
+        //m_tempCtrl_nozzle->SetIconActive();
     } else {
         //todo m_spTemp_nozzle set normal
-        m_spTemp_nozzle; //m_tempCtrl_nozzle->SetIconNormal();
+        //m_tempCtrl_nozzle->SetIconNormal();
     }
 
 #if 0 //chamber setting -> todo
@@ -3387,10 +3387,10 @@ void PhrozenStatusPanel::update_temp_ctrl_phrozen()
 
     if ((nTempBedTarget - nTempBedCurrent) >= TEMP_THRESHOLD_VAL) {
         //todo m_spTemp_heatedBed set active
-        m_spTemp_heatedBed;//m_tempCtrl_bed->SetIconActive();
+        //m_tempCtrl_bed->SetIconActive();
     } else {
         //todo m_spTemp_heatedBed set normal
-        m_spTemp_heatedBed;//m_tempCtrl_bed->SetIconNormal();
+        //m_tempCtrl_bed->SetIconNormal();
     }
 
 
@@ -3416,10 +3416,10 @@ void PhrozenStatusPanel::update_temp_ctrl_phrozen()
 
     if ((nTempNozzleTarget - nTempNozzleCurrent) >= TEMP_THRESHOLD_VAL) {
         //todo m_spTemp_nozzle set active
-        m_spTemp_nozzle; //m_tempCtrl_nozzle->SetIconActive();
+        //m_tempCtrl_nozzle->SetIconActive();
     } else {
         //todo m_spTemp_nozzle set normal
-        m_spTemp_nozzle; //m_tempCtrl_nozzle->SetIconNormal();
+        //m_tempCtrl_nozzle->SetIconNormal();
     }
 
 #if 0 //chamber setting -> todo

@@ -262,7 +262,7 @@ void FilamentStatusPanel::DrawSlotOutline(wxGraphicsContext* gc, double x, doubl
     if (is_selected && IsAMSEnabled() ) {
         // draw selected outline
         path.AddRoundedRectangle(x - 3, y - 3, 58, 94, 13);
-        gc->SetPen(wxPen(m_slot_outline_selected, 1.5));
+        gc->SetPen(wxPen(m_slot_outline_selected, 1));
         gc->SetBrush(wxBrush(wxColour(255, 255, 255, 25))); // white with 0.1 opacity
         gc->DrawPath(path);
     }
@@ -277,7 +277,7 @@ void FilamentStatusPanel::DrawSlotOutline(wxGraphicsContext* gc, double x, doubl
     if ( IsAMSEnabled() && config.IsEntry() )
     {
         // <!-- outline --> Enabled slot
-        gc->SetPen(wxPen(wxColor( m_line_color.Red(), m_line_color.Green(), m_line_color.Blue(), 255 * fOpacity ), 1.5));
+        gc->SetPen(wxPen(wxColor( m_line_color.Red(), m_line_color.Green(), m_line_color.Blue(), 255 * fOpacity ), 1));
         gc->SetBrush(wxBrush(wxColour(255, 255, 255, 25))); // white with 0.1 opacity
         gc->DrawPath(path);
     }

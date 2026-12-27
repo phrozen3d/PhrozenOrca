@@ -164,7 +164,6 @@ private:
 
 
 private:
-    PhrozenNetworkAgent* m_pNetworkAgent { nullptr };
     std::string m_strIp;
 
     DoubleBufferSP< std::vector<unsigned char> >* GetWebcameSnapshotPtr() { return &m_webcame_snapshot; }

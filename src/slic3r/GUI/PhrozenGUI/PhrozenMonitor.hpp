@@ -59,10 +59,6 @@ private:
 
 	/* side tools */
     PhrozenSideTools*      m_side_tools{nullptr};
-    wxStaticBitmap* m_bitmap_printer_type;
-    wxStaticBitmap* m_bitmap_arrow;
-    wxStaticText*   m_staticText_printer_name;
-    wxBoxSizer *    m_side_tools_sizer;
     //SelectMachinePopup m_select_machine;
     PhrozenSelectMachinePopup* m_select_machine{nullptr};
       

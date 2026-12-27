@@ -476,7 +476,7 @@ wxString PhrozenSelectMachineDialog::format_text(wxString &m_msg)
 
 PhrozenSelectMachineDialog::PhrozenSelectMachineDialog(Plater *plater)
     : DPIDialog(static_cast<wxWindow *>(wxGetApp().mainframe), wxID_ANY, _L("Send print job to"), wxDefaultPosition, wxDefaultSize, wxCAPTION | wxCLOSE_BOX)
-    , m_plater(plater), m_export_3mf_cancel(false)
+    , m_plater(plater)
     , m_mapping_popup(AmsMapingPopup(this))
     , m_mapping_tip_popup(AmsMapingTipPopup(this))
     , m_mapping_tutorial_popup(AmsTutorialPopup(this))
@@ -971,7 +971,7 @@ PhrozenSelectMachineDialog::PhrozenSelectMachineDialog(Plater *plater)
 
     m_link_network_state = new wxHyperlinkCtrl(m_sw_print_failed_info, wxID_ANY,_L("Check the status of current system services"),"");
     m_link_network_state->SetFont(::Label::Body_12);
-    m_link_network_state->Bind(wxEVT_LEFT_DOWN, [this](auto& e) {wxGetApp().link_to_network_check();});
+    m_link_network_state->Bind(wxEVT_LEFT_DOWN, [](auto& e) {wxGetApp().link_to_network_check();});
     m_link_network_state->Bind(wxEVT_ENTER_WINDOW, [this](auto& e) {m_link_network_state->SetCursor(wxCURSOR_HAND);});
     m_link_network_state->Bind(wxEVT_LEAVE_WINDOW, [this](auto& e) {m_link_network_state->SetCursor(wxCURSOR_ARROW);});
 
@@ -1157,15 +1157,15 @@ wxWindow *PhrozenSelectMachineDialog::create_item_checkbox(wxString title, wxWin
 
 
 
-    check->Bind(wxEVT_LEFT_DOWN, [this, check](wxMouseEvent &e) {
+    check->Bind(wxEVT_LEFT_DOWN, [](wxMouseEvent &e) {
         e.Skip();
     });
 
-    checkbox->Bind(wxEVT_LEFT_DOWN, [this, check](wxMouseEvent&) {
+    checkbox->Bind(wxEVT_LEFT_DOWN, [check](wxMouseEvent&) {
         check->SetValue(check->GetValue() ? false : true);
     });
 
-    text->Bind(wxEVT_LEFT_DOWN, [this, check](wxMouseEvent &) {
+    text->Bind(wxEVT_LEFT_DOWN, [check](wxMouseEvent &) {
         check->SetValue(check->GetValue() ? false : true);
     });
 
@@ -1721,7 +1721,7 @@ void PhrozenSelectMachineDialog::on_cancel(wxCloseEvent &event)
  * @param tag_nozzle_type -- return the mismatch nozzle type
  * @param tag_nozzle_diameter -- return the target nozzle_diameter but mismatch
  * @return is same or not
-/*************************************************************/
+ *************************************************************/
 void PhrozenSelectMachineDialog::show_errors(wxString &info)
 {
     ConfirmBeforeSendDialog confirm_dlg(this, wxID_ANY, _L("Errors"));
@@ -2805,7 +2805,7 @@ void PhrozenSelectMachineDialog::reset_and_sync_ams_list()
         item->SetCurrentAmsSlotId( (EPhrozenAmsSlot)extruder );
         m_sizer_ams_mapping->Add(item, 0, wxALL, FromDIP(5));
 
-        item->Bind(wxEVT_LEFT_UP, [this, item, materials, extruder](wxMouseEvent &e) {});
+        item->Bind(wxEVT_LEFT_UP, [](wxMouseEvent &e) {});
         item->Bind(wxEVT_LEFT_DOWN, [this, item, materials, extruder](wxMouseEvent &e) {
 
             //clean all filament item focus

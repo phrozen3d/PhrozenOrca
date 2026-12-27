@@ -31,7 +31,6 @@ PhrozenBrowserDialog::PhrozenBrowserDialog(wxWindow *parent, const Slic3r::Print
 	, label(new wxStaticText(this, wxID_ANY, ""))
 	, timer(new wxTimer())
 	, timer_state(0)
-	, tech(tech)
 {
 	const int em = GUI::wxGetApp().em_unit();
 	list->SetMinSize(wxSize(80 * em, 30 * em));

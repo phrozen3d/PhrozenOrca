@@ -2527,7 +2527,7 @@ CURLcode printfile(std::string filename)
 {
     bool _result = false;
     CURL* curl;
-    CURLcode res;
+    CURLcode res = CURLE_FAILED_INIT;
     m_nSendJobSuccess = 0;
     m_pWebServiceInfo->responseData = make_unique<std::string>();
     curl_global_init(CURL_GLOBAL_DEFAULT);
@@ -3472,7 +3472,7 @@ void GetThumbnailInfo(std::string gcode)
 bool GetThumbnailImage(std::string printingfile)
 {
     CURL* curl;
-    FILE* fp;
+    FILE* fp = nullptr;
     CURLcode result;
     bool res = false;
     m_pWebServiceInfo->responseData = make_unique<std::string>();
